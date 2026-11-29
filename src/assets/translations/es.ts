@@ -217,6 +217,11 @@ const es = Utils.merge(locale_es, {
             },
         },
         images: {
+            sync: {
+                button: "Sincronizar ahora",
+                notifications: { success: "Juego sincronizado con Steam" },
+                errors: { noSteam: "Este juego no tiene ninguna entrada de Steam para sincronizar.", generic: "No se ha podido sincronizar con Steam." },
+            },
             title: "Imágenes",
             notifications: {
                 success: "Imagen guardada correctamente",

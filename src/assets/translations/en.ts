@@ -217,6 +217,11 @@ const en = Utils.merge(locale_en, {
             },
         },
         images: {
+            sync: {
+                button: "Sync now",
+                notifications: { success: "Game synced with Steam" },
+                errors: { noSteam: "This game has no Steam entry to sync from.", generic: "Could not sync with Steam." },
+            },
             title: "Images",
             notifications: {
                 success: "Image saved successfully",

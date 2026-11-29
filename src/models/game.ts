@@ -133,6 +133,11 @@ export default class Game extends Model {
         return http.delete(`/admin/games/${this.id}/icon`).promise();
     }
 
+    /** Re-read the game's Steam info and images right now (no queue). */
+    syncNow(): Promise<any> {
+        return http.post(`/admin/games/${this.id}/sync`).promise();
+    }
+
     uploadCover(file: File): Promise<any> {
         return http.post(`/admin/games/${this.id}/cover`).data({ cover: file }).multipart().promise();
     }

@@ -40,6 +40,7 @@ class GamesUpdatePage extends Vue {
     savingAchievements: Record<number, boolean> = {};
     changingStory: Record<number, boolean> = {};
     syncingAchievements: boolean = false;
+    syncingGame: boolean = false;
 
     created() {
         const id = (this as any).$route?.params?.id as string;
@@ -245,6 +246,29 @@ class GamesUpdatePage extends Vue {
                     App.notification(msg).setType('error').setTime(5000).show();
                 });
         });
+    }
+
+    // --- Sync now ---
+    /** Refresh the game's info and images from Steam right now, skipping the queue. */
+    syncGameNow() {
+        if (this.syncingGame) return;
+        this.syncingGame = true;
+        this.game.syncNow()
+            .then(() => {
+                App.notification($t('game.images.sync.notifications.success')).setType('success').setTime(4000).show();
+                // The image widgets only read their src once: remount the page with the fresh game.
+                this.loaded = false;
+                return Game.findById(this.game.id)
+                    .then(g => { this.game = g; })
+                    .finally(() => { this.loaded = true; });
+            })
+            .catch(error => {
+                const msg = error?.data?.error === 'game.no_steam'
+                    ? $t('game.images.sync.errors.noSteam')
+                    : $t('game.images.sync.errors.generic');
+                App.notification(msg).setType('error').setTime(5000).show();
+            })
+            .finally(() => { this.syncingGame = false; });
     }
 
     // --- Achievements ---
