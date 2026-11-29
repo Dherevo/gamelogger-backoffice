@@ -82,6 +82,13 @@
                                @change="onIconChange($event)"/>
                 </div>
                 <div class="image-block">
+                    <span class="image-label">{{ $t('game.labels.cover') }}</span>
+                    <FormInput type="image"
+                               :src="game.cover || undefined"
+                               v-model="coverFile"
+                               @change="onCoverChange($event)"/>
+                </div>
+                <div class="image-block">
                     <span class="image-label">{{ $t('game.labels.logo') }}</span>
                     <FormInput type="image"
                                :src="game.logo || undefined"

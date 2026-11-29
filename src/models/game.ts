@@ -38,6 +38,7 @@ export default class Game extends Model {
     hide: boolean = false;
     icon: string = '';
     logo: string = '';
+    cover: string = '';
     is_manual: boolean = false;
     has_story_achievement: boolean = false; // a "story completed" achievement has been chosen (list only)
     achievements_count: number = 0;         // synced achievements (list only)
@@ -130,6 +131,14 @@ export default class Game extends Model {
 
     deleteIcon(): Promise<any> {
         return http.delete(`/admin/games/${this.id}/icon`).promise();
+    }
+
+    uploadCover(file: File): Promise<any> {
+        return http.post(`/admin/games/${this.id}/cover`).data({ cover: file }).multipart().promise();
+    }
+
+    deleteCover(): Promise<any> {
+        return http.delete(`/admin/games/${this.id}/cover`).promise();
     }
 
     uploadLogo(file: File): Promise<any> {

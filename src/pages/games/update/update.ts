@@ -24,6 +24,7 @@ class GamesUpdatePage extends Vue {
 
     iconFile: File | null = null;
     logoFile: File | null = null;
+    coverFile: File | null = null;
 
     allPlatforms: Platform[] = [];
     newPlatformId: number | null = null;
@@ -165,6 +166,21 @@ class GamesUpdatePage extends Vue {
         this.game.uploadIcon(file)
             .then((res: any) => {
                 this.game.icon = res?.icon || '';
+                App.notification($t('game.images.notifications.success')).setType('success').setTime(3000).show();
+            })
+            .catch(() => App.notification($t('game.images.notifications.error')).setType('error').setTime(5000).show());
+    }
+
+    onCoverChange(file: File | null) {
+        if (!file) {
+            this.game.deleteCover()
+                .then((res: any) => { this.game.cover = res?.cover || ''; })
+                .catch(() => App.notification($t('game.images.notifications.error')).setType('error').setTime(5000).show());
+            return;
+        }
+        this.game.uploadCover(file)
+            .then((res: any) => {
+                this.game.cover = res?.cover || '';
                 App.notification($t('game.images.notifications.success')).setType('success').setTime(3000).show();
             })
             .catch(() => App.notification($t('game.images.notifications.error')).setType('error').setTime(5000).show());

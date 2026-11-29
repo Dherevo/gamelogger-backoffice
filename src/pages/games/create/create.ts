@@ -13,6 +13,7 @@ class GamesCreatePage extends Vue {
     saving: boolean = false;
     iconFile: File | null = null;
     logoFile: File | null = null;
+    coverFile: File | null = null;
 
     save() {
         if (this.saving) return;
@@ -24,6 +25,7 @@ class GamesCreatePage extends Vue {
                     this.game.id = created.id;
                     const uploads: Promise<any>[] = [];
                     if (this.iconFile) uploads.push(this.game.uploadIcon(this.iconFile));
+                    if (this.coverFile) uploads.push(this.game.uploadCover(this.coverFile));
                     if (this.logoFile) uploads.push(this.game.uploadLogo(this.logoFile));
                     return Promise.allSettled(uploads).then(results => {
                         if (results.some(r => r.status === 'rejected')) {

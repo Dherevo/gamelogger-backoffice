@@ -130,6 +130,7 @@ const ca = Utils.merge(locale_ca, {
             hidden: "Ocult",
             icon: "Icona",
             logo: "Logotip",
+            cover: "Imatge vertical",
             achievements: "Assoliments",
             story: "Història completada",
             platforms: "Plataformes",
