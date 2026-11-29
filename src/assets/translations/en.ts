@@ -130,6 +130,7 @@ const en = Utils.merge(locale_en, {
             hidden: "Hidden",
             icon: "Icon",
             logo: "Logo",
+            cover: "Vertical image",
             achievements: "Achievements",
             story: "Story completed",
             platforms: "Platforms",

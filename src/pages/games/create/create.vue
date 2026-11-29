@@ -21,6 +21,10 @@
                         <FormInput type="image" v-model="iconFile"/>
                     </div>
                     <div class="image-block">
+                        <span class="image-label">{{ $t('game.labels.cover') }}</span>
+                        <FormInput type="image" v-model="coverFile"/>
+                    </div>
+                    <div class="image-block">
                         <span class="image-label">{{ $t('game.labels.logo') }}</span>
                         <FormInput type="image" v-model="logoFile"/>
                     </div>
