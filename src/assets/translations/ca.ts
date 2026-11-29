@@ -217,6 +217,11 @@ const ca = Utils.merge(locale_ca, {
             },
         },
         images: {
+            sync: {
+                button: "Sincronitza ara",
+                notifications: { success: "Joc sincronitzat amb Steam" },
+                errors: { noSteam: "Aquest joc no té cap entrada de Steam per sincronitzar.", generic: "No s'ha pogut sincronitzar amb Steam." },
+            },
             title: "Imatges",
             notifications: {
                 success: "Imatge desada correctament",

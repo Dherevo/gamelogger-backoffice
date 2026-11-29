@@ -72,7 +72,12 @@
 
         <!-- Images -->
         <div class="card m-top-20">
-            <h2 class="h6 m-bottom-15">{{ $t('game.images.title') }}</h2>
+            <div class="flex-center m-bottom-15" style="justify-content: space-between;">
+                <h2 class="h6 m-bottom-0">{{ $t('game.images.title') }}</h2>
+                <Btn ripple class="no-fill small" :loading="syncingGame" @click="syncGameNow()">
+                    <SvgIcon name="prime/refresh"/> {{ $t('game.images.sync.button') }}
+                </Btn>
+            </div>
             <div class="images-row">
                 <div class="image-block">
                     <span class="image-label">{{ $t('game.labels.icon') }}</span>
