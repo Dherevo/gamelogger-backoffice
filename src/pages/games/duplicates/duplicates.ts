@@ -33,6 +33,14 @@ class GamesDuplicatesPage extends Vue {
         return g.games.find(x => x.id === this.target[g.key]) ?? g.games[0];
     }
 
+    // They are different games (original and remake...): the group is not suggested again
+    notDuplicates(g: DuplicateGroup) {
+        if (this.busy) return;
+        Game.ignoreDuplicates(g.games.map(x => x.id))
+            .then(() => { this.groups = this.groups.filter(x => x.key !== g.key); })
+            .catch(() => App.notification($t('game.duplicates.error')).setType('error').setTime(5000).show());
+    }
+
     // Every other game of the group goes into the chosen one
     merge(g: DuplicateGroup) {
         if (this.busy) return;

@@ -18,9 +18,9 @@
 
             <div class="dup-actions">
                 <input v-model="newName[g.key]" class="dup-rename" type="text" :placeholder="$t('game.duplicates.rename', { name: targetOf(g).name })" />
-                <Btn ripple class="primary" :disabled="busy || g.conflict" @click="merge(g)">{{ $t('game.duplicates.merge') }}</Btn>
+                <Btn ripple class="secondary" :disabled="busy" @click="notDuplicates(g)">{{ $t('game.duplicates.notDuplicates') }}</Btn>
+                <Btn ripple class="primary" :disabled="busy" @click="merge(g)">{{ $t('game.duplicates.merge') }}</Btn>
             </div>
-            <small v-if="g.conflict" class="dup-conflict">{{ $t('game.duplicates.samePlatform') }}</small>
         </div>
     </div>
 </template>
