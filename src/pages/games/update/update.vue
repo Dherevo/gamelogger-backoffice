@@ -187,7 +187,7 @@
                         <div class="achievement-icon"
                              :style="{ backgroundImage: a.icon ? `url('${a.icon}')` : '' }"></div>
                         <div class="achievement-main">
-                            <div class="achievement-name">{{ a.name }}</div>
+                            <div class="achievement-name"><span v-if="a.platform" class="achievement-platform">{{ a.platform }}</span>{{ a.name }}</div>
                             <FormInput class="achievement-title"
                                        v-model="a.title"
                                        :placeholder="$t('game.achievements.titlePlaceholder')"/>
