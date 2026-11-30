@@ -31,6 +31,7 @@ const ca = Utils.merge(locale_ca, {
                 label: "Catàleg",
                 items: {
                     games: "Jocs",
+                    gameImages: "Imatges d'usuaris",
                     platforms: "Plataformes",
                 },
             },
@@ -115,6 +116,13 @@ const ca = Utils.merge(locale_ca, {
                 error: "Error en eliminar l'usuari",
             },
         },
+    },
+
+    gameImage: {
+        title: "Imatges de jocs pujades pels usuaris",
+        types: { cover: "Pòster vertical", icon: "Imatge horitzontal", logo: "Logo" },
+        labels: { image: "Imatge", type: "Tipus", game: "Joc", user: "Usuari", usedBy: "En ús", date: "Data" },
+        delete: { title: "Elimina la imatge", text: "Segur que vols eliminar aquesta imatge? Els usuaris que l'havien triat tornaran a veure la imatge original.", button: "Elimina", error: "Error en eliminar la imatge" },
     },
 
     game: {

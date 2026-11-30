@@ -31,6 +31,7 @@ const en = Utils.merge(locale_en, {
                 label: "Catalog",
                 items: {
                     games: "Games",
+                    gameImages: "User images",
                     platforms: "Platforms",
                 },
             },
@@ -115,6 +116,13 @@ const en = Utils.merge(locale_en, {
                 error: "Error deleting the user",
             },
         },
+    },
+
+    gameImage: {
+        title: "Game images uploaded by users",
+        types: { cover: "Vertical poster", icon: "Horizontal image", logo: "Logo" },
+        labels: { image: "Image", type: "Type", game: "Game", user: "User", usedBy: "In use", date: "Date" },
+        delete: { title: "Delete the image", text: "Delete this image? Users who picked it go back to the original one.", button: "Delete", error: "Could not delete the image" },
     },
 
     game: {
