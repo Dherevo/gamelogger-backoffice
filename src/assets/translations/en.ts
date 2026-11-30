@@ -126,6 +126,20 @@ const en = Utils.merge(locale_en, {
     },
 
     game: {
+        duplicates: {
+            open: "Duplicates",
+            title: "Duplicate games",
+            back: "Back to games",
+            hint: "Games with the same name apart from punctuation, case or spaces. Pick the one that stays; the others move into it (platforms, libraries, collections...) and are deleted.",
+            loading: "Loading...",
+            none: "No possible duplicates.",
+            rename: "New name (empty = \u00ab{name}\u00bb)",
+            merge: "Merge",
+            confirm: "\u00ab{keep}\u00bb stays and {n} game(s) merge into it:",
+            done: "Merged.",
+            samePlatform: "They share a platform: they cannot be merged as they are.",
+            error: "Could not merge.",
+        },
         index: {
             title: "Games",
             create: "New game",

@@ -126,6 +126,20 @@ const es = Utils.merge(locale_es, {
     },
 
     game: {
+        duplicates: {
+            open: "Duplicados",
+            title: "Juegos duplicados",
+            back: "Volver a los juegos",
+            hint: "Juegos con el mismo nombre salvo signos, mayúsculas o espacios. Marca el que se queda; los demás pasan a él (plataformas, bibliotecas, colecciones...) y se borran.",
+            loading: "Cargando...",
+            none: "No hay posibles duplicados.",
+            rename: "Nuevo nombre (vacío = «{name}»)",
+            merge: "Fusionar",
+            confirm: "Se queda «{keep}» y se fusionan {n} juego(s):",
+            done: "Fusionado.",
+            samePlatform: "Tienen la misma plataforma: no se pueden fusionar así.",
+            error: "No se ha podido fusionar.",
+        },
         index: {
             title: "Juegos",
             create: "Nuevo juego",

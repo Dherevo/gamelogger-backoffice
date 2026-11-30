@@ -10,6 +10,7 @@
                                     type="search"
                                     :placeholder="$t('generic.search')"
                                     @stop="table.refresh()"/>
+                        <Btn ripple class="secondary" link="/game-duplicates">{{ $t('game.duplicates.open') }}</Btn>
                         <Btn ripple class="secondary" :disabled="merging" @click="mergeDuplicates()">
                             {{ merging ? $t('game.index.merging') : $t('game.index.merge') }}
                         </Btn>
