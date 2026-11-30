@@ -131,6 +131,17 @@
         flex-direction: column;
         gap: 6px;
 
+        .achievement-platform {
+            display: inline-block;
+            margin-right: 8px;
+            padding: 1px 7px;
+            border-radius: 10px;
+            background: #3b82f6;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.68rem;
+        }
+
         .achievement-name {
             font-size: 0.72rem;
             color: var(--placeholder-color);
