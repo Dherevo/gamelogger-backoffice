@@ -2,6 +2,8 @@ import { Component, Vue, toNative, Prop } from 'vue-facing-decorator';
 import { FormInput, Validator } from 'lib';
 import Platform from '@/models/platform';
 
+const NEW = '__new__';
+
 @Component({
     components: { FormInput }
 })
@@ -11,6 +13,47 @@ class PlatformsFormComponent extends Vue {
     platform: Platform = new Platform();
     @Prop
     validator: Validator = new Validator();
+
+    families: string[] = [];
+    creating = false;   // "new family" picked: the text box is shown
+
+    created() {
+        Platform.list().then(platforms => {
+            const names = new Map<string, string>();
+            for (const p of platforms) {
+                const f = (p.family ?? '').trim();
+                if (f && !names.has(f.toLowerCase())) names.set(f.toLowerCase(), f);
+            }
+            this.families = [...names.values()].sort((a, b) => a.localeCompare(b));
+        }).catch(() => { /* typing a family still works */ });
+    }
+
+    get NEW() {
+        return NEW;
+    }
+
+    // Value of the dropdown: the family, empty for none, or "new" while typing one that does not exist yet
+    get selected(): string {
+        const current = (this.platform.family ?? '').trim();
+        if (this.creating) return NEW;
+        if (!current) return '';
+        return this.families.some(f => f.toLowerCase() === current.toLowerCase()) ? this.families.find(f => f.toLowerCase() === current.toLowerCase())! : NEW;
+    }
+
+    get showNew(): boolean {
+        return this.selected === NEW;
+    }
+
+    onPick(event: Event) {
+        const value = (event.target as HTMLSelectElement).value;
+        if (value === NEW) {
+            this.creating = true;
+            this.platform.family = '';
+        } else {
+            this.creating = false;
+            this.platform.family = value || null;
+        }
+    }
 
 }
 export default toNative(PlatformsFormComponent);

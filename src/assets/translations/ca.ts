@@ -133,9 +133,10 @@ const ca = Utils.merge(locale_ca, {
             hint: "Jocs amb el mateix nom llevat de signes, majúscules o espais. Marca el que es queda; els altres hi passen (plataformes, biblioteques, col·leccions...) i s'esborren.",
             loading: "Carregant...",
             none: "No hi ha cap possible duplicat.",
-            rename: "Nou nom (buit = «{name}»)",
+            rename: "Nou nom (buit = «{{name}}»)",
+            notDuplicates: "No són duplicats",
             merge: "Fusionar",
-            confirm: "Es queda «{keep}» i s'hi fusionen {n} joc(s):",
+            confirm: "Es queda «{{keep}}» i s'hi fusionen {{n}} joc(s):",
             done: "Fusionat.",
             samePlatform: "Tenen la mateixa plataforma: no es poden fusionar així.",
             error: "No s'ha pogut fusionar.",
@@ -148,8 +149,8 @@ const ca = Utils.merge(locale_ca, {
             names: "Noms d'IGDB",
             fetchingNames: "Buscant...",
             namesNone: "No hi ha cap nom nou a IGDB.",
-            namesConfirm: "S'ompliran {n} noms (castellà/anglès) des d'IGDB, sense tocar cap traducció que ja existeixi:",
-            namesDone: "{n} noms desats.",
+            namesConfirm: "S'ompliran {{n}} noms (castellà/anglès) des d'IGDB, sense tocar cap traducció que ja existeixi:",
+            namesDone: "{{n}} noms desats.",
             namesError: "No s'han pogut obtenir els noms.",
             mergeNone: "No hi ha cap duplicat.",
             mergeConfirm: "Es fusionaran {{n}} jocs amb el seu joc de Steam:",
@@ -193,7 +194,7 @@ const ca = Utils.merge(locale_ca, {
             genres: "Afegeix gèneres",
         },
         suggest: {
-            create: "Crea «{name}»",
+            create: "Crea «{{name}}»",
         },
         errors: {
             name: "El nom és obligatori",
@@ -334,6 +335,11 @@ const ca = Utils.merge(locale_ca, {
         index: {
             title: "Plataformes",
             create: "Nova plataforma",
+        },
+        family: {
+            none: "Cap (va sola al menú)",
+            new: "+ Nova família...",
+            newLabel: "Nom de la nova família",
         },
         hints: {
             family: "Les plataformes amb la mateixa família s'agrupen al menú de la biblioteca.",

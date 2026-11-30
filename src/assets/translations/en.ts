@@ -133,9 +133,10 @@ const en = Utils.merge(locale_en, {
             hint: "Games with the same name apart from punctuation, case or spaces. Pick the one that stays; the others move into it (platforms, libraries, collections...) and are deleted.",
             loading: "Loading...",
             none: "No possible duplicates.",
-            rename: "New name (empty = \u00ab{name}\u00bb)",
+            rename: "New name (empty = \u00ab{{name}}\u00bb)",
+            notDuplicates: "Not duplicates",
             merge: "Merge",
-            confirm: "\u00ab{keep}\u00bb stays and {n} game(s) merge into it:",
+            confirm: "\u00ab{{keep}}\u00bb stays and {{n}} game(s) merge into it:",
             done: "Merged.",
             samePlatform: "They share a platform: they cannot be merged as they are.",
             error: "Could not merge.",
@@ -148,8 +149,8 @@ const en = Utils.merge(locale_en, {
             names: "IGDB names",
             fetchingNames: "Fetching...",
             namesNone: "IGDB has no new names.",
-            namesConfirm: "{n} names (Spanish/English) will be filled from IGDB, without touching any existing translation:",
-            namesDone: "{n} names stored.",
+            namesConfirm: "{{n}} names (Spanish/English) will be filled from IGDB, without touching any existing translation:",
+            namesDone: "{{n}} names stored.",
             namesError: "Could not fetch the names.",
             mergeNone: "There are no duplicates.",
             mergeConfirm: "{{n}} games will be merged into their Steam game:",
@@ -193,7 +194,7 @@ const en = Utils.merge(locale_en, {
             genres: "Add genres",
         },
         suggest: {
-            create: "Create '{name}'",
+            create: "Create '{{name}}'",
         },
         errors: {
             name: "Name is required",
@@ -334,6 +335,11 @@ const en = Utils.merge(locale_en, {
         index: {
             title: "Platforms",
             create: "New platform",
+        },
+        family: {
+            none: "None (listed alone)",
+            new: "+ New family...",
+            newLabel: "New family name",
         },
         hints: {
             family: "Platforms with the same family are grouped in the library menu.",

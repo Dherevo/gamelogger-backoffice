@@ -149,6 +149,11 @@ export default class Game extends Model {
         return http.get('/admin/games/duplicates').promise() as Promise<DuplicateGroup[]>;
     }
 
+    /** The games of the group are different games (an original and its remake...): not suggested again. */
+    static ignoreDuplicates(ids: number[]): Promise<any> {
+        return http.post('/admin/games/duplicates/ignore').data({ ids }).promise();
+    }
+
     /** Moves everything of `sourceId` to `targetId` (renaming it when a name is given) and deletes `sourceId`. */
     static merge(sourceId: number, targetId: number, name: string = ''): Promise<any> {
         return http.post('/admin/games/merge').data({ source_id: sourceId, target_id: targetId, name }).promise();

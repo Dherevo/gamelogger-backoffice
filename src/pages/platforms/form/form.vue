@@ -5,8 +5,17 @@
                         :label="$t('platform.labels.name')"
                         :placeholder="$t('platform.placeholders.name')"
                         :validator="validator.add('name', () => platform.name).notEmpty().causesError($t('platform.errors.name'))"/>
-            <FormInput  v-model="platform.family"
-                        :label="$t('platform.labels.family')"
+            <div class="family-field">
+                <label class="family-label">{{ $t('platform.labels.family') }}</label>
+                <select class="family-select" :value="selected" @change="onPick">
+                    <option value="">{{ $t('platform.family.none') }}</option>
+                    <option v-for="f in families" :key="f" :value="f">{{ f }}</option>
+                    <option :value="NEW">{{ $t('platform.family.new') }}</option>
+                </select>
+            </div>
+            <FormInput  v-if="showNew"
+                        v-model="platform.family"
+                        :label="$t('platform.family.newLabel')"
                         :placeholder="$t('platform.placeholders.family')"/>
             <small class="family-hint">{{ $t('platform.hints.family') }}</small>
         </div>

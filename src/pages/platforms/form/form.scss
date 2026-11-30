@@ -3,3 +3,19 @@
         max-width: 640px;
     }
 }
+
+.platforms-form .family-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+
+    .family-label { font-size: 0.85rem; opacity: 0.8; }
+    .family-select {
+        padding: 9px 10px;
+        border-radius: 6px;
+        border: 1px solid #4a4a48;
+        background: #2d2d2b;
+        color: inherit;
+    }
+}

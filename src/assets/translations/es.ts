@@ -133,9 +133,10 @@ const es = Utils.merge(locale_es, {
             hint: "Juegos con el mismo nombre salvo signos, mayúsculas o espacios. Marca el que se queda; los demás pasan a él (plataformas, bibliotecas, colecciones...) y se borran.",
             loading: "Cargando...",
             none: "No hay posibles duplicados.",
-            rename: "Nuevo nombre (vacío = «{name}»)",
+            rename: "Nuevo nombre (vacío = «{{name}}»)",
+            notDuplicates: "No son duplicados",
             merge: "Fusionar",
-            confirm: "Se queda «{keep}» y se fusionan {n} juego(s):",
+            confirm: "Se queda «{{keep}}» y se fusionan {{n}} juego(s):",
             done: "Fusionado.",
             samePlatform: "Tienen la misma plataforma: no se pueden fusionar así.",
             error: "No se ha podido fusionar.",
@@ -148,8 +149,8 @@ const es = Utils.merge(locale_es, {
             names: "Nombres de IGDB",
             fetchingNames: "Buscando...",
             namesNone: "No hay ningún nombre nuevo en IGDB.",
-            namesConfirm: "Se rellenarán {n} nombres (castellano/inglés) desde IGDB, sin tocar ninguna traducción que ya exista:",
-            namesDone: "{n} nombres guardados.",
+            namesConfirm: "Se rellenarán {{n}} nombres (castellano/inglés) desde IGDB, sin tocar ninguna traducción que ya exista:",
+            namesDone: "{{n}} nombres guardados.",
             namesError: "No se han podido obtener los nombres.",
             mergeNone: "No hay ningún duplicado.",
             mergeConfirm: "Se fusionarán {{n}} juegos con su juego de Steam:",
@@ -193,7 +194,7 @@ const es = Utils.merge(locale_es, {
             genres: "Añade géneros",
         },
         suggest: {
-            create: "Crear «{name}»",
+            create: "Crear «{{name}}»",
         },
         errors: {
             name: "El nombre es obligatorio",
@@ -334,6 +335,11 @@ const es = Utils.merge(locale_es, {
         index: {
             title: "Plataformas",
             create: "Nueva plataforma",
+        },
+        family: {
+            none: "Ninguna (va sola en el menú)",
+            new: "+ Nueva familia...",
+            newLabel: "Nombre de la nueva familia",
         },
         hints: {
             family: "Las plataformas con la misma familia se agrupan en el menú de la biblioteca.",
