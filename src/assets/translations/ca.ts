@@ -126,6 +126,20 @@ const ca = Utils.merge(locale_ca, {
     },
 
     game: {
+        duplicates: {
+            open: "Duplicats",
+            title: "Jocs duplicats",
+            back: "Torna als jocs",
+            hint: "Jocs amb el mateix nom llevat de signes, majúscules o espais. Marca el que es queda; els altres hi passen (plataformes, biblioteques, col·leccions...) i s'esborren.",
+            loading: "Carregant...",
+            none: "No hi ha cap possible duplicat.",
+            rename: "Nou nom (buit = «{name}»)",
+            merge: "Fusionar",
+            confirm: "Es queda «{keep}» i s'hi fusionen {n} joc(s):",
+            done: "Fusionat.",
+            samePlatform: "Tenen la mateixa plataforma: no es poden fusionar així.",
+            error: "No s'ha pogut fusionar.",
+        },
         index: {
             title: "Jocs",
             create: "Nou joc",

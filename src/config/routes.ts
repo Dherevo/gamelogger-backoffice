@@ -58,6 +58,10 @@ const routes: IRoute[] = [
                 component: () => import('../pages/games/index/index.vue'),
             },
             {
+                path: 'game-duplicates',
+                component: () => import('../pages/games/duplicates/duplicates.vue'),
+            },
+            {
                 path: 'games/create',
                 component: () => import('../pages/games/create/create.vue'),
             },
