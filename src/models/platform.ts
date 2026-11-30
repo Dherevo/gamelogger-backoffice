@@ -4,6 +4,7 @@ export default class Platform extends Model {
 
     id: number = 0;
     name: string = '';
+    family: string | null = null;
 
     constructor(api?: any) {
         super();
@@ -16,7 +17,7 @@ export default class Platform extends Model {
     }
 
     save(): Promise<any> {
-        const payload = { name: this.name };
+        const payload = { name: this.name, family: this.family ?? '' };
         return !this.id
             ? http.post('/admin/platforms', payload).promise()
             : http.put(`/admin/platforms/${this.id}`, payload).promise();
