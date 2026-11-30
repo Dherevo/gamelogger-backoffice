@@ -36,6 +36,12 @@ const menuItems: ($router: any) => Promise<IMenuItem[]>
                     class: location.pathname.startsWith('/games') ? 'active' : '',
                 },
                 {
+                    label: $t('backoffice.sidebar.catalog.items.gameImages'),
+                    icon: 'prime/image',
+                    to: '/game-images',
+                    class: location.pathname.startsWith('/game-images') ? 'active' : '',
+                },
+                {
                     label: $t('backoffice.sidebar.catalog.items.platforms'),
                     icon: 'prime/desktop',
                     to: '/platforms',
