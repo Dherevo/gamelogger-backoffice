@@ -133,7 +133,7 @@ const es = Utils.merge(locale_es, {
             none: "IGDB no ha encontrado ningún juego.",
             import: "Importar",
             open: "Abrir",
-            imported: "Juego importado. Añádele ahora las plataformas.",
+            imported: "Juego importado con sus plataformas.",
             existing: "Este juego ya estaba en el catálogo.",
             errors: { search: "No se ha podido buscar en IGDB.", import: "No se ha podido importar el juego." },
         },
