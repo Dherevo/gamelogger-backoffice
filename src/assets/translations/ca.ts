@@ -126,6 +126,17 @@ const ca = Utils.merge(locale_ca, {
     },
 
     game: {
+        igdb: {
+            title: "Importa des d'IGDB",
+            placeholder: "Cerca un joc a IGDB (p. ex. Golden Sun)",
+            search: "Cerca",
+            none: "IGDB no ha trobat cap joc.",
+            import: "Importa",
+            open: "Obre",
+            imported: "Joc importat. Afegeix-li ara les plataformes.",
+            existing: "Aquest joc ja era al catàleg.",
+            errors: { search: "No s'ha pogut cercar a IGDB.", import: "No s'ha pogut importar el joc." },
+        },
         duplicates: {
             open: "Duplicats",
             title: "Jocs duplicats",

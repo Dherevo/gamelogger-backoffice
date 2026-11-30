@@ -28,6 +28,15 @@ export interface GameListResponse {
     items: Game[];
 }
 
+export interface IgdbResult {
+    igdb_id: number;
+    name: string;
+    year: number | null;
+    cover: string | null;
+    platforms: string[];
+    game_id: number | null;
+}
+
 export interface DuplicateGroup {
     key: string;
     conflict: boolean;   // two of them share a platform: cannot be merged as they are
@@ -137,6 +146,16 @@ export default class Game extends Model {
 
     deleteIcon(): Promise<any> {
         return http.delete(`/admin/games/${this.id}/icon`).promise();
+    }
+
+    /** IGDB games matching a text, to import one into the catalog. game_id is set when the catalog already has it. */
+    static searchIgdb(q: string): Promise<IgdbResult[]> {
+        return http.get('/admin/games/igdb').data({ q }).promise() as Promise<IgdbResult[]>;
+    }
+
+    /** Adds an IGDB game to the catalog (or finds the one already there): resolves with its id. */
+    static importIgdb(igdbId: number): Promise<{ id: number; existing: boolean }> {
+        return http.post('/admin/games/igdb').data({ igdb_id: igdbId }).promise() as Promise<any>;
     }
 
     /** Spanish/English names IGDB has for games with an IGDB id: with dry only lists them, otherwise stores them. */
