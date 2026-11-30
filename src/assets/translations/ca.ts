@@ -133,7 +133,7 @@ const ca = Utils.merge(locale_ca, {
             none: "IGDB no ha trobat cap joc.",
             import: "Importa",
             open: "Obre",
-            imported: "Joc importat. Afegeix-li ara les plataformes.",
+            imported: "Joc importat amb les seves plataformes.",
             existing: "Aquest joc ja era al catàleg.",
             errors: { search: "No s'ha pogut cercar a IGDB.", import: "No s'ha pogut importar el joc." },
         },
