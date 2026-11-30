@@ -335,6 +335,11 @@ const en = Utils.merge(locale_en, {
             title: "Platforms",
             create: "New platform",
         },
+        family: {
+            none: "None (listed alone)",
+            new: "+ New family...",
+            newLabel: "New family name",
+        },
         hints: {
             family: "Platforms with the same family are grouped in the library menu.",
         },

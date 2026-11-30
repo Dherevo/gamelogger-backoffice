@@ -335,6 +335,11 @@ const ca = Utils.merge(locale_ca, {
             title: "Plataformes",
             create: "Nova plataforma",
         },
+        family: {
+            none: "Cap (va sola al menú)",
+            new: "+ Nova família...",
+            newLabel: "Nom de la nova família",
+        },
         hints: {
             family: "Les plataformes amb la mateixa família s'agrupen al menú de la biblioteca.",
         },
