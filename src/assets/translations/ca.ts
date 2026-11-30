@@ -315,10 +315,15 @@ const ca = Utils.merge(locale_ca, {
             title: "Plataformes",
             create: "Nova plataforma",
         },
+        hints: {
+            family: "Les plataformes amb la mateixa família s'agrupen al menú de la biblioteca.",
+        },
         labels: {
+            family: "Família al menú",
             name: "Nom",
         },
         placeholders: {
+            family: "p. ex. PlayStation, PC, Nintendo (buit = va sola)",
             name: "Nom de la plataforma",
         },
         errors: {

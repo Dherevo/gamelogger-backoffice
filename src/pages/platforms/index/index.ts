@@ -28,6 +28,11 @@ class PlatformsIndexPage extends Vue {
                     name: 'name',
                     sortable: true,
                 },
+                {
+                    header: $t('platform.labels.family'),
+                    name: 'family',
+                    sortable: true,
+                },
             ])
             .setItemOptions((item: Platform) => [
                 {
