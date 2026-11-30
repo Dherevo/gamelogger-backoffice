@@ -139,6 +139,11 @@ export default class Game extends Model {
         return http.delete(`/admin/games/${this.id}/icon`).promise();
     }
 
+    /** Spanish/English names IGDB has for games with an IGDB id: with dry only lists them, otherwise stores them. */
+    static igdbNames(dry: boolean): Promise<{ dry: boolean, names: { game_id: number, name: string, locale: string, text: string }[] }> {
+        return http.post('/admin/games/igdb-names').data({ dry: dry ? 1 : 0 }).promise();
+    }
+
     /** Groups of games whose names only differ in punctuation, case or spaces. */
     static duplicates(): Promise<DuplicateGroup[]> {
         return http.get('/admin/games/duplicates').promise() as Promise<DuplicateGroup[]>;

@@ -42,6 +42,34 @@ class GamesIndexPage extends Vue {
             .finally(() => { this.merging = false; });
     }
 
+    fetchingNames = false;
+
+    // Lists the names IGDB has in Spanish/English for games without them, asks, and stores them
+    fetchIgdbNames() {
+        if (this.fetchingNames) return;
+        this.fetchingNames = true;
+
+        Game.igdbNames(true)
+            .then(found => {
+                if (!found.names.length) {
+                    App.notification($t('game.index.namesNone')).setType('success').setTime(4000).show();
+                    return null;
+                }
+                const list = found.names.slice(0, 40).map(n => '[' + n.locale + '] ' + n.name + ' → ' + n.text).join('<br>');
+                const more = found.names.length > 40 ? '<br>…' : '';
+                return App.confirm($t('game.index.namesConfirm', { n: found.names.length }) + '<br><br>' + list + more)
+                    .then((accepted: boolean) => accepted ? Game.igdbNames(false) : null);
+            })
+            .then(done => {
+                if (done) {
+                    App.notification($t('game.index.namesDone', { n: done.names.length })).setType('success').setTime(5000).show();
+                    this.table.refresh();
+                }
+            })
+            .catch(() => App.notification($t('game.index.namesError')).setType('error').setTime(5000).show())
+            .finally(() => { this.fetchingNames = false; });
+    }
+
     created() {
         Store.clear('message');
         this.configureTable();
