@@ -10,6 +10,9 @@
                                     type="search"
                                     :placeholder="$t('generic.search')"
                                     @stop="table.refresh()"/>
+                        <Btn ripple class="secondary" :disabled="merging" @click="mergeDuplicates()">
+                            {{ merging ? $t('game.index.merging') : $t('game.index.merge') }}
+                        </Btn>
                         <Btn ripple link="/games/create" class="primary">
                             <SvgIcon name="prime/plus"/> {{ $t('game.index.create') }}
                         </Btn>

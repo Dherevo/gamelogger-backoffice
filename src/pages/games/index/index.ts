@@ -15,6 +15,32 @@ class GamesIndexPage extends Vue {
 
     table: Table = Table.create();
     message: string = Store.getSync('message');
+    merging = false;
+
+    // Lists the games added from IGDB that are really a Steam game, asks, and merges them
+    mergeDuplicates() {
+        if (this.merging) return;
+        this.merging = true;
+
+        Game.mergeIgdbDuplicates(true)
+            .then(found => {
+                if (!found.merged.length) {
+                    App.notification($t('game.index.mergeNone')).setType('success').setTime(4000).show();
+                    return null;
+                }
+                const list = found.merged.map(m => `#${m.duplicate_id} ${m.name} → #${m.game_id}`).join('<br>');
+                return App.confirm(`${$t('game.index.mergeConfirm', { n: found.merged.length })}<br><br>${list}`)
+                    .then((accepted: boolean) => accepted ? Game.mergeIgdbDuplicates(false) : null);
+            })
+            .then(done => {
+                if (done) {
+                    App.notification($t('game.index.mergeDone', { n: done.merged.length })).setType('success').setTime(5000).show();
+                    this.table.refresh();
+                }
+            })
+            .catch(() => App.notification($t('game.index.mergeError')).setType('error').setTime(5000).show())
+            .finally(() => { this.merging = false; });
+    }
 
     created() {
         Store.clear('message');
