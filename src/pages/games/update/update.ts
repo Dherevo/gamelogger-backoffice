@@ -3,7 +3,7 @@ import { App, FormInput, IOption, Loader, Validator, $t } from 'lib';
 import Game, { GAME_LOCALES, GameLocale, STEAM_LANGUAGES } from '@/models/game';
 import Platform from '@/models/platform';
 import PlatformGame from '@/models/platformGame';
-import Achievement from '@/models/achievement';
+import Achievement, { RaPlatformMatches } from '@/models/achievement';
 import GamesForm from '@/pages/games/form/form.vue';
 
 @Component({
@@ -41,6 +41,12 @@ class GamesUpdatePage extends Vue {
     changingStory: Record<number, boolean> = {};
     syncingAchievements: boolean = false;
     syncingGame: boolean = false;
+
+    // RetroAchievements: matches per platform, picked by hand before importing
+    raOpen: boolean = false;
+    raLoading: boolean = false;
+    raImporting: number = 0;   // id of the RetroAchievements game being imported
+    raMatches: RaPlatformMatches[] = [];
 
     created() {
         const id = (this as any).$route?.params?.id as string;
@@ -290,6 +296,43 @@ class GamesUpdatePage extends Vue {
                 App.notification(msg).setType('error').setTime(5000).show();
             })
             .finally(() => { this.syncingAchievements = false; });
+    }
+
+    /** Looks for this game on RetroAchievements (for the consoles it has) and lists what it finds to pick from. */
+    openRetroAchievements() {
+        if (this.raLoading) return;
+        this.raOpen = true;
+        this.raLoading = true;
+        this.raMatches = [];
+        Achievement.searchRetroAchievements(this.game.id)
+            .then(matches => { this.raMatches = matches; })
+            .catch(error => {
+                const code = error?.data?.error;
+                App.notification(code === 'ra.not_configured' ? $t('game.achievements.ra.errors.notConfigured') : $t('game.achievements.ra.errors.generic'))
+                    .setType('error').setTime(5000).show();
+                this.raOpen = false;
+            })
+            .finally(() => { this.raLoading = false; });
+    }
+
+    importRetroAchievements(platformGameId: number, raGameId: number) {
+        if (this.raImporting) return;
+        this.raImporting = raGameId;
+        Achievement.importRetroAchievements(this.game.id, platformGameId, raGameId)
+            .then(res => {
+                App.notification($t('game.achievements.ra.imported', { added: res.added, total: res.total })).setType('success').setTime(4000).show();
+                this.raOpen = false;
+                this.achievementsOffset = 0;
+                this.loadAchievements();
+            })
+            .catch(error => {
+                const code = error?.data?.error;
+                const msg = code === 'ra.already_used' ? $t('game.achievements.ra.errors.alreadyUsed')
+                    : code === 'ra.no_achievements' ? $t('game.achievements.ra.errors.none')
+                    : $t('game.achievements.ra.errors.generic');
+                App.notification(msg).setType('error').setTime(5000).show();
+            })
+            .finally(() => { this.raImporting = 0; });
     }
 
     /** Platforms of this game that already have a "story completed" achievement chosen. */

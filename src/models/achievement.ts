@@ -13,6 +13,13 @@ export interface AchievementListResponse {
  * and `icon` (external URL) are read-only — they come from the platform sync.
  * `title` and `description` are editable for manual corrections.
  */
+export interface RaPlatformMatches {
+    platform_game_id: number;
+    platform: string;
+    imported: number;
+    candidates: { id: number; title: string; achievements: number; exact: boolean }[];
+}
+
 export default class Achievement extends Model {
 
     id: number = 0;
@@ -60,6 +67,16 @@ export default class Achievement extends Model {
      */
     static syncFromSteam(gameId: number | string): Promise<{ added: number; total: number }> {
         return http.post(`/admin/games/${gameId}/achievements/sync`).promise() as Promise<any>;
+    }
+
+    /** RetroAchievements games that could be this game, per platform of it that has a RetroAchievements console. */
+    static searchRetroAchievements(gameId: number | string): Promise<RaPlatformMatches[]> {
+        return http.get(`/admin/games/${gameId}/retroachievements`).promise() as Promise<any>;
+    }
+
+    /** Stores the achievements of a RetroAchievements game as those of one platform of the game. */
+    static importRetroAchievements(gameId: number | string, platformGameId: number, raGameId: number): Promise<{ added: number; total: number }> {
+        return http.post(`/admin/games/${gameId}/retroachievements`).data({ platform_game_id: platformGameId, ra_game_id: raGameId }).promise() as Promise<any>;
     }
 
     save(): Promise<any> {
