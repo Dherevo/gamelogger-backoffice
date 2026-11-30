@@ -146,6 +146,9 @@
                 <Btn ripple class="no-fill small" :loading="syncingAchievements" @click="syncAchievementsFromSteam()">
                     <SvgIcon name="prime/refresh"/> {{ $t('game.achievements.sync.button') }}
                 </Btn>
+                <Btn ripple class="no-fill small" :loading="raLoading" @click="openRetroAchievements()">
+                    <SvgIcon name="prime/refresh"/> {{ $t('game.achievements.ra.button') }}
+                </Btn>
                 <div v-if="achievementsTotal > 0" class="achievements-pager">
                     <Btn ripple class="no-fill small" :disabled="achievementsOffset <= 0" @click="prevAchievementsPage()">
                         <SvgIcon name="prime/chevron-left"/>
@@ -173,6 +176,23 @@
             </template>
             <div v-else-if="achievementsTotal > 0" class="story-hint m-bottom-15">
                 {{ $t('game.achievements.story.hint') }}
+            </div>
+
+            <div v-if="raOpen" class="ra-panel m-bottom-15">
+                <p v-if="raLoading">{{ $t('game.achievements.ra.searching') }}</p>
+                <p v-else-if="!raMatches.length" class="ra-empty">{{ $t('game.achievements.ra.noConsole') }}</p>
+                <div v-for="m in raMatches" :key="m.platform_game_id" class="ra-platform">
+                    <h3 class="ra-platform-name">{{ m.platform }}<small v-if="m.imported"> · {{ $t('game.achievements.ra.already', { n: m.imported }) }}</small></h3>
+                    <p v-if="!m.candidates.length" class="ra-empty">{{ $t('game.achievements.ra.noMatch') }}</p>
+                    <div v-for="c in m.candidates" :key="c.id" class="ra-candidate">
+                        <span class="ra-title"><strong v-if="c.exact">★ </strong>{{ c.title }}</span>
+                        <span class="ra-count">{{ $t('game.achievements.ra.count', { n: c.achievements }) }}</span>
+                        <Btn ripple class="primary small" :loading="raImporting === c.id" :disabled="!!raImporting" @click="importRetroAchievements(m.platform_game_id, c.id)">
+                            {{ $t('game.achievements.ra.import') }}
+                        </Btn>
+                    </div>
+                </div>
+                <Btn ripple class="no-fill small" @click="raOpen = false">{{ $t('generic.cancel') }}</Btn>
             </div>
 
             <Loader v-if="!achievementsLoaded" />

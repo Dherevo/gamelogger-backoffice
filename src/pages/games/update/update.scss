@@ -179,3 +179,21 @@
         white-space: nowrap;
     }
 }
+
+.achievements-card .ra-panel {
+    border: 1px solid #4a4a48;
+    border-radius: 8px;
+    padding: 12px 14px;
+
+    .ra-platform-name { margin: 8px 0 6px; font-size: 0.95rem; small { opacity: 0.6; font-weight: normal; } }
+    .ra-empty { opacity: 0.7; }
+    .ra-candidate {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 0;
+
+        .ra-title { flex: 1; min-width: 0; }
+        .ra-count { opacity: 0.6; font-size: 0.85rem; white-space: nowrap; }
+    }
+}
