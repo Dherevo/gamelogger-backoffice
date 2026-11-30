@@ -121,6 +121,12 @@ const ca = Utils.merge(locale_ca, {
         index: {
             title: "Jocs",
             create: "Nou joc",
+            merge: "Fusiona duplicats d'IGDB",
+            merging: "Fusionant…",
+            mergeNone: "No hi ha cap duplicat.",
+            mergeConfirm: "Es fusionaran {{n}} jocs amb el seu joc de Steam:",
+            mergeDone: "S'han fusionat {{n}} jocs.",
+            mergeError: "No s'ha pogut fusionar.",
         },
         labels: {
             name: "Nom",

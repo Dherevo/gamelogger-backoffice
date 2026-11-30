@@ -133,6 +133,11 @@ export default class Game extends Model {
         return http.delete(`/admin/games/${this.id}/icon`).promise();
     }
 
+    /** Games added from IGDB that duplicate a Steam game: with dry only lists them, otherwise merges them. */
+    static mergeIgdbDuplicates(dry: boolean): Promise<{ dry: boolean, merged: { duplicate_id: number, name: string, game_id: number, steam_appid: string }[] }> {
+        return http.post('/admin/games/merge-igdb-duplicates').data({ dry: dry ? 1 : 0 }).promise();
+    }
+
     /** Re-read the game's Steam info and images right now (no queue). */
     syncNow(): Promise<any> {
         return http.post(`/admin/games/${this.id}/sync`).promise();

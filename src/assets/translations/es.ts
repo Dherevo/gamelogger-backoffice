@@ -121,6 +121,12 @@ const es = Utils.merge(locale_es, {
         index: {
             title: "Juegos",
             create: "Nuevo juego",
+            merge: "Fusionar duplicados de IGDB",
+            merging: "Fusionando…",
+            mergeNone: "No hay ningún duplicado.",
+            mergeConfirm: "Se fusionarán {{n}} juegos con su juego de Steam:",
+            mergeDone: "Se han fusionado {{n}} juegos.",
+            mergeError: "No se ha podido fusionar.",
         },
         labels: {
             name: "Nombre",
