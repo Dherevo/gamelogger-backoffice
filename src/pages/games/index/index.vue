@@ -1,9 +1,9 @@
 <template>
-    <div id="games-index-page" @click="closeMenus">
+    <div id="games-index-page" class="list-page" @click="closeMenus">
         <Message severity="success" class="m-bottom-20" v-if="message">{{ message }}</Message>
         <AppTable :table="table">
             <template #header>
-                <div class="games-toolbar">
+                <div class="list-toolbar">
                     <h1 class="h6 m-bottom-0">{{ $t('game.index.title') }}</h1>
 
                     <div class="toolbar-search">
@@ -71,8 +71,8 @@
                     <div class="filter-group">
                         <div class="filter-group-title">{{ $t('game.index.groupData') }}</div>
                         <div class="filter-group-fields">
-                            <FormInput type="text" :label="$t('game.labels.publisher')" v-model="table.filters.publisher" @stop="applyFilters"/>
-                            <FormInput type="text" :label="$t('game.labels.developer')" v-model="table.filters.developer" @stop="applyFilters"/>
+                            <SuggestInput :label="$t('game.labels.publisher')" v-model="table.filters.publisher" :fetch="suggestPublishers" @update:modelValue="applyFiltersSoon"/>
+                            <SuggestInput :label="$t('game.labels.developer')" v-model="table.filters.developer" :fetch="suggestDevelopers" @update:modelValue="applyFiltersSoon"/>
                             <FormInput type="number" :label="$t('game.filters.yearFrom')" v-model="table.filters.year_from" @stop="applyFilters"/>
                             <FormInput type="number" :label="$t('game.filters.yearTo')" v-model="table.filters.year_to" @stop="applyFilters"/>
                         </div>
@@ -84,7 +84,7 @@
                             <FormInput type="select" :label="$t('game.labels.hidden')" :options="yesNo()" :required="false" v-model="table.filters.hidden" @update:modelValue="applyFilters"/>
                             <FormInput type="select" :label="$t('game.labels.story')" :options="yesNo()" :required="false" v-model="table.filters.story" @update:modelValue="applyFilters"/>
                             <FormInput type="select" :label="$t('game.labels.achievements')" :options="yesNo()" :required="false" v-model="table.filters.achievements" @update:modelValue="applyFilters"/>
-                            <FormInput type="select" :label="$t('game.filters.manual')" :options="yesNo()" :required="false" v-model="table.filters.manual" @update:modelValue="applyFilters"/>
+                            <FormInput type="select" :label="$t('game.filters.source')" :options="sourceOptions()" :required="false" v-model="table.filters.source" @update:modelValue="applyFilters"/>
                         </div>
                     </div>
 

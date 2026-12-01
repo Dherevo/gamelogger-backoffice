@@ -3,12 +3,16 @@ import { Component, Vue, toNative } from 'vue-facing-decorator';
 import Game from '@/models/game';
 import Platform from '@/models/platform';
 import Message from 'primevue/message';
+import SuggestInput from '@/components/suggest-input/suggest-input.vue';
 
 // Filters the list sends to the API (anything else in table.filters, like URL state, is ignored).
-const FILTER_KEYS = ['publisher', 'developer', 'year_from', 'year_to', 'hidden', 'manual', 'story', 'achievements', 'platform_id', 'missing'];
+const FILTER_KEYS = ['publisher', 'developer', 'year_from', 'year_to', 'hidden', 'source', 'story', 'achievements', 'platform_id', 'missing'];
+
+// Names are shown as HTML in the select options
+const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] as string));
 
 @Component({
-    components: { AppTable, FormInput, Message }
+    components: { AppTable, FormInput, Message, SuggestInput }
 })
 class GamesIndexPage extends Vue {
 
@@ -53,6 +57,54 @@ class GamesIndexPage extends Vue {
 
     applyFilters() {
         this.table.refresh();
+    }
+
+    private filterTimer: any = null;
+
+    // Text filters with suggestions apply a moment after the last keystroke
+    applyFiltersSoon() {
+        clearTimeout(this.filterTimer);
+        this.filterTimer = setTimeout(() => this.applyFilters(), 450);
+    }
+
+    suggestDevelopers = (q: string) => Game.suggestCredits('developer', q);
+    suggestPublishers = (q: string) => Game.suggestCredits('publisher', q);
+
+    sourceOptions(): IOption[] {
+        return ['steam', 'psn', 'retroachievements', 'igdb', 'manual']
+            .map(v => ({ value: v, content: $t(`game.filters.sources.${v}`) }));
+    }
+
+    /**
+     * Platforms grouped by family: the family itself (value family:<name>, every console of it) followed by its
+     * consoles, indented. Platforms alone in their family, or without one, are plain options.
+     */
+    groupedPlatforms(platforms: Platform[]): IOption[] {
+        const families = new Map<string, Platform[]>();
+        const alone: Platform[] = [];
+        for (const p of platforms) {
+            if (p.family) families.set(p.family, [...(families.get(p.family) ?? []), p]);
+            else alone.push(p);
+        }
+
+        const out: { sort: string, options: IOption[] }[] = [];
+        for (const [family, list] of families) {
+            if (list.length === 1) {
+                alone.push(list[0]);
+                continue;
+            }
+            out.push({
+                sort: family.toLowerCase(),
+                options: [
+                    { value: `family:${family}`, content: `<strong>${esc(family)}</strong> <small>(${esc($t('game.filters.allFamily'))})</small>` },
+                    ...list.sort((a, b) => a.name.localeCompare(b.name))
+                        .map(p => ({ value: String(p.id), content: `&nbsp;&nbsp;&nbsp;&nbsp;${esc(p.name)}` })),
+                ],
+            });
+        }
+        for (const p of alone) out.push({ sort: p.name.toLowerCase(), options: [{ value: String(p.id), content: `<strong>${esc(p.name)}</strong>` }] });
+
+        return out.sort((a, b) => a.sort.localeCompare(b.sort)).flatMap(g => g.options);
     }
 
     clearFilters() {
@@ -143,7 +195,7 @@ class GamesIndexPage extends Vue {
 
         // Platforms come from the API, so their filter options are filled once they are loaded.
         Platform.list()
-            .then(platforms => { this.platformOptions = platforms.map(p => ({ value: String(p.id), content: p.name })); })
+            .then(platforms => { this.platformOptions = this.groupedPlatforms(platforms); })
             .catch(() => { /* the rest of the filters still work */ });
     }
 
@@ -220,6 +272,7 @@ class GamesIndexPage extends Vue {
                 },
             ])
             .setItemOptions((item: Game) => [
+                ...this.syncOptions(item),
                 {
                     label: $t('generic.edit'),
                     icon: 'prime/pencil',
@@ -241,6 +294,30 @@ class GamesIndexPage extends Vue {
                     .FirstPage().PrevPage().Numbers().NextPage().LastPage().PerPageSelector(),
                 25
             );
+    }
+
+    // One button per store the game has an id on: fills in the images and data it lacks from there
+    syncOptions(item: Game) {
+        const stores: Record<string, { icon: string, label: string }> = {
+            steam: { icon: 'awesome-brands/steam', label: $t('game.index.syncSteam') },
+            psn: { icon: 'awesome-brands/playstation', label: $t('game.index.syncPsn') },
+            retroachievements: { icon: 'tabler/trophy', label: $t('game.index.syncRa') },
+        };
+
+        return (item.sync_sources ?? []).filter(src => stores[src]).map(src => ({
+            label: stores[src].label,
+            icon: stores[src].icon,
+            command: () => this.syncFrom(item, src),
+        }));
+    }
+
+    syncFrom(item: Game, source: string) {
+        Game.syncSource(item.id, source)
+            .then(() => {
+                App.notification($t('game.index.syncDone', { name: item.name })).setType('success').setTime(3000).show();
+                this.table.refresh();
+            })
+            .catch(() => App.notification($t('game.index.syncError')).setType('error').setTime(5000).show());
     }
 
     delete(game: Game) {

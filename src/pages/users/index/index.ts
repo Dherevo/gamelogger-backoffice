@@ -1,5 +1,4 @@
 import { App, AppTable, FormInput, IOption, PaginatorStructure, Store, Table, $t } from 'lib';
-import type { TableFilter } from 'lib/src/widgets/app-table/table';
 import { Component, Vue, toNative } from 'vue-facing-decorator';
 import User from '@/models/user';
 import Message from 'primevue/message';
@@ -27,27 +26,35 @@ class UsersIndexPage extends Vue {
         ];
     }
 
-    filters(): TableFilter[] {
-        const select = (name: string, label: string, options: IOption[], width = 150): TableFilter => ({
-            type: 'select', name, label, width, props: { options, required: false },
-        });
+    filtersOpen = false;
 
+    visibilityOptions(): IOption[] {
+        return ['public', 'friends', 'private'].map(v => ({ value: v, content: $t(`users.visibility.${v}`) }));
+    }
+
+    localeOptions(): IOption[] {
         return [
-            select('admin', $t('users.labels.admin'), this.yesNo()),
-            select('steam', $t('users.labels.steamLinked'), this.yesNo()),
-            select('visibility', $t('users.labels.visibility'), ['public', 'friends', 'private']
-                .map(v => ({ value: v, content: $t(`users.visibility.${v}`) }))),
-            select('locale', $t('users.labels.locale'), [
-                { value: 'ca', content: 'Català' },
-                { value: 'es', content: 'Castellano' },
-                { value: 'en', content: 'English' },
-                { value: 'none', content: $t('users.filters.localeNone') },
-            ]),
-            select('games', $t('users.filters.hasGames'), this.yesNo()),
-            { type: 'date', name: 'created_from', label: $t('users.filters.createdFrom'), width: 160 },
-            { type: 'date', name: 'created_to', label: $t('users.filters.createdTo'), width: 160 },
-            select('deleted', $t('users.filters.deactivated'), this.yesNo()),
+            { value: 'ca', content: 'Catal\u00e0' },
+            { value: 'es', content: 'Castellano' },
+            { value: 'en', content: 'English' },
+            { value: 'none', content: $t('users.filters.localeNone') },
         ];
+    }
+
+    get activeFilterCount(): number {
+        return FILTER_KEYS.filter(k => {
+            const v = this.table.filters[k];
+            return v !== undefined && v !== null && v !== '';
+        }).length;
+    }
+
+    applyFilters() {
+        this.table.refresh();
+    }
+
+    clearFilters() {
+        for (const key of FILTER_KEYS) delete this.table.filters[key];
+        this.table.refresh();
     }
 
     /** The date filters hold a Time object; the API wants YYYY-MM-DD. */
@@ -58,7 +65,6 @@ class UsersIndexPage extends Vue {
     configureTable() {
         this.table
             .gridlines()
-            .setFilters(this.filters())
             .fetch(resolve => {
                 const params: any = {
                     search: this.table.filters.search,

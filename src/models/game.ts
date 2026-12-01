@@ -58,6 +58,7 @@ export default class Game extends Model {
     has_story_achievement: boolean = false; // a "story completed" achievement has been chosen (list only)
     achievements_count: number = 0;         // synced achievements (list only)
     platform_names: string[] = [];          // platforms the game is attached to (list only)
+    sync_sources: string[] = [];            // stores the game has an id on: steam, psn, retroachievements (list only)
 
     // Per-locale name translations (only present after findById()).
     translations: Record<GameLocale, string> = { ca: '', es: '', en: '' };
@@ -186,6 +187,11 @@ export default class Game extends Model {
     /** Re-read the game's Steam info and images right now (no queue). */
     syncNow(): Promise<any> {
         return http.post(`/admin/games/${this.id}/sync`).promise();
+    }
+
+    /** Fill in what the game lacks from one of its stores (steam, psn or retroachievements). */
+    static syncSource(id: number, source: string): Promise<any> {
+        return http.post(`/admin/games/${id}/sync/${source}`).promise();
     }
 
     uploadCover(file: File): Promise<any> {
