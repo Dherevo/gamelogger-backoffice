@@ -103,6 +103,20 @@
                     </div>
                 </div>
             </template>
+            <template #col-actions="{ item }">
+                <div class="row-actions">
+                    <button v-for="src in item.sync_sources" :key="src" class="row-btn" :class="{ busy: syncing[item.id + src] }"
+                            :title="syncLabel(src)" :disabled="syncing[item.id + src]" @click.stop="syncFrom(item, src)">
+                        <SvgIcon :name="syncIcon(src)"/>
+                    </button>
+                    <router-link :to="`/games/update/${item.id}`" class="row-btn" :title="$t('generic.edit')">
+                        <SvgIcon name="gl/pencil"/>
+                    </router-link>
+                    <button class="row-btn row-btn--danger" :title="$t('generic.delete')" @click.stop="deleteGame(item)">
+                        <SvgIcon name="gl/trash"/>
+                    </button>
+                </div>
+            </template>
         </AppTable>
     </div>
 </template>

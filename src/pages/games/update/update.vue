@@ -6,11 +6,11 @@
         <template v-else>
 
         <!-- Header -->
-        <div class="update-head">
-            <Btn ripple class="link" @click="to('/games')">
-                <SvgIcon name="prime/arrow-left"/> {{ $t('generic.back') }}
-            </Btn>
-            <h1 class="h2 m-bottom-0">{{ game.name || $t('game.update.title') }}</h1>
+        <div class="page-head">
+            <router-link to="/games" class="gl-btn gl-btn--secondary gl-btn--sm">
+                <SvgIcon name="gl/arrow-left"/> {{ $t('generic.back') }}
+            </router-link>
+            <h1>{{ game.name || $t('game.update.title') }}</h1>
         </div>
 
         <!-- Sections -->

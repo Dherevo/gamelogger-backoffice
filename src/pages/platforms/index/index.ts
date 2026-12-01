@@ -33,27 +33,16 @@ class PlatformsIndexPage extends Vue {
                     name: 'family',
                     sortable: true,
                 },
-            ])
-            .setItemOptions((item: Platform) => [
-                {
-                    label: $t('generic.edit'),
-                    icon: 'prime/pencil',
-                    command: () => {
-                        Store.set('platform', item);
-                        this.to(`/platforms/update/${item.id}`);
-                    },
-                },
-                {
-                    label: $t('generic.delete'),
-                    icon: 'prime/trash',
-                    command: () => {
-                        this.delete(item);
-                    },
-                },
-            ], 'alwaysIcons');
+                { header: '', name: 'actions', fixed: true, width: 130 },
+            ]);
     }
 
-    delete(platform: Platform) {
+    editPlatform(item: Platform) {
+        Store.set('platform', item);
+        this.to(`/platforms/update/${item.id}`);
+    }
+
+    deletePlatform(platform: Platform) {
         App.confirm(`<div class="flex-row gap10">
             <i class="pi pi-exclamation-triangle"></i>
             <div>${$t('platform.modals.delete.text')}</div>

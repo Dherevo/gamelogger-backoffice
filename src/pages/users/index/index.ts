@@ -145,24 +145,9 @@ class UsersIndexPage extends Vue {
                     name: 'isAdmin',
                     value: (item: User) => item.isAdmin ? $t('generic.yes') : $t('generic.no'),
                 },
+                { header: '', name: 'actions', fixed: true, width: 130 },
             ])
-            .setItemOptions((item: User) => [
-                {
-                    label: $t('generic.edit'),
-                    icon: 'prime/pencil',
-                    command: () => {
-                        Store.set('user', item);
-                        this.to(`/users/update/${item.id}`);
-                    },
-                },
-                {
-                    label: $t('generic.delete'),
-                    icon: 'prime/trash',
-                    command: () => {
-                        this.delete(item);
-                    },
-                },
-            ], 'alwaysIcons')
+
             .paginator(
                 PaginatorStructure.create()
                     .Text($t('backoffice.pagination', { first: '{first}', last: '{last}', totalRecords: '{totalRecords}' }))
@@ -171,7 +156,12 @@ class UsersIndexPage extends Vue {
             );
     }
 
-    delete(user: User) {
+    editUser(item: User) {
+        Store.set('user', item);
+        this.to(`/users/update/${item.id}`);
+    }
+
+    deleteUser(user: User) {
         App.confirm(`<div class="flex-row gap10">
             <i class="pi pi-exclamation-triangle"></i>
             <div>${$t('users.modals.delete.text')}</div>

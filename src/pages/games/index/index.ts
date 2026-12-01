@@ -238,7 +238,7 @@ class GamesIndexPage extends Vue {
                 });
             })
             .setColumns([
-                { header: $t('game.labels.name'), name: 'name', sortable: true },
+                { header: $t('game.labels.name'), name: 'name', sortable: true, width: 380, overflow: 'dots' },
                 {
                     header: $t('game.labels.year'),
                     name: 'year',
@@ -270,24 +270,8 @@ class GamesIndexPage extends Vue {
                     sortable: true,
                     value: (item: Game) => item.has_story_achievement ? $t('generic.yes') : $t('generic.no'),
                 },
+                { header: '', name: 'actions', fixed: true, width: 200 },
             ])
-            .setItemOptions((item: Game) => [
-                ...this.syncOptions(item),
-                {
-                    label: $t('generic.edit'),
-                    icon: 'prime/pencil',
-                    command: () => {
-                        this.to(`/games/update/${item.id}`);
-                    },
-                },
-                {
-                    label: $t('generic.delete'),
-                    icon: 'prime/trash',
-                    command: () => {
-                        this.delete(item);
-                    },
-                },
-            ], 'alwaysIcons')
             .paginator(
                 PaginatorStructure.create()
                     .Text($t('backoffice.pagination', { first: '{first}', last: '{last}', totalRecords: '{totalRecords}' }))
@@ -297,30 +281,32 @@ class GamesIndexPage extends Vue {
     }
 
     // One button per store the game has an id on: fills in the images and data it lacks from there
-    syncOptions(item: Game) {
-        const stores: Record<string, { icon: string, label: string }> = {
-            steam: { icon: 'awesome-brands/steam', label: $t('game.index.syncSteam') },
-            psn: { icon: 'awesome-brands/playstation', label: $t('game.index.syncPsn') },
-            retroachievements: { icon: 'tabler/trophy', label: $t('game.index.syncRa') },
-        };
+    syncing: Record<string, boolean> = {};
 
-        return (item.sync_sources ?? []).filter(src => stores[src]).map(src => ({
-            label: stores[src].label,
-            icon: stores[src].icon,
-            command: () => this.syncFrom(item, src),
-        }));
+    syncLabel(source: string): string {
+        return { steam: $t('game.index.syncSteam'), psn: $t('game.index.syncPsn'), retroachievements: $t('game.index.syncRa') }[source] ?? source;
+    }
+
+    // The store logo with a small "refresh" badge: it re-reads the game from there
+    syncIcon(source: string): string {
+        return { steam: 'gl/steam-sync', psn: 'gl/psn-sync', retroachievements: 'gl/ra-sync' }[source] ?? 'gl/steam-sync';
     }
 
     syncFrom(item: Game, source: string) {
+        const key = item.id + source;
+        if (this.syncing[key]) return;
+        this.syncing[key] = true;
+
         Game.syncSource(item.id, source)
             .then(() => {
                 App.notification($t('game.index.syncDone', { name: item.name })).setType('success').setTime(3000).show();
                 this.table.refresh();
             })
-            .catch(() => App.notification($t('game.index.syncError')).setType('error').setTime(5000).show());
+            .catch(() => App.notification($t('game.index.syncError')).setType('error').setTime(5000).show())
+            .finally(() => { this.syncing[key] = false; });
     }
 
-    delete(game: Game) {
+    deleteGame(game: Game) {
         App.confirm(`<div class="flex-row gap10">
             <i class="pi pi-exclamation-triangle"></i>
             <div>${$t('game.modals.delete.text')}</div>

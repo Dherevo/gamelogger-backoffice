@@ -1,5 +1,7 @@
 .list-page {
 
+    td.text-ellipsis > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
     // The menus open over the table: the toolbar and the table must not clip them
     .app-table { overflow: visible; }
 

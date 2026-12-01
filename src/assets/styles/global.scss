@@ -1,97 +1,82 @@
-
-// Card component — base style used across all backoffice pages
-.card {
-    background-color: var(--gl-surface);
-    border: solid 1px var(--gl-border);
-    border-radius: var(--gl-radius-lg);
-    padding: 25px;
-    transition: box-shadow var(--duration-normal) ease;
-}
+// Base of the backoffice: Inter, dark surfaces, clear hierarchy. Tokens live in variables.scss.
 
 #app {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--background-color);
-    font-family: var(--font-family);
-    font-size: var(--text-md);
-    color: var(--text-color);
+    background-color: var(--gl-bg);
+    font-family: var(--gl-font);
+    font-size: 0.95rem;
+    color: var(--gl-text);
 
-    main {
-        flex: 1;
-    }
+    main { flex: 1; }
 }
 
 body {
-    font-family: var(--font-family);
-    font-size: var(--text-md);
-    color: var(--text-color);
-    background-color: var(--background-color);
     margin: 0;
+    background-color: var(--gl-bg);
+    color: var(--gl-text);
+    font-family: var(--gl-font);
+    -webkit-font-smoothing: antialiased;
 }
 
-// Headings — normal case, bold
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6 {
+button, input, textarea, select { font-family: inherit; }
+
+a { color: var(--gl-accent-soft); }
+
+// Headings
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    margin: 0 0 12px;
+    color: var(--gl-text);
     font-weight: 700;
-    letter-spacing: -0.3px;
-    color: var(--text-color-strong);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+h1, .h1 { font-size: 1.6rem; }
+h2, .h2 { font-size: 1.4rem; }
+h3, .h3 { font-size: 1.15rem; }
+h4, h5, h6, .h4, .h5, .h6 { font-size: 1rem; }
+
+// Cards: the container of a section
+.card {
+    background-color: var(--gl-surface);
+    border: 1px solid var(--gl-border);
+    border-radius: var(--gl-radius-lg);
+    padding: 24px;
 }
 
-h1 { font-size: var(--text-2xl); margin: 0 0 15px; }
-h2 { font-size: var(--text-xl);  margin: 30px 0 20px; }
-h3 { font-size: var(--text-lg); }
+// Fields
+.form-input label, .form-input span.label {
+    color: var(--gl-text-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+.form-input + .form-input { margin-top: 16px; }
 
-// Buttons — real rounding + smooth state transitions
-.p-button,
-.btn {
-    font-family: var(--font-family);
-    border-radius: var(--border-radius-sm);
-    transition: background-color var(--duration-normal) ease,
-                box-shadow var(--duration-normal) ease,
-                color var(--duration-normal) ease,
-                transform var(--duration-fast) ease;
+input, textarea, input.p-inputtext {
+    color: var(--gl-text);
+    border-radius: var(--gl-radius);
+    transition: border-color 0.15s, box-shadow 0.15s;
 
-    &:active {
-        transform: translateY(1px);
+    &::placeholder { color: var(--gl-text-dim); }
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+        border-color: var(--gl-accent);
+        box-shadow: 0 0 0 3px var(--highlight);
     }
 }
 
-// PrimeVue components — reasonable rounding
-.p-inputtext,
-.p-textarea,
-.p-dropdown,
-.p-select,
-.p-multiselect,
-.p-tag,
-.p-chip,
-.p-badge,
-.p-paginator,
-.p-message,
-.p-toast-message {
-    border-radius: var(--border-radius-sm);
+// PrimeVue components: same rounding as the rest
+.p-inputtext, .p-textarea, .p-dropdown, .p-select, .p-multiselect, .p-tag, .p-chip, .p-badge, .p-paginator, .p-message, .p-toast-message {
+    border-radius: var(--gl-radius);
+}
+.p-dropdown-panel, .p-select-overlay, .p-multiselect-panel, .p-dialog, .p-dialog-content, .p-toast, .p-datatable, .p-datatable-table-container, .p-overlay, .p-popover, .p-tieredmenu {
+    border-radius: var(--gl-radius-lg);
 }
 
-.p-dropdown-panel,
-.p-select-overlay,
-.p-multiselect-panel,
-.p-dialog,
-.p-dialog-content,
-.p-toast,
-.p-datatable,
-.p-datatable-table-container,
-.p-overlay,
-.p-popover,
-.p-tieredmenu,
-.p-breadcrumb {
-    border-radius: var(--border-radius);
-}
-
-
-// Etiquetes dels camps de la lib (venen en gris fosc fix)
-.form-input label, .form-input span.label { color: var(--gl-text-muted); }
-
-// PrimeVue (Aura, mode fosc): ajusta les superfícies als tokens del sistema
+// PrimeVue (Aura, dark mode): surfaces follow the tokens
 :root:root {
     --p-content-background: var(--gl-surface);
     --p-content-border-color: var(--gl-border);

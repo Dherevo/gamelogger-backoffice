@@ -196,9 +196,12 @@ $padding-sm:     15px;
 
         #backoffice-page-content {
             background-color: var(--background-color);
-            padding: $padding;
+            padding: 28px 32px 48px;
             flex: 1;
             overflow: auto;
+
+            // The page itself keeps a comfortable width on big screens
+            > div { max-width: 1500px; margin-left: auto; margin-right: auto; }
         }
     }
 
