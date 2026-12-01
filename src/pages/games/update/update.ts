@@ -189,7 +189,7 @@ class GamesUpdatePage extends Vue {
     saveTranslations() {
         if (this.savingTranslations) return;
         this.savingTranslations = true;
-        Promise.all(this.locales.map(locale => this.game.setTranslation(locale)))
+        Promise.all(this.translatedLocales.map(locale => this.game.setTranslation(locale)))
             .then(() => App.notification($t('game.translations.notifications.success')).setType('success').setTime(3000).show())
             .catch(() => App.notification($t('game.translations.notifications.error')).setType('error').setTime(5000).show())
             .finally(() => { this.savingTranslations = false; });
@@ -427,8 +427,8 @@ class GamesUpdatePage extends Vue {
             .finally(() => { this.raImporting = 0; });
     }
 
-    /** Languages an achievement is translated to: the default text (the one synced from the platform) already is English */
-    get achievementLocales(): GameLocale[] {
+    /** Languages names and achievements are translated to: the default text (the one synced from the platform) already is English */
+    get translatedLocales(): GameLocale[] {
         return this.locales.filter(l => l !== 'en');
     }
 
@@ -485,7 +485,7 @@ class GamesUpdatePage extends Vue {
 
         const requests: Promise<any>[] = [a.save()];
         if (this.expandedAchievements[a.id]) {
-            requests.push(...this.achievementLocales.map(locale => a.setTranslation(locale)));
+            requests.push(...this.translatedLocales.map(locale => a.setTranslation(locale)));
         }
 
         Promise.all(requests)

@@ -39,7 +39,8 @@
                         <SvgIcon name="prime/check"/> {{ $t('game.translations.save') }}
                     </Btn>
                 </div>
-                <FormInput v-for="locale in locales" :key="locale"
+                <div class="story-hint m-bottom-15">{{ $t('game.translations.defaultIsEnglish') }}</div>
+                <FormInput v-for="locale in translatedLocales" :key="locale"
                            v-model="game.translations[locale]"
                            :label="$t('game.translations.name') + ' (' + locale.toUpperCase() + ')'"/>
             </div>
@@ -293,7 +294,7 @@
 
                             <div v-if="expandedAchievements[a.id]" class="achievement-expanded">
                                 <div class="story-hint">{{ $t('game.achievements.defaultIsEnglish') }}</div>
-                                <div v-for="locale in achievementLocales" :key="locale" class="achievement-locale">
+                                <div v-for="locale in translatedLocales" :key="locale" class="achievement-locale">
                                     <FormInput v-model="a.translations[locale].title"
                                                :label="$t('game.achievements.title') + ' (' + locale.toUpperCase() + ')'"/>
                                     <FormInput type="textarea"
