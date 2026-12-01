@@ -292,7 +292,8 @@
                             </div>
 
                             <div v-if="expandedAchievements[a.id]" class="achievement-expanded">
-                                <div v-for="locale in locales" :key="locale" class="achievement-locale">
+                                <div class="story-hint">{{ $t('game.achievements.defaultIsEnglish') }}</div>
+                                <div v-for="locale in achievementLocales" :key="locale" class="achievement-locale">
                                     <FormInput v-model="a.translations[locale].title"
                                                :label="$t('game.achievements.title') + ' (' + locale.toUpperCase() + ')'"/>
                                     <FormInput type="textarea"

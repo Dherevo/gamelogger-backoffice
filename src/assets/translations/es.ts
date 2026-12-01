@@ -330,6 +330,7 @@ const es = Utils.merge(locale_es, {
             },
         },
         achievements: {
+            defaultIsEnglish: "El texto de arriba es el predeterminado (inglés): aquí solo están las traducciones.",
             noPlatforms: "Este juego aún no tiene ninguna plataforma: añade una en la pestaña Plataformas.",
             title: "Logros",
             empty: "Este juego todavía no tiene logros sincronizados. Los juegos que nadie ha jugado no los tienen hasta que se sincronizan: usa «Sincronizar con Steam».",

@@ -427,6 +427,11 @@ class GamesUpdatePage extends Vue {
             .finally(() => { this.raImporting = 0; });
     }
 
+    /** Languages an achievement is translated to: the default text (the one synced from the platform) already is English */
+    get achievementLocales(): GameLocale[] {
+        return this.locales.filter(l => l !== 'en');
+    }
+
     /** Platforms of this game that already have a "story completed" achievement chosen. */
     get storyPlatforms(): PlatformGame[] {
         return this.game.platforms.filter(p => p.story_achievement);
@@ -480,7 +485,7 @@ class GamesUpdatePage extends Vue {
 
         const requests: Promise<any>[] = [a.save()];
         if (this.expandedAchievements[a.id]) {
-            requests.push(...this.locales.map(locale => a.setTranslation(locale)));
+            requests.push(...this.achievementLocales.map(locale => a.setTranslation(locale)));
         }
 
         Promise.all(requests)

@@ -330,6 +330,7 @@ const en = Utils.merge(locale_en, {
             },
         },
         achievements: {
+            defaultIsEnglish: "The text above is the default (English): only the translations are here.",
             noPlatforms: "This game has no platform yet: add one in the Platforms tab.",
             title: "Achievements",
             empty: "This game has no synced achievements yet. Games nobody has played have none until they are synced: use \"Sync from Steam\".",
