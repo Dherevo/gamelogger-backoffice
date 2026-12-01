@@ -66,6 +66,9 @@ const ca = Utils.merge(locale_ca, {
             steamHint: "Si el canvies, s'importa la biblioteca del nou compte. Si ho deixes buit, es desvincula (els jocs ja importats es mantenen).",
             openSteam: "Obre el perfil a Steam",
             localeNone: "Sense idioma",
+            groupAccount: "Compte",
+            groupProfile: "Perfil",
+            groupActivity: "Activitat",
             visibilityHint: "Públic: tothom. Amics: només els seus amics. Privat: ningú.",
         },
         errors: {
@@ -155,6 +158,11 @@ const ca = Utils.merge(locale_ca, {
         index: {
             title: "Jocs",
             create: "Nou joc",
+            syncSteam: "Sincronitza amb Steam",
+            syncPsn: "Omple dades de PlayStation",
+            syncRa: "Sincronitza amb RetroAchievements",
+            syncDone: "«{{name}}» actualitzat.",
+            syncError: "No s'ha pogut sincronitzar el joc.",
             filters: "Filtres",
             columns: "Columnes",
             columnsHint: "Marca les columnes que vols veure",
@@ -195,6 +203,9 @@ const ca = Utils.merge(locale_ca, {
         filters: {
             yearFrom: "Any des de",
             yearTo: "Any fins a",
+            source: "Origen",
+            allFamily: "totes",
+            sources: { steam: "Steam", psn: "PlayStation", retroachievements: "RetroAchievements", igdb: "IGDB", manual: "Afegit a mà" },
             manual: "Afegit a mà",
             platform: "Plataforma",
             missing: "Li falta",

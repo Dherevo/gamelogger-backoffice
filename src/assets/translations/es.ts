@@ -66,6 +66,9 @@ const es = Utils.merge(locale_es, {
             steamHint: "Si lo cambias, se importa la biblioteca de la nueva cuenta. Si lo dejas vacío, se desvincula (los juegos ya importados se mantienen).",
             openSteam: "Abrir el perfil en Steam",
             localeNone: "Sin idioma",
+            groupAccount: "Cuenta",
+            groupProfile: "Perfil",
+            groupActivity: "Actividad",
             visibilityHint: "Público: todos. Amigos: solo sus amigos. Privado: nadie.",
         },
         errors: {
@@ -155,6 +158,11 @@ const es = Utils.merge(locale_es, {
         index: {
             title: "Juegos",
             create: "Nuevo juego",
+            syncSteam: "Sincronizar con Steam",
+            syncPsn: "Rellenar datos de PlayStation",
+            syncRa: "Sincronizar con RetroAchievements",
+            syncDone: "«{{name}}» actualizado.",
+            syncError: "No se ha podido sincronizar el juego.",
             filters: "Filtros",
             columns: "Columnas",
             columnsHint: "Marca las columnas que quieres ver",
@@ -195,6 +203,9 @@ const es = Utils.merge(locale_es, {
         filters: {
             yearFrom: "Año desde",
             yearTo: "Año hasta",
+            source: "Origen",
+            allFamily: "todas",
+            sources: { steam: "Steam", psn: "PlayStation", retroachievements: "RetroAchievements", igdb: "IGDB", manual: "Añadido a mano" },
             manual: "Añadido a mano",
             platform: "Plataforma",
             missing: "Le falta",
