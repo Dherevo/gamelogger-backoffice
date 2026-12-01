@@ -1,5 +1,4 @@
 import { App, AppTable, FormInput, IOption, PaginatorStructure, Store, Table, $t } from 'lib';
-import type { TableFilter } from 'lib/src/widgets/app-table/table';
 import { Component, Vue, toNative } from 'vue-facing-decorator';
 import Game from '@/models/game';
 import Platform from '@/models/platform';
@@ -16,6 +15,72 @@ class GamesIndexPage extends Vue {
     table: Table = Table.create();
     message: string = Store.getSync('message');
     merging = false;
+
+    // Toolbar: filters panel, visible-columns menu and tools menu
+    filtersOpen = false;
+    columnsOpen = false;
+    toolsOpen = false;
+    platformOptions: IOption[] = [];
+
+    // Columns shown by default; the rest are enabled from the "Columns" menu (and remembered)
+    readonly defaultColumns = ['name', 'year', 'platform_names', 'hide'];
+    readonly columnsStorageKey = 'gamelogger.games.columns';
+
+    closeMenus() {
+        this.columnsOpen = false;
+        this.toolsOpen = false;
+    }
+
+    toggleFilters() { this.filtersOpen = !this.filtersOpen; this.closeMenus(); }
+    toggleColumns() { this.columnsOpen = !this.columnsOpen; this.toolsOpen = false; }
+    toggleTools() { this.toolsOpen = !this.toolsOpen; this.columnsOpen = false; }
+
+    runTool(action: () => void) {
+        this.toolsOpen = false;
+        action();
+    }
+
+    openDuplicates() {
+        this.to('/game-duplicates');
+    }
+
+    get activeFilterCount(): number {
+        return FILTER_KEYS.filter(k => {
+            const v = this.table.filters[k];
+            return v !== undefined && v !== null && v !== '';
+        }).length;
+    }
+
+    applyFilters() {
+        this.table.refresh();
+    }
+
+    clearFilters() {
+        for (const key of FILTER_KEYS) delete this.table.filters[key];
+        this.table.refresh();
+    }
+
+    setColumnVisible(col: any, visible: boolean) {
+        col.visible = visible;
+        this.saveColumns();
+    }
+
+    private saveColumns() {
+        try {
+            const visible = (this.table.columns as any[]).filter(col => col.visible !== false).map(col => col.name);
+            localStorage.setItem(this.columnsStorageKey, JSON.stringify(visible));
+        } catch { /* the choice just is not remembered */ }
+    }
+
+    private applySavedColumns() {
+        let visible: string[] = this.defaultColumns;
+        try {
+            const saved = JSON.parse(localStorage.getItem(this.columnsStorageKey) ?? 'null');
+            if (Array.isArray(saved)) visible = saved;
+        } catch { /* use the defaults */ }
+
+        for (const col of this.table.columns as any[]) col.visible = visible.includes(col.name);
+    }
 
     // Lists the games added from IGDB that are really a Steam game, asks, and merges them
     mergeDuplicates() {
@@ -73,16 +138,12 @@ class GamesIndexPage extends Vue {
     created() {
         Store.clear('message');
         this.configureTable();
+        this.table._useVisibility = false;
+        this.applySavedColumns();
 
-        // Platforms come from the API, so their filter is added once they are loaded.
+        // Platforms come from the API, so their filter options are filled once they are loaded.
         Platform.list()
-            .then(platforms => this.table.setFilters([...this.baseFilters(), {
-                type: 'select',
-                name: 'platform_id',
-                label: $t('game.filters.platform'),
-                width: 180,
-                props: { options: platforms.map(p => ({ value: String(p.id), content: p.name })), required: false },
-            }]))
+            .then(platforms => { this.platformOptions = platforms.map(p => ({ value: String(p.id), content: p.name })); })
             .catch(() => { /* the rest of the filters still work */ });
     }
 
@@ -93,38 +154,14 @@ class GamesIndexPage extends Vue {
         ];
     }
 
-    baseFilters(): TableFilter[] {
-        const yesNoSelect = (name: string, label: string): TableFilter => ({
-            type: 'select', name, label, width: 150, props: { options: this.yesNo(), required: false },
-        });
-
-        return [
-            { type: 'text', name: 'publisher', label: $t('game.labels.publisher'), width: 180 },
-            { type: 'text', name: 'developer', label: $t('game.labels.developer'), width: 180 },
-            { type: 'number', name: 'year_from', label: $t('game.filters.yearFrom'), width: 120 },
-            { type: 'number', name: 'year_to', label: $t('game.filters.yearTo'), width: 120 },
-            yesNoSelect('hidden', $t('game.labels.hidden')),
-            yesNoSelect('story', $t('game.labels.story')),
-            yesNoSelect('achievements', $t('game.labels.achievements')),
-            yesNoSelect('manual', $t('game.filters.manual')),
-            {
-                type: 'select',
-                name: 'missing',
-                label: $t('game.filters.missing'),
-                width: 180,
-                props: {
-                    required: false,
-                    options: ['icon', 'logo', 'publisher', 'developer', 'year', 'genres']
-                        .map(field => ({ value: field, content: $t(`game.filters.missingOptions.${field}`) })),
-                },
-            },
-        ];
+    missingOptions(): IOption[] {
+        return ['icon', 'logo', 'publisher', 'developer', 'year', 'genres']
+            .map(field => ({ value: field, content: $t(`game.filters.missingOptions.${field}`) }));
     }
 
     configureTable() {
         this.table
             .gridlines()
-            .setFilters(this.baseFilters())
             .fetch(resolve => {
                 const params: any = {
                     search: this.table.filters.search,
@@ -149,11 +186,7 @@ class GamesIndexPage extends Vue {
                 });
             })
             .setColumns([
-                {
-                    header: $t('game.labels.name'),
-                    name: 'name',
-                    sortable: true,
-                },
+                { header: $t('game.labels.name'), name: 'name', sortable: true },
                 {
                     header: $t('game.labels.year'),
                     name: 'year',
@@ -161,20 +194,18 @@ class GamesIndexPage extends Vue {
                     value: (item: Game) => item.year ? String(item.year).slice(0, 4) : '',
                 },
                 {
-                    header: $t('game.labels.publisher'),
-                    name: 'publisher',
-                    sortable: true,
-                },
-                {
-                    header: $t('game.labels.developer'),
-                    name: 'developer',
-                    sortable: true,
-                },
-                {
                     header: $t('game.labels.platforms'),
                     name: 'platform_names',
                     value: (item: Game) => (item.platform_names || []).join(', '),
                 },
+                {
+                    header: $t('game.labels.hidden'),
+                    name: 'hide',
+                    sortable: true,
+                    value: (item: Game) => item.hide ? $t('generic.yes') : $t('generic.no'),
+                },
+                { header: $t('game.labels.publisher'), name: 'publisher', sortable: true },
+                { header: $t('game.labels.developer'), name: 'developer', sortable: true },
                 {
                     header: $t('game.labels.achievements'),
                     name: 'achievements_count',
@@ -186,12 +217,6 @@ class GamesIndexPage extends Vue {
                     name: 'has_story_achievement',
                     sortable: true,
                     value: (item: Game) => item.has_story_achievement ? $t('generic.yes') : $t('generic.no'),
-                },
-                {
-                    header: $t('game.labels.hidden'),
-                    name: 'hide',
-                    sortable: true,
-                    value: (item: Game) => item.hide ? $t('generic.yes') : $t('generic.no'),
                 },
             ])
             .setItemOptions((item: Game) => [

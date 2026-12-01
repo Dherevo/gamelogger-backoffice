@@ -1,25 +1,105 @@
 <template>
-    <div id="games-index-page">
+    <div id="games-index-page" @click="closeMenus">
         <Message severity="success" class="m-bottom-20" v-if="message">{{ message }}</Message>
         <AppTable :table="table">
             <template #header>
-                <div class="header flex-center gap-20" style="justify-content: space-between;">
+                <div class="games-toolbar">
                     <h1 class="h6 m-bottom-0">{{ $t('game.index.title') }}</h1>
-                    <div class="flex-center gap-10">
-                        <FormInput  v-model="table.filters.search"
-                                    type="search"
-                                    :placeholder="$t('generic.search')"
-                                    @stop="table.refresh()"/>
-                        <Btn ripple class="secondary" :disabled="fetchingNames" @click="fetchIgdbNames()">
-                            {{ fetchingNames ? $t('game.index.fetchingNames') : $t('game.index.names') }}
-                        </Btn>
-                        <Btn ripple class="secondary" link="/game-duplicates">{{ $t('game.duplicates.open') }}</Btn>
-                        <Btn ripple class="secondary" :disabled="merging" @click="mergeDuplicates()">
-                            {{ merging ? $t('game.index.merging') : $t('game.index.merge') }}
-                        </Btn>
+
+                    <div class="toolbar-search">
+                        <FormInput v-model="table.filters.search"
+                                   type="search"
+                                   :placeholder="$t('generic.search')"
+                                   @stop="table.refresh()"/>
+                    </div>
+
+                    <div class="toolbar-actions">
+
+                        <!-- Filters -->
+                        <button class="gl-btn gl-btn--secondary" :class="{ active: filtersOpen }" @click.stop="toggleFilters">
+                            <SvgIcon name="ionic/filter"/>
+                            {{ $t('game.index.filters') }}
+                            <span v-if="activeFilterCount" class="count-badge">{{ activeFilterCount }}</span>
+                        </button>
+
+                        <!-- Visible columns -->
+                        <div class="menu-wrap" @click.stop>
+                            <button class="gl-btn gl-btn--secondary" :class="{ active: columnsOpen }" @click="toggleColumns">
+                                <SvgIcon name="tabler/eye-cog"/>
+                                {{ $t('game.index.columns') }}
+                            </button>
+                            <div v-if="columnsOpen" class="menu-panel columns-panel">
+                                <div class="menu-title">{{ $t('game.index.columnsHint') }}</div>
+                                <label v-for="col in table.columns" :key="col.name" class="column-check">
+                                    <input type="checkbox" :checked="col.visible !== false" @change="setColumnVisible(col, $event.target.checked)" />
+                                    <span>{{ col.header }}</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Tools: IGDB names, duplicates, merge -->
+                        <div class="menu-wrap" @click.stop>
+                            <button class="gl-btn gl-btn--secondary" :class="{ active: toolsOpen }" @click="toggleTools">
+                                {{ $t('game.index.tools') }}
+                                <span class="caret">▾</span>
+                            </button>
+                            <div v-if="toolsOpen" class="menu-panel tools-panel">
+                                <button class="menu-item" :disabled="fetchingNames" @click="runTool(fetchIgdbNames)">
+                                    <strong>{{ fetchingNames ? $t('game.index.fetchingNames') : $t('game.index.names') }}</strong>
+                                    <small>{{ $t('game.index.namesHint') }}</small>
+                                </button>
+                                <button class="menu-item" @click="runTool(openDuplicates)">
+                                    <strong>{{ $t('game.duplicates.open') }}</strong>
+                                    <small>{{ $t('game.index.duplicatesHint') }}</small>
+                                </button>
+                                <button class="menu-item" :disabled="merging" @click="runTool(mergeDuplicates)">
+                                    <strong>{{ merging ? $t('game.index.merging') : $t('game.index.merge') }}</strong>
+                                    <small>{{ $t('game.index.mergeHint') }}</small>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Main action -->
                         <Btn ripple link="/games/create" class="primary">
                             <SvgIcon name="prime/plus"/> {{ $t('game.index.create') }}
                         </Btn>
+                    </div>
+                </div>
+
+                <!-- Filters panel, grouped -->
+                <div v-if="filtersOpen" class="filters-panel" @click.stop>
+                    <div class="filter-group">
+                        <div class="filter-group-title">{{ $t('game.index.groupData') }}</div>
+                        <div class="filter-group-fields">
+                            <FormInput type="text" :label="$t('game.labels.publisher')" v-model="table.filters.publisher" @stop="applyFilters"/>
+                            <FormInput type="text" :label="$t('game.labels.developer')" v-model="table.filters.developer" @stop="applyFilters"/>
+                            <FormInput type="number" :label="$t('game.filters.yearFrom')" v-model="table.filters.year_from" @stop="applyFilters"/>
+                            <FormInput type="number" :label="$t('game.filters.yearTo')" v-model="table.filters.year_to" @stop="applyFilters"/>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">{{ $t('game.index.groupState') }}</div>
+                        <div class="filter-group-fields">
+                            <FormInput type="select" :label="$t('game.labels.hidden')" :options="yesNo()" :required="false" v-model="table.filters.hidden" @update:modelValue="applyFilters"/>
+                            <FormInput type="select" :label="$t('game.labels.story')" :options="yesNo()" :required="false" v-model="table.filters.story" @update:modelValue="applyFilters"/>
+                            <FormInput type="select" :label="$t('game.labels.achievements')" :options="yesNo()" :required="false" v-model="table.filters.achievements" @update:modelValue="applyFilters"/>
+                            <FormInput type="select" :label="$t('game.filters.manual')" :options="yesNo()" :required="false" v-model="table.filters.manual" @update:modelValue="applyFilters"/>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">{{ $t('game.index.groupCatalog') }}</div>
+                        <div class="filter-group-fields">
+                            <FormInput type="select" :label="$t('game.filters.platform')" :options="platformOptions" :required="false" v-model="table.filters.platform_id" @update:modelValue="applyFilters"/>
+                            <FormInput type="select" :label="$t('game.filters.missing')" :options="missingOptions()" :required="false" v-model="table.filters.missing" @update:modelValue="applyFilters"/>
+                        </div>
+                    </div>
+
+                    <div class="filters-footer">
+                        <button class="gl-btn gl-btn--ghost gl-btn--sm" :disabled="!activeFilterCount" @click="clearFilters">
+                            {{ $t('table.clearFilters') }}
+                        </button>
                     </div>
                 </div>
             </template>

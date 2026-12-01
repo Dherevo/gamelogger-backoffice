@@ -139,6 +139,29 @@
             </div>
         </div>
 
+        <!-- Images uploaded by users for this game -->
+        <div class="card m-top-20 user-images-card">
+            <h2 class="h6 m-bottom-15">{{ $t('gameImage.title') }}</h2>
+
+            <div v-if="userImages.length === 0" class="empty-platforms">{{ $t('gameImage.empty') }}</div>
+
+            <div v-else class="user-images-grid">
+                <div v-for="img in userImages" :key="img.id" class="user-image">
+                    <a :href="img.url" target="_blank" rel="noopener" class="user-image-thumb">
+                        <img :src="img.url" alt="" loading="lazy" />
+                    </a>
+                    <div class="user-image-info">
+                        <span class="user-image-type">{{ $t('gameImage.types.' + img.type) }}</span>
+                        <span class="user-image-user">{{ img.user_name }}</span>
+                        <span class="user-image-meta">{{ $t('gameImage.labels.usedBy') }}: {{ img.used_by }} · {{ String(img.created_at ?? '').slice(0, 10) }}</span>
+                    </div>
+                    <Btn ripple class="danger small no-fill" :loading="deletingImage === img.id" @click="deleteUserImage(img)">
+                        <SvgIcon name="prime/trash"/>
+                    </Btn>
+                </div>
+            </div>
+        </div>
+
         <!-- Achievements -->
         <div class="card m-top-20 achievements-card">
             <div class="flex-center m-bottom-15" style="justify-content: space-between;">

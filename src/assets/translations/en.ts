@@ -31,7 +31,6 @@ const en = Utils.merge(locale_en, {
                 label: "Catalog",
                 items: {
                     games: "Games",
-                    gameImages: "User images",
                     platforms: "Platforms",
                 },
             },
@@ -119,7 +118,8 @@ const en = Utils.merge(locale_en, {
     },
 
     gameImage: {
-        title: "Game images uploaded by users",
+        title: "User images",
+        empty: "No user has uploaded images for this game.",
         types: { cover: "Vertical poster", icon: "Horizontal image", logo: "Logo" },
         labels: { image: "Image", type: "Type", game: "Game", user: "User", usedBy: "In use", date: "Date" },
         delete: { title: "Delete the image", text: "Delete this image? Users who picked it go back to the original one.", button: "Delete", error: "Could not delete the image" },
@@ -155,6 +155,16 @@ const en = Utils.merge(locale_en, {
         index: {
             title: "Games",
             create: "New game",
+            filters: "Filters",
+            columns: "Columns",
+            columnsHint: "Tick the columns you want to see",
+            tools: "Tools",
+            groupData: "Data",
+            groupState: "State",
+            groupCatalog: "Catalog",
+            namesHint: "Fills the Spanish and English names from IGDB",
+            duplicatesHint: "Review games with the same name by hand",
+            mergeHint: "Merges IGDB games that are already on Steam",
             merge: "Merge IGDB duplicates",
             merging: "Merging…",
             names: "IGDB names",
