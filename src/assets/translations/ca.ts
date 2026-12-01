@@ -31,7 +31,6 @@ const ca = Utils.merge(locale_ca, {
                 label: "Catàleg",
                 items: {
                     games: "Jocs",
-                    gameImages: "Imatges d'usuaris",
                     platforms: "Plataformes",
                 },
             },
@@ -119,7 +118,8 @@ const ca = Utils.merge(locale_ca, {
     },
 
     gameImage: {
-        title: "Imatges de jocs pujades pels usuaris",
+        title: "Imatges d'usuaris",
+        empty: "Cap usuari ha pujat imatges per a aquest joc.",
         types: { cover: "Pòster vertical", icon: "Imatge horitzontal", logo: "Logo" },
         labels: { image: "Imatge", type: "Tipus", game: "Joc", user: "Usuari", usedBy: "En ús", date: "Data" },
         delete: { title: "Elimina la imatge", text: "Segur que vols eliminar aquesta imatge? Els usuaris que l'havien triat tornaran a veure la imatge original.", button: "Elimina", error: "Error en eliminar la imatge" },
@@ -155,6 +155,16 @@ const ca = Utils.merge(locale_ca, {
         index: {
             title: "Jocs",
             create: "Nou joc",
+            filters: "Filtres",
+            columns: "Columnes",
+            columnsHint: "Marca les columnes que vols veure",
+            tools: "Eines",
+            groupData: "Dades",
+            groupState: "Estat",
+            groupCatalog: "Catàleg",
+            namesHint: "Omple els noms en castellà i anglès des d'IGDB",
+            duplicatesHint: "Revisa a mà els jocs amb el mateix nom",
+            mergeHint: "Fusiona els jocs d'IGDB que ja són a Steam",
             merge: "Fusiona duplicats d'IGDB",
             merging: "Fusionant…",
             names: "Noms d'IGDB",

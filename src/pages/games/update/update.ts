@@ -4,6 +4,7 @@ import Game, { GAME_LOCALES, GameLocale, STEAM_LANGUAGES } from '@/models/game';
 import Platform from '@/models/platform';
 import PlatformGame from '@/models/platformGame';
 import Achievement, { RaPlatformMatches } from '@/models/achievement';
+import GameImage, { GameImageItem } from '@/models/gameImage';
 import GamesForm from '@/pages/games/form/form.vue';
 
 @Component({
@@ -31,6 +32,9 @@ class GamesUpdatePage extends Vue {
     newPlatformKey: string = '';
     addingPlatform: boolean = false;
 
+    userImages: GameImageItem[] = [];
+    deletingImage: number = 0;
+
     achievements: Achievement[] = [];
     achievementsLoaded: boolean = false;
     achievementsTotal: number = 0;
@@ -57,7 +61,7 @@ class GamesUpdatePage extends Vue {
         // So the game (and its icon/logo URLs) must be fully loaded BEFORE this
         // page's template mounts them, or the existing image preview never shows.
         Game.findById(id)
-            .then(g => { this.game = g; this.loaded = true; })
+            .then(g => { this.game = g; this.loaded = true; this.loadUserImages(); })
             .catch(() => this.to('/games'));
 
         Platform.list()
@@ -255,6 +259,31 @@ class GamesUpdatePage extends Vue {
     }
 
     // --- Sync now ---
+    // Custom posters / horizontal images / logos users uploaded for this game
+    loadUserImages() {
+        GameImage.list({ game_id: this.game.id, pageSize: 100 })
+            .then(response => { this.userImages = response.items; })
+            .catch(() => { this.userImages = []; });
+    }
+
+    deleteUserImage(image: GameImageItem) {
+        App.confirm(`<div class="flex-row gap10">
+            <i class="pi pi-exclamation-triangle"></i>
+            <div>${$t('gameImage.delete.text')}</div>
+        </div>`, {
+            title: $t('gameImage.delete.title'),
+            cancelButton: { content: $t('generic.cancel'), class: 'primary-dark backoffice' },
+            confirmButton: { content: $t('gameImage.delete.button'), class: 'danger', icon: 'prime/trash' },
+        }).then((ok: boolean) => {
+            if (!ok) return;
+            this.deletingImage = image.id;
+            GameImage.delete(image.id)
+                .then(() => { this.userImages = this.userImages.filter(i => i.id !== image.id); })
+                .catch(() => App.notification($t('gameImage.delete.error')).setType('error').setTime(5000).show())
+                .finally(() => { this.deletingImage = 0; });
+        });
+    }
+
     /** Refresh the game's info and images from Steam right now, skipping the queue. */
     syncGameNow() {
         if (this.syncingGame) return;

@@ -51,17 +51,7 @@
             <!-- CONTENT HEADER -->
             <Inline id="backoffice-content-header">
 
-                <!-- Breadcrumbs -->
-                <div v-grow>
-                    <Breadcrumb :model="breadcrumbs">
-                        <template #item="{ item }">
-                            <Link v-if="item.label != ''" :href="item.url">{{ item.label }}</Link>
-                        </template>
-                        <template #separator>
-                            /
-                        </template>
-                    </Breadcrumb>
-                </div>
+                <div v-grow></div>
 
                 <!-- TOP BAR RIGHT-->
                 <div id="logout" class="flex-row gap-5" @click="logout()">

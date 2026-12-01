@@ -69,11 +69,6 @@ const routes: IRoute[] = [
                 path: 'games/update/:id',
                 component: () => import('../pages/games/update/update.vue'),
             },
-            // Images users uploaded for games
-            {
-                path: 'game-images',
-                component: () => import('../pages/game-images/index/index.vue'),
-            },
             // Platforms
             {
                 path: 'platforms',
