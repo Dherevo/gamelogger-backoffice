@@ -129,6 +129,15 @@ const ca = Utils.merge(locale_ca, {
     },
 
     game: {
+        tabs: {
+            data: "Dades del joc",
+            platforms: "Plataformes",
+            images: "Imatges",
+            languages: "Idiomes",
+            achievements: "Assoliments",
+            imagesGame: "Del joc",
+            imagesPlayers: "Dels jugadors",
+        },
         igdb: {
             title: "Importa des d'IGDB",
             placeholder: "Cerca un joc a IGDB (p. ex. Golden Sun)",
@@ -321,6 +330,7 @@ const ca = Utils.merge(locale_ca, {
             },
         },
         achievements: {
+            noPlatforms: "Aquest joc encara no té cap plataforma: afegeix-ne una a la pestanya Plataformes.",
             title: "Assoliments",
             empty: "Aquest joc encara no té assoliments sincronitzats. Els jocs que ningú ha jugat no els tenen fins que es sincronitzen: usa «Sincronitza amb Steam».",
             sync: {

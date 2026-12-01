@@ -129,6 +129,15 @@ const en = Utils.merge(locale_en, {
     },
 
     game: {
+        tabs: {
+            data: "Game data",
+            platforms: "Platforms",
+            images: "Images",
+            languages: "Languages",
+            achievements: "Achievements",
+            imagesGame: "Game",
+            imagesPlayers: "Players",
+        },
         igdb: {
             title: "Import from IGDB",
             placeholder: "Search a game on IGDB (e.g. Golden Sun)",
@@ -321,6 +330,7 @@ const en = Utils.merge(locale_en, {
             },
         },
         achievements: {
+            noPlatforms: "This game has no platform yet: add one in the Platforms tab.",
             title: "Achievements",
             empty: "This game has no synced achievements yet. Games nobody has played have none until they are synced: use \"Sync from Steam\".",
             sync: {

@@ -1,9 +1,71 @@
 #games-update-page {
+    .update-head { margin-bottom: 14px; }
+
+    // ---- sections
+    .tabs-bar {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--gl-border);
+        overflow-x: auto;
+    }
+    .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: none;
+        border: none;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+        color: var(--gl-text-muted);
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.15s, border-color 0.15s;
+
+        &:hover { color: var(--gl-text); }
+        &.active { color: var(--gl-text); border-bottom-color: var(--gl-accent); }
+    }
+    .tab-count {
+        min-width: 20px;
+        padding: 1px 7px;
+        border-radius: var(--gl-radius-pill);
+        background: var(--gl-surface-3);
+        color: var(--gl-text-soft);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-align: center;
+    }
+    .tab-actions { margin-top: 16px; display: flex; justify-content: flex-start; }
+
+    // ---- sub-sections (images, achievements per platform)
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .subtab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: var(--gl-surface);
+        border: 1px solid var(--gl-border);
+        border-radius: var(--gl-radius-pill);
+        color: var(--gl-text-soft);
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+
+        &:hover { background: var(--gl-surface-2); }
+        &.active { background: var(--gl-accent); border-color: var(--gl-accent); color: #fff; .tab-count { background: rgba(255, 255, 255, 0.25); color: #fff; } }
+    }
+
+    .achievements-toolbar { flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+
     .card {
-        max-width: 720px;
+        max-width: 900px;
     }
     .achievements-card {
-        max-width: 900px;
+        max-width: 1100px;
     }
 
     .images-row {
@@ -199,7 +261,6 @@
 }
 
 .user-images-card {
-    max-width: 900px;
 
     .user-images-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .user-image {
