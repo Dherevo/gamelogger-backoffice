@@ -34,8 +34,12 @@ export default class Achievement extends Model {
     // Changed on its own (see setStoryCompletion), not through save(): marking it has effects on players.
     is_story_completion: boolean = false;
 
-    // Per-locale title translations. Empty string when no translation row exists.
-    translations: Record<GameLocale, string> = { ca: '', es: '', en: '' };
+    // Per-locale title and description translations. Empty strings when no translation row exists.
+    translations: Record<GameLocale, { title: string; description: string }> = {
+        ca: { title: '', description: '' },
+        es: { title: '', description: '' },
+        en: { title: '', description: '' },
+    };
 
     constructor(api?: any) {
         super();
@@ -46,7 +50,10 @@ export default class Achievement extends Model {
 
             if (api.translations) {
                 for (const locale of GAME_LOCALES) {
-                    this.translations[locale] = api.translations[locale]?.title ?? '';
+                    this.translations[locale] = {
+                        title: api.translations[locale]?.title ?? '',
+                        description: api.translations[locale]?.description ?? '',
+                    };
                 }
             }
         }
@@ -99,7 +106,8 @@ export default class Achievement extends Model {
 
     setTranslation(locale: GameLocale): Promise<any> {
         return http.put(`/admin/achievements/${this.id}/translations/${locale}`, {
-            title: this.translations[locale],
+            title: this.translations[locale].title,
+            description: this.translations[locale].description,
         }).promise();
     }
 }
