@@ -62,6 +62,16 @@
                     </div>
                 </div>
             </template>
+            <template #col-actions="{ item }">
+                <div class="row-actions">
+                    <button class="row-btn" :title="$t('generic.edit')" @click.stop="editUser(item)">
+                        <SvgIcon name="gl/pencil"/>
+                    </button>
+                    <button class="row-btn row-btn--danger" :title="$t('generic.delete')" @click.stop="deleteUser(item)">
+                        <SvgIcon name="gl/trash"/>
+                    </button>
+                </div>
+            </template>
         </AppTable>
     </div>
 </template>

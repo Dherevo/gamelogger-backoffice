@@ -117,14 +117,82 @@
 // ---- Missatges -------------------------------------------------------------
 .gl-msg { font-size: 0.82rem; &--ok { color: var(--gl-success); } &--err { color: var(--gl-danger); } }
 
-// ---- Botó de la lib (<Btn>) alineat amb el sistema -------------------------
+// ---- Botó de la lib (<Btn>) amb les variants del sistema ------------------
+// <Btn class="primary|secondary|danger|link|small|no-fill">
 #app button.btn {
+    padding: 9px 16px;
+    border: 1px solid transparent;
     border-radius: var(--gl-radius);
+    background: var(--gl-accent);
+    color: #fff;
     font-size: 0.85rem;
     font-weight: 600;
-    &.disabled { background-color: var(--gl-surface-3); color: var(--gl-text-dim); }
-    &.nude { color: var(--gl-accent-soft); }
+    box-sizing: border-box;
+
+    &:hover { filter: none; background: var(--gl-accent-hover); }
+    &:active { filter: none; background: var(--gl-accent-hover); }
+
+    &.secondary, &.primary-dark {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--gl-border-strong);
+        color: var(--gl-text);
+        &:hover { background: rgba(255, 255, 255, 0.16); }
+    }
+    &.danger {
+        background: transparent;
+        border-color: var(--gl-danger);
+        color: var(--gl-danger-soft);
+        &:hover { background: var(--gl-danger); color: #fff; }
+    }
+    // Discreet button (back links...): never glued to what follows
+    &.link {
+        width: max-content;
+        margin: 0 0 14px;
+        padding: 6px 12px 6px 8px;
+        background: transparent;
+        color: var(--gl-text-muted);
+        &:hover { background: rgba(255, 255, 255, 0.08); color: var(--gl-text); }
+    }
+    &.small { padding: 5px 10px; font-size: 0.78rem; }
+    &.disabled, &:disabled { background: var(--gl-surface-3); border-color: transparent; color: var(--gl-text-dim); cursor: not-allowed; }
+    &.nude { background: transparent; color: var(--gl-accent-soft); &:hover { background: rgba(255, 255, 255, 0.08); } }
 }
+
+// ---- Capçalera de pàgina: enrere + títol, amb aire entre ells ----------------
+.page-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+
+    h1 { margin: 0; }
+}
+
+// ---- Botons d'icona de les files de taula (sincronitza, edita, elimina) -------
+.row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.row-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--gl-border);
+    border-radius: var(--gl-radius);
+    color: var(--gl-text-soft);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+
+    svg { width: 20px; height: 20px; }
+    &:hover:not(:disabled) { background: var(--gl-surface-2); border-color: var(--gl-border-strong); color: var(--gl-text); }
+    &:disabled { opacity: 0.55; cursor: default; }
+    &--danger:hover:not(:disabled) { background: var(--gl-danger); border-color: var(--gl-danger); color: #fff; }
+    &.busy svg { animation: row-btn-spin 0.9s linear infinite; }
+}
+@keyframes row-btn-spin { to { transform: rotate(360deg); } }
 
 // ---- Icones SVG (sprite gl: public/svg-icons/gl.svg) -----------------------
 // Dins d'una línia de text: segueix la mida i el color del text
