@@ -292,9 +292,13 @@
                             </div>
 
                             <div v-if="expandedAchievements[a.id]" class="achievement-expanded">
-                                <FormInput v-for="locale in locales" :key="locale"
-                                           v-model="a.translations[locale]"
-                                           :label="$t('game.achievements.title') + ' (' + locale.toUpperCase() + ')'"/>
+                                <div v-for="locale in locales" :key="locale" class="achievement-locale">
+                                    <FormInput v-model="a.translations[locale].title"
+                                               :label="$t('game.achievements.title') + ' (' + locale.toUpperCase() + ')'"/>
+                                    <FormInput type="textarea"
+                                               v-model="a.translations[locale].description"
+                                               :label="$t('game.achievements.description') + ' (' + locale.toUpperCase() + ')'"/>
+                                </div>
                             </div>
                         </div>
                     </template>

@@ -1,5 +1,5 @@
 import { Component, Vue, toNative } from 'vue-facing-decorator';
-import { App, FormInput, IOption, Loader, Validator, $t } from 'lib';
+import { App, FormInput, IOption, Loader, Validator, translate, $t } from 'lib';
 import Game, { GAME_LOCALES, GameLocale, STEAM_LANGUAGES } from '@/models/game';
 import Platform from '@/models/platform';
 import PlatformGame from '@/models/platformGame';
@@ -18,7 +18,12 @@ class GamesUpdatePage extends Vue {
     savingTranslations: boolean = false;
     loaded: boolean = false;
 
-    locales: GameLocale[] = GAME_LOCALES;
+    // Translation languages, the one the backoffice is in first (Spanish when it is in none of them)
+    get locales(): GameLocale[] {
+        const current = translate.currentLanguage as GameLocale;
+        const first: GameLocale = GAME_LOCALES.includes(current) ? current : 'es';
+        return [first, ...GAME_LOCALES.filter(l => l !== first)];
+    }
 
     newLanguage: string | null = null;
     savingLanguages: boolean = false;
