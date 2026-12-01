@@ -1,0 +1,137 @@
+// Gamelogger design system: classes compartides. Els valors vénen de variables.scss (tokens --gl-*).
+// Guia completa a docs/guia-estils.md
+
+// ---- Botons --------------------------------------------------------------
+// Ús: <button class="gl-btn">, <button class="gl-btn gl-btn--secondary">…
+.gl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--gl-radius);
+    background: var(--gl-accent);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+
+    svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    &:hover:not(:disabled) { background: var(--gl-accent-hover); }
+    &:disabled, &.disabled { opacity: 0.5; cursor: not-allowed; }
+
+    // Acció secundària: contorn sobre superfície
+    &--secondary {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--gl-border-strong);
+        color: var(--gl-text);
+        &:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+    }
+
+    // Acció discreta: només text
+    &--ghost {
+        background: transparent;
+        color: var(--gl-text-soft);
+        &:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: var(--gl-text); }
+    }
+
+    // Acció destructiva
+    &--danger {
+        background: transparent;
+        border-color: var(--gl-danger);
+        color: var(--gl-danger-soft);
+        &:hover:not(:disabled) { background: var(--gl-danger); color: #fff; }
+    }
+
+    &--sm { padding: 5px 10px; font-size: 0.78rem; }
+}
+
+// Botó només d'icona (tancar, esborrar, editar…)
+.gl-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: var(--gl-radius);
+    background: transparent;
+    color: var(--gl-text-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    svg { width: 18px; height: 18px; }
+    &:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); color: var(--gl-text); }
+    &:disabled { opacity: 0.5; cursor: default; }
+    &--danger:hover:not(:disabled) { background: var(--gl-danger); color: #fff; }
+}
+
+// Enllaç amb aspecte de botó discret
+.gl-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--gl-accent-soft);
+    font-size: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+    &--danger { color: var(--gl-danger-soft); }
+}
+
+// ---- Contenidors ---------------------------------------------------------
+.gl-card {
+    background: var(--gl-surface);
+    border: 1px solid var(--gl-border);
+    border-radius: var(--gl-radius-lg);
+    padding: 18px 20px;
+}
+
+.gl-section-title {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gl-text-soft);
+}
+
+// ---- Camps de formulari --------------------------------------------------
+.gl-input {
+    width: 100%;
+    padding: 9px 12px;
+    background: var(--gl-bg);
+    border: 1px solid var(--gl-border-strong);
+    border-radius: var(--gl-radius);
+    color: var(--gl-text);
+    font-size: 0.9rem;
+    &::placeholder { color: var(--gl-text-dim); }
+    &:focus { outline: none; border-color: var(--gl-accent); }
+}
+
+// ---- Missatges -------------------------------------------------------------
+.gl-msg { font-size: 0.82rem; &--ok { color: var(--gl-success); } &--err { color: var(--gl-danger); } }
+
+// ---- Botó de la lib (<Btn>) alineat amb el sistema -------------------------
+#app button.btn {
+    border-radius: var(--gl-radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+    &.disabled { background-color: var(--gl-surface-3); color: var(--gl-text-dim); }
+    &.nude { color: var(--gl-accent-soft); }
+}
+
+// ---- Icones SVG (sprite gl: public/svg-icons/gl.svg) -----------------------
+// Dins d'una línia de text: segueix la mida i el color del text
+svg.icon.gl-inline { width: 1em; height: 1em; vertical-align: -0.14em; }
+
+// Botons de tancar/esborrar: icona petita i amb el color del botó
+[class*="close"] > svg.icon,
+[class*="remove"] > svg.icon,
+[class*="delete"] > svg.icon,
+.search-clear > svg.icon { width: 16px; height: 16px; }

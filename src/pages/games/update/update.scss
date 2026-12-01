@@ -135,8 +135,8 @@
             display: inline-block;
             margin-right: 8px;
             padding: 1px 7px;
-            border-radius: 10px;
-            background: #3b82f6;
+            border-radius: var(--gl-radius);
+            background: var(--gl-accent);
             color: #fff;
             font-family: inherit;
             font-size: 0.68rem;
@@ -181,8 +181,8 @@
 }
 
 .achievements-card .ra-panel {
-    border: 1px solid #4a4a48;
-    border-radius: 8px;
+    border: 1px solid var(--gl-border);
+    border-radius: var(--gl-radius);
     padding: 12px 14px;
 
     .ra-platform-name { margin: 8px 0 6px; font-size: 0.95rem; small { opacity: 0.6; font-weight: normal; } }

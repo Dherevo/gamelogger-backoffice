@@ -1,34 +1,64 @@
-// The LoginPageV2 widget owns the split-screen layout (gradient + login.jpg on
-// the left, centered login-box). We only refine the pieces that are ours to
-// style: the box surface and the inputs (V2 hard-codes square inputs).
 #login-page {
+    min-height: 100vh;
+    background: var(--gl-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
 
-    .login-box {
-        border-radius: var(--border-radius-lg);
-        box-shadow: var(--shadow-lg);
+    .login-card {
+        width: 100%;
+        max-width: 380px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
 
-        .logo {
-            width: 70%;
-            margin-bottom: 40px;
-        }
+    // The brand logo as clean white monochrome on the dark background
+    .login-logo {
+        width: 60%;
+        max-width: 220px;
+        margin: 0 auto 10px;
+        filter: brightness(0) invert(1);
+    }
 
-        .form-input {
-            input {
-                border-radius: var(--border-radius-sm);
-                transition: border-color var(--duration-fast) ease,
-                            box-shadow var(--duration-fast) ease;
+    .login-title {
+        margin: 0 0 4px;
+        font-size: 1.4rem;
+        color: var(--gl-text);
+        text-align: center;
+    }
 
-                &:focus,
-                &:focus-visible {
-                    outline: none;
-                    border-color: var(--primary-color);
-                    box-shadow: 0 0 0 3px var(--highlight);
-                }
-            }
-        }
+    .login-subtitle {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--gl-text-muted);
+        text-align: center;
+    }
 
-        .btn.submit {
-            border-radius: var(--border-radius-sm);
-        }
+    .login-warning {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+        color: var(--gl-text-soft);
+        background: var(--gl-surface);
+        border: 1px solid var(--gl-border);
+        border-radius: var(--gl-radius);
+    }
+
+    .login-error {
+        font-size: 0.82rem;
+        color: var(--gl-danger);
+        text-align: center;
+    }
+
+    .login-submit { margin-top: 6px; }
+
+    .login-forgot {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--gl-text-dim);
+
+        &:hover { color: var(--gl-text-soft); }
     }
 }

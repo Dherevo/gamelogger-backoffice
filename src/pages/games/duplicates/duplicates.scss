@@ -2,8 +2,8 @@
     .hint { opacity: 0.7; margin: 8px 0 18px; }
 
     .dup-group {
-        border: 1px solid #4a4a48;
-        border-radius: 8px;
+        border: 1px solid var(--gl-border);
+        border-radius: var(--gl-radius);
         padding: 10px 14px;
         margin-bottom: 12px;
     }
@@ -27,5 +27,5 @@
         .dup-rename { flex: 1; min-width: 0; padding: 6px 10px; }
     }
 
-    .dup-conflict { color: #e5a13a; }
+    .dup-conflict { color: var(--gl-warning); }
 }

@@ -6,12 +6,11 @@
 
     table.p-datatable-table {
         height: 100%;
-        border: solid 1px rgb(226, 226, 226);
-        border-radius: 3px;
+        border: solid 1px var(--gl-border);
+        border-radius: var(--gl-radius);
 
         thead.p-datatable-thead {
-            //background-color: rgb(243, 248, 254) !important;
-            background-color: whitesmoke !important;
+            background-color: var(--gl-surface-2) !important;
     
             >tr>th {
                 background: transparent;
@@ -21,13 +20,20 @@
                     text-transform: uppercase;
                     font-size: .9rem;
                     opacity: .8;
+                    color: var(--gl-text-soft);
                 }
             }
-    
+
+        }
+
+        tbody.p-datatable-tbody > tr {
+            background: var(--gl-surface);
+            color: var(--gl-text);
+            &:hover { background: var(--gl-surface-2); }
         }
 
         tr td {
-            border-color: transparent;
+            border-color: var(--gl-border-soft);
             padding: 16px 15px;
         }
 
@@ -49,7 +55,7 @@
                 display: block;
 
                 &:not(:last-child) {
-                    border-bottom: solid 1px lightgray;
+                    border-bottom: solid 1px var(--gl-border);
                 }
     
                 td {
@@ -65,3 +71,4 @@
     }
 
 }
+.p-paginator { background: transparent; color: var(--gl-text-soft); }

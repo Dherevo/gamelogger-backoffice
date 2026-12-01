@@ -1,39 +1,44 @@
 import { Component, Vue, toNative } from "vue-facing-decorator";
-import { LoginPageV2 as Login, Store, $t } from "lib";
+import { FormInput, Store, $t } from "lib";
 import auth from "@/modules/auth";
 import userStore from "@/modules/userStore";
 
 @Component({
-    components: { Login }
+    components: { FormInput }
 })
 class LoginPage extends Vue {
 
     warning: string = Store.getSync('message') || '';
+    username = '';
+    password = '';
+    loading = false;
+    errorMsg = '';
 
     created() {
         Store.clear('message');
     }
 
-    doLogin($e: {
-        username: string,
-        password: string,
-        success: () => void,
-        error: (error: string) => void
-    }) {
+    submit() {
+        if (this.loading) return;
 
-        auth.login($e.username, $e.password)
+        this.loading = true;
+        this.errorMsg = '';
+
+        auth.login(this.username.trim(), this.password)
             .then(() => auth.fetchUserData())
             .then(() => {
                 if (!userStore.data?.isAdmin) {
                     auth.logout();
-                    $e.error($t('login.notAdmin'));
+                    this.loading = false;
+                    this.errorMsg = $t('login.notAdmin');
                     return;
                 }
+                this.loading = false;
                 this.to('/users');
-                $e.success();
             })
             .catch(() => {
-                $e.error($t('login.error'));
+                this.loading = false;
+                this.errorMsg = $t('login.error');
             });
     }
 
