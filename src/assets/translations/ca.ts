@@ -284,6 +284,7 @@ const ca = Utils.merge(locale_ca, {
             },
         },
         translations: {
+            defaultIsEnglish: "El nom de dalt és el per defecte (anglès): aquí només hi ha les traduccions.",
             title: "Traduccions del nom",
             name: "Nom",
             save: "Desa traduccions",

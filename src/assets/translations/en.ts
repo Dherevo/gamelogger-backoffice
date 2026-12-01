@@ -284,6 +284,7 @@ const en = Utils.merge(locale_en, {
             },
         },
         translations: {
+            defaultIsEnglish: "The name above is the default (English): only the translations are here.",
             title: "Name translations",
             name: "Name",
             save: "Save translations",
