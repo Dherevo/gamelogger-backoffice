@@ -27,9 +27,9 @@
         flex: 1;
         min-width: 0;
         padding: 8px 10px;
-        border-radius: 6px;
-        border: 1px solid #4a4a48;
-        background: #2d2d2b;
+        border-radius: var(--gl-radius);
+        border: 1px solid var(--gl-border);
+        background: var(--gl-bg);
         color: inherit;
     }
     .igdb-empty { opacity: 0.7; }
@@ -38,9 +38,9 @@
         align-items: center;
         gap: 12px;
         padding: 6px 0;
-        border-top: 1px solid #3a3a38;
+        border-top: 1px solid var(--gl-surface);
 
-        .igdb-cover { width: 40px; height: 54px; object-fit: cover; border-radius: 4px; background: #2d2d2b; }
+        .igdb-cover { width: 40px; height: 54px; object-fit: cover; border-radius: var(--gl-radius-sm); background: var(--gl-bg); }
         .igdb-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
         .igdb-meta { opacity: 0.6; font-size: 0.85rem; }
     }

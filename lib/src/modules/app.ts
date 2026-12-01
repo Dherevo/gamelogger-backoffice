@@ -133,7 +133,7 @@ class AppClass {
             theme: {
                 preset: definePreset(Aura, {}),
                 options: {
-                    darkModeSelector: colorScheme
+                    darkModeSelector: colorScheme.trim() === 'dark' ? ':root' : colorScheme
                 }
             },
             locale: {

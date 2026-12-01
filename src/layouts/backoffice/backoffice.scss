@@ -1,6 +1,6 @@
 $sidebar-bg:     var(--menu-background-color);
-$sidebar-text:   #ffffff;
-$sidebar-border: rgba(255, 255, 255, 0.10);
+$sidebar-text:   var(--gl-text);
+$sidebar-border: var(--gl-border-soft);
 $header-bg:      var(--menu-background-color);
 $padding:        25px;
 $padding-sm:     15px;
@@ -182,14 +182,14 @@ $padding-sm:     15px;
 
             #logout {
                 cursor: pointer;
-                color: #dc2626;
+                color: var(--gl-danger-soft);
 
                 &:hover {
-                    color: #ef4444;
+                    color: var(--gl-danger);
                 }
 
                 span {
-                    color: #dc2626;
+                    color: var(--gl-danger-soft);
                 }
             }
         }

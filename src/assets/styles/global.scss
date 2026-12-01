@@ -1,10 +1,9 @@
 
 // Card component — base style used across all backoffice pages
 .card {
-    background-color: var(--background-color-light);
-    border: solid 1px var(--border-color);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow-sm);
+    background-color: var(--gl-surface);
+    border: solid 1px var(--gl-border);
+    border-radius: var(--gl-radius-lg);
     padding: 25px;
     transition: box-shadow var(--duration-normal) ease;
 }
@@ -86,4 +85,26 @@ h3 { font-size: var(--text-lg); }
 .p-tieredmenu,
 .p-breadcrumb {
     border-radius: var(--border-radius);
+}
+
+
+// Etiquetes dels camps de la lib (venen en gris fosc fix)
+.form-input label, .form-input span.label { color: var(--gl-text-muted); }
+
+// PrimeVue (Aura, mode fosc): ajusta les superfícies als tokens del sistema
+:root:root {
+    --p-content-background: var(--gl-surface);
+    --p-content-border-color: var(--gl-border);
+    --p-text-color: var(--gl-text);
+    --p-text-muted-color: var(--gl-text-muted);
+    --p-form-field-background: var(--gl-bg);
+    --p-form-field-border-color: var(--gl-border-strong);
+    --p-form-field-color: var(--gl-text);
+    --p-form-field-disabled-background: var(--gl-surface-3);
+    --p-overlay-select-background: var(--gl-surface);
+    --p-overlay-popover-background: var(--gl-surface);
+    --p-overlay-modal-background: var(--gl-surface);
+    --p-overlay-select-border-color: var(--gl-border);
+    --p-list-option-focus-background: var(--gl-surface-2);
+    --p-navigation-item-focus-background: var(--gl-surface-2);
 }
