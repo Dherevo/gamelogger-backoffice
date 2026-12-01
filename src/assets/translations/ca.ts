@@ -330,6 +330,7 @@ const ca = Utils.merge(locale_ca, {
             },
         },
         achievements: {
+            defaultIsEnglish: "El text de dalt és el per defecte (anglès): aquí només hi ha les traduccions.",
             noPlatforms: "Aquest joc encara no té cap plataforma: afegeix-ne una a la pestanya Plataformes.",
             title: "Assoliments",
             empty: "Aquest joc encara no té assoliments sincronitzats. Els jocs que ningú ha jugat no els tenen fins que es sincronitzen: usa «Sincronitza amb Steam».",
