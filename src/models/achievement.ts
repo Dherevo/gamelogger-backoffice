@@ -6,6 +6,7 @@ export interface AchievementListResponse {
     pageSize: number;
     offset: number;
     items: Achievement[];
+    by_platform: Record<number, number>;   // achievements of each platform of the game (platform id => count)
 }
 
 /**
@@ -58,6 +59,7 @@ export default class Achievement extends Model {
                 pageSize: res.pageSize,
                 offset: res.offset,
                 items: (res.items || []).map((a: any) => new Achievement(a)),
+                by_platform: res.by_platform || {},
             }));
     }
 

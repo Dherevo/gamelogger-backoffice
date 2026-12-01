@@ -35,6 +35,12 @@ class GamesUpdatePage extends Vue {
     userImages: GameImageItem[] = [];
     deletingImage: number = 0;
 
+    // Sections of the sheet
+    tab: 'data' | 'platforms' | 'images' | 'languages' | 'achievements' = 'data';
+    imagesTab: 'game' | 'players' = 'game';
+    achPlatformId: number = 0;                          // platform whose achievements are shown
+    achievementCounts: Record<number, number> = {};     // achievements of each platform of the game
+
     achievements: Achievement[] = [];
     achievementsLoaded: boolean = false;
     achievementsTotal: number = 0;
@@ -61,13 +67,59 @@ class GamesUpdatePage extends Vue {
         // So the game (and its icon/logo URLs) must be fully loaded BEFORE this
         // page's template mounts them, or the existing image preview never shows.
         Game.findById(id)
-            .then(g => { this.game = g; this.loaded = true; this.loadUserImages(); })
+            .then(g => { this.game = g; this.loaded = true; this.loadUserImages(); this.initAchievements(); })
             .catch(() => this.to('/games'));
 
         Platform.list()
             .then(items => { this.allPlatforms = items; })
             .catch(() => { this.allPlatforms = []; });
 
+    }
+
+    get tabs(): { key: string, count?: number }[] {
+        const total = Object.values(this.achievementCounts).reduce((sum, n) => sum + n, 0);
+        return [
+            { key: 'data' },
+            { key: 'platforms', count: this.game.platforms.length },
+            { key: 'images', count: this.userImages.length },
+            { key: 'languages', count: this.game.languages.length },
+            { key: 'achievements', count: total },
+        ];
+    }
+
+    isSteam(pg?: PlatformGame): boolean {
+        return !!pg && pg.name.toLowerCase() === 'steam';
+    }
+
+    get currentPlatform(): PlatformGame | undefined {
+        return this.game.platforms.find(p => p.id === this.achPlatformId);
+    }
+
+    /** RetroAchievements matches shown for the platform of the open sub-tab only. */
+    get platformRaMatches(): RaPlatformMatches[] {
+        const name = this.currentPlatform?.name;
+        return this.raMatches.filter(m => m.platform === name);
+    }
+
+    /** Reads how many achievements each platform has and opens the first one that has some. */
+    initAchievements() {
+        const platforms = this.game.platforms;
+        if (!platforms.length) { this.achievementsLoaded = true; return; }
+
+        Achievement.listForGame(this.game.id, { pageSize: 1 })
+            .then(res => {
+                this.achievementCounts = res.by_platform;
+                this.achPlatformId = (platforms.find(p => (res.by_platform[p.id] ?? 0) > 0) ?? platforms[0]).id;
+            })
+            .catch(() => { this.achPlatformId = platforms[0].id; })
+            .finally(() => this.loadAchievements());
+    }
+
+    selectAchPlatform(id: number) {
+        if (this.achPlatformId === id) return;
+        this.achPlatformId = id;
+        this.achievementsOffset = 0;
+        this.raOpen = false;
         this.loadAchievements();
     }
 
@@ -84,8 +136,10 @@ class GamesUpdatePage extends Vue {
         Achievement.listForGame(this.game.id || (this as any).$route?.params?.id, {
             offset: this.achievementsOffset,
             pageSize: this.achievementsPageSize,
+            platform_id: this.achPlatformId || undefined,
         })
             .then(res => {
+                this.achievementCounts = res.by_platform;
                 this.achievements = res.items;
                 this.achievementsTotal = res.total;
                 this.achievementsOffset = res.offset;
@@ -215,7 +269,11 @@ class GamesUpdatePage extends Vue {
     // --- Platforms ---
     reloadPlatforms() {
         return Game.findById(this.game.id)
-            .then(fresh => { this.game.platforms = fresh.platforms; });
+            .then(fresh => {
+                this.game.platforms = fresh.platforms;
+                // A platform was added (or the open one removed): the achievements sub-tab follows
+                if (!this.currentPlatform) this.initAchievements();
+            });
     }
 
     addPlatform() {
