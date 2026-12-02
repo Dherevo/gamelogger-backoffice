@@ -254,6 +254,12 @@
                                 </Btn>
                             </div>
                         </div>
+                        <div v-if="!raLoading" class="ra-manual">
+                            <input v-model="raManual" class="ra-manual-input" type="text" :placeholder="$t('game.achievements.ra.manualPlaceholder')" @keyup.enter="importRetroAchievementsManual()" />
+                            <Btn ripple class="primary small" :loading="!!raImporting" :disabled="!raManual.trim() || !!raImporting" @click="importRetroAchievementsManual()">
+                                {{ $t('game.achievements.ra.manualImport') }}
+                            </Btn>
+                        </div>
                         <Btn ripple class="no-fill small" @click="raOpen = false">{{ $t('generic.cancel') }}</Btn>
                     </div>
 
