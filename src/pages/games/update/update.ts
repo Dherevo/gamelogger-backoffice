@@ -60,6 +60,7 @@ class GamesUpdatePage extends Vue {
     // RetroAchievements: matches per platform, picked by hand before importing
     raOpen: boolean = false;
     raLoading: boolean = false;
+    raManual: string = '';   // a RetroAchievements game id or address typed by hand
     raImporting: number = 0;   // id of the RetroAchievements game being imported
     raMatches: RaPlatformMatches[] = [];
 
@@ -405,6 +406,16 @@ class GamesUpdatePage extends Vue {
                 this.raOpen = false;
             })
             .finally(() => { this.raLoading = false; });
+    }
+
+    /** For when the search finds nothing: the id (or the retroachievements.org/game/ID address) typed by hand, into the open platform. */
+    importRetroAchievementsManual() {
+        const id = Number((this.raManual.match(/game\/(\d+)/) ?? this.raManual.match(/^\s*(\d+)\s*$/))?.[1]);
+        if (!id || !this.currentPlatform) {
+            App.notification($t('game.achievements.ra.errors.invalidId')).setType('error').setTime(5000).show();
+            return;
+        }
+        this.importRetroAchievements(this.currentPlatform.id, id);
     }
 
     importRetroAchievements(platformGameId: number, raGameId: number) {
