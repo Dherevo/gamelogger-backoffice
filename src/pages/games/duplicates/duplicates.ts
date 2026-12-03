@@ -78,7 +78,7 @@ class GamesDuplicatesPage extends Vue {
         const q = this.query[i].trim();
         if (q.length < 2) { this.results[i] = []; return; }
         this.timers[i] = setTimeout(() => {
-            Game.list({ search: q, pageSize: 8 })
+            Game.list({ search: q, pageSize: 20, sort_by: 'name', sort_order: 'asc' })
                 .then(r => {
                     this.results[i] = r.items.map(g => ({
                         id: g.id, name: g.name, year: g.year || null, platforms: g.platform_names ?? [],
