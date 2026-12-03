@@ -414,17 +414,23 @@ const en = Utils.merge(locale_en, {
             newLabel: "New family name",
         },
         hints: {
+            slug: "Part of this platform's address. It comes out as:",
             family: "Platforms with the same family are grouped in the library menu.",
         },
         labels: {
+            slug: "Library address (slug)",
             family: "Menu family",
             name: "Name",
         },
         placeholders: {
+            slug: "e.g. ps4, steam (empty = made from the name)",
             family: "e.g. PlayStation, PC, Nintendo (empty = listed alone)",
             name: "Platform name",
         },
         errors: {
+            slug_invalid: "Only letters, numbers and dashes, with at least a letter.",
+            slug_exists: "Another platform already has this slug.",
+            slug_family: "This slug is a family name: its address would be mixed up.",
             name: "Name is required",
             exists: "A platform with this name already exists.",
             inUse: "Cannot delete a platform with games or linked accounts.",
