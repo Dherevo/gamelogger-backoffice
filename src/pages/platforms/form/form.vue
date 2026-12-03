@@ -18,6 +18,10 @@
                         :label="$t('platform.family.newLabel')"
                         :placeholder="$t('platform.placeholders.family')"/>
             <small class="family-hint">{{ $t('platform.hints.family') }}</small>
+            <FormInput  v-model="platform.slug"
+                        :label="$t('platform.labels.slug')"
+                        :placeholder="$t('platform.placeholders.slug')"/>
+            <small class="family-hint">{{ $t('platform.hints.slug') }} <code>{{ preview }}</code></small>
         </div>
     </div>
 </template>

@@ -46,6 +46,8 @@ class PlatformsUpdatePage extends Vue {
                         v.error = true;
                         v.errorMessage = $t('platform.errors.exists');
                         v.setInputError();
+                    } else if (String(error?.data?.error ?? '').startsWith('platform.slug_')) {
+                        App.notification($t('platform.errors.' + String(error.data.error).replace('platform.', ''))).setType('error').setTime(6000).show();
                     } else {
                         App.notification($t('platform.update.notifications.error')).setType('error').setTime(5000).show();
                     }

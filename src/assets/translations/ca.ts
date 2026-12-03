@@ -414,17 +414,23 @@ const ca = Utils.merge(locale_ca, {
             newLabel: "Nom de la nova família",
         },
         hints: {
+            slug: "Part de l'adreça d'aquesta plataforma. Surt així:",
             family: "Les plataformes amb la mateixa família s'agrupen al menú de la biblioteca.",
         },
         labels: {
+            slug: "Adreça a la biblioteca (slug)",
             family: "Família al menú",
             name: "Nom",
         },
         placeholders: {
+            slug: "p. ex. ps4, steam (buit = el del nom)",
             family: "p. ex. PlayStation, PC, Nintendo (buit = va sola)",
             name: "Nom de la plataforma",
         },
         errors: {
+            slug_invalid: "Només lletres, números i guions, i almenys una lletra.",
+            slug_exists: "Ja hi ha una plataforma amb aquest slug.",
+            slug_family: "Aquest slug és el nom d'una família: la seva adreça es confondria.",
             name: "El nom és obligatori",
             exists: "Ja existeix una plataforma amb aquest nom.",
             inUse: "No es pot eliminar una plataforma amb jocs o comptes associats.",

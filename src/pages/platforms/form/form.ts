@@ -40,6 +40,14 @@ class PlatformsFormComponent extends Vue {
         return this.families.some(f => f.toLowerCase() === current.toLowerCase()) ? this.families.find(f => f.toLowerCase() === current.toLowerCase())! : NEW;
     }
 
+    // The address the library gets with the family and the slug
+    get preview(): string {
+        const slugify = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        const family = slugify(this.platform.family ?? '');
+        const slug = slugify(this.platform.slug ?? '') || slugify(this.platform.name ?? '');
+        return '/library/' + (family ? family + '/' : '') + slug;
+    }
+
     get showNew(): boolean {
         return this.selected === NEW;
     }
