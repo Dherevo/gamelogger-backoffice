@@ -40,8 +40,21 @@ export interface IgdbResult {
 export interface DuplicateGroup {
     key: string;
     conflict: boolean;   // two of them share a platform: cannot be merged as they are
-    games: { id: number; name: string; year: string | null; platforms: string[] }[];
+    games: DuplicateGame[];
 }
+
+export interface DuplicateGame {
+    id: number;
+    name: string;
+    year: string | null;
+    platforms: string[];
+    icon?: string | null;
+    logo?: string | null;
+    cover?: string | null;
+}
+
+/** Which game's image stays, per field: 'source' = the one that goes away, otherwise the target's. */
+export type MergeKeep = Partial<Record<'icon' | 'logo' | 'cover', 'source' | 'target'>>;
 
 export default class Game extends Model {
 
@@ -175,8 +188,8 @@ export default class Game extends Model {
     }
 
     /** Moves everything of `sourceId` to `targetId` (renaming it when a name is given) and deletes `sourceId`. */
-    static merge(sourceId: number, targetId: number, name: string = ''): Promise<any> {
-        return http.post('/admin/games/merge').data({ source_id: sourceId, target_id: targetId, name }).promise();
+    static merge(sourceId: number, targetId: number, name: string = '', keep: MergeKeep = {}): Promise<any> {
+        return http.post('/admin/games/merge').data({ source_id: sourceId, target_id: targetId, name, keep }).promise();
     }
 
     /** Games added from IGDB that duplicate a Steam game: with dry only lists them, otherwise merges them. */
