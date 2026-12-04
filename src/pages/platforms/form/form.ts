@@ -64,6 +64,17 @@ class PlatformsFormComponent extends Vue {
         return `url("data:image/svg+xml;utf8,${encodeURIComponent(withNs)}")`;
     }
 
+    get fgValue(): string {
+        const c = (this.platform.badge_fg ?? '').trim();
+        if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+        if (/^#[0-9a-f]{3}$/i.test(c)) return '#' + c.slice(1).split('').map(x => x + x).join('');
+        return '#ffffff';
+    }
+
+    onFg(event: Event) {
+        this.platform.badge_fg = (event.target as HTMLInputElement).value;
+    }
+
     onColor(event: Event) {
         this.platform.badge_color = (event.target as HTMLInputElement).value;
     }

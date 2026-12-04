@@ -32,12 +32,19 @@
                         <input type="text" class="color-text" v-model="platform.badge_color" placeholder="#374151" maxlength="9" />
                     </div>
                 </div>
+                <div class="family-field">
+                    <label class="family-label">{{ $t('platform.badge.fg') }}</label>
+                    <div class="color-pick">
+                        <input type="color" :value="fgValue" @input="onFg" />
+                        <input type="text" class="color-text" v-model="platform.badge_fg" placeholder="#ffffff" maxlength="9" />
+                    </div>
+                </div>
                 <FormInput  v-model="platform.badge_label"
                             :label="$t('platform.badge.label')"
                             :placeholder="$t('platform.badge.labelPlaceholder')"/>
                 <div class="badge-preview" :title="platform.name">
-                    <div class="badge-square" :style="{ backgroundColor: platform.badge_color || '#374151' }">
-                        <span v-if="maskUrl" class="badge-ico" :style="{ maskImage: maskUrl, webkitMaskImage: maskUrl }"></span>
+                    <div class="badge-square" :style="{ backgroundColor: platform.badge_color || '#374151', color: platform.badge_fg || '#ffffff' }">
+                        <span v-if="maskUrl" class="badge-ico" :style="{ maskImage: maskUrl, webkitMaskImage: maskUrl, backgroundColor: platform.badge_fg || '#ffffff' }"></span>
                         <template v-else>{{ platform.badge_label || platform.name }}</template>
                         <small v-if="maskUrl && platform.badge_label" class="badge-sub">{{ platform.badge_label }}</small>
                     </div>

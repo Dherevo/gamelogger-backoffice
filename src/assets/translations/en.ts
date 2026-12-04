@@ -415,6 +415,7 @@ const en = Utils.merge(locale_en, {
         },
         badge: {
             title: "Square on the library cards",
+            fg: "Logo and text colour",
             color: "Background colour",
             label: "Text (generation, or text without a logo)",
             labelPlaceholder: "e.g. 4, 2, DS",
