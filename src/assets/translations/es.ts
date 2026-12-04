@@ -413,6 +413,14 @@ const es = Utils.merge(locale_es, {
             new: "+ Nueva familia...",
             newLabel: "Nombre de la nueva familia",
         },
+        badge: {
+            title: "Cuadrado en las tarjetas de la biblioteca",
+            color: "Color de fondo",
+            label: "Texto (generación o texto sin logo)",
+            labelPlaceholder: "p. ej. 4, 2, DS",
+            icon: "Logo (código SVG)",
+            hint: "Pega el código <svg>…</svg>. Se pinta siempre en blanco, tenga los colores que tenga. Sin logo, se muestra el texto.",
+        },
         hints: {
             slug: "Parte de la dirección de esta plataforma. Sale así:",
             family: "Las plataformas con la misma familia se agrupan en el menú de la biblioteca.",
@@ -431,6 +439,8 @@ const es = Utils.merge(locale_es, {
             slug_invalid: "Solo letras, números y guiones, y al menos una letra.",
             slug_exists: "Ya hay una plataforma con este slug.",
             slug_family: "Este slug es el nombre de una familia: su dirección se confundiría.",
+            badge_icon_invalid: "El logo debe ser código SVG válido (<svg>…</svg>).",
+            badge_color_invalid: "El color debe ser como #1b2838.",
             name: "El nombre es obligatorio",
             exists: "Ya existe una plataforma con este nombre.",
             inUse: "No se puede eliminar una plataforma con juegos o cuentas asociadas.",

@@ -413,6 +413,14 @@ const en = Utils.merge(locale_en, {
             new: "+ New family...",
             newLabel: "New family name",
         },
+        badge: {
+            title: "Square on the library cards",
+            color: "Background colour",
+            label: "Text (generation, or text without a logo)",
+            labelPlaceholder: "e.g. 4, 2, DS",
+            icon: "Logo (SVG code)",
+            hint: "Paste the <svg>…</svg> code. It is always painted white, whatever its colours. Without a logo the text is shown.",
+        },
         hints: {
             slug: "Part of this platform's address. It comes out as:",
             family: "Platforms with the same family are grouped in the library menu.",
@@ -431,6 +439,8 @@ const en = Utils.merge(locale_en, {
             slug_invalid: "Only letters, numbers and dashes, with at least a letter.",
             slug_exists: "Another platform already has this slug.",
             slug_family: "This slug is a family name: its address would be mixed up.",
+            badge_icon_invalid: "The logo has to be valid SVG code (<svg>…</svg>).",
+            badge_color_invalid: "The colour has to look like #1b2838.",
             name: "Name is required",
             exists: "A platform with this name already exists.",
             inUse: "Cannot delete a platform with games or linked accounts.",

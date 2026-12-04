@@ -19,3 +19,25 @@
         color: inherit;
     }
 }
+
+.platforms-form {
+    .badge-title { margin: 18px 0 8px; font-size: 0.95rem; }
+    .badge-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; }
+    .color-pick {
+        display: flex; gap: 8px; align-items: center;
+        input[type="color"] { width: 40px; height: 36px; padding: 0; border: 1px solid var(--gl-border); border-radius: var(--gl-radius); background: none; }
+        .color-text { flex: 1; min-width: 0; padding: 9px 10px; border-radius: var(--gl-radius); border: 1px solid var(--gl-border); background: var(--gl-bg); color: inherit; }
+    }
+    .badge-preview { padding-bottom: 12px; }
+    .badge-square {
+        position: relative; display: flex; align-items: center; justify-content: center;
+        min-width: 32px; height: 32px; padding: 0 6px; color: #fff; font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+        border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--gl-radius-sm);
+    }
+    .badge-ico { width: 18px; height: 18px; background: #fff; mask-repeat: no-repeat; mask-position: center; mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; }
+    .badge-sub { position: absolute; right: 2px; bottom: 0; font-size: 0.55rem; line-height: 1; font-weight: 800; }
+    .badge-svg {
+        padding: 9px 10px; border-radius: var(--gl-radius); border: 1px solid var(--gl-border);
+        background: var(--gl-bg); color: inherit; font-family: monospace; font-size: 0.75rem; resize: vertical;
+    }
+}
