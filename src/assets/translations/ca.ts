@@ -415,6 +415,7 @@ const ca = Utils.merge(locale_ca, {
         },
         badge: {
             title: "Quadrat a les targetes de la biblioteca",
+            fg: "Color del logo i del text",
             color: "Color de fons",
             label: "Text (generació o text sense logo)",
             labelPlaceholder: "p. ex. 4, 2, DS",
