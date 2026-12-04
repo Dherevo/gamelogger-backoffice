@@ -71,6 +71,34 @@ class PlatformsFormComponent extends Vue {
         return '#ffffff';
     }
 
+    fileError = '';
+
+    pickFile() {
+        (this.$refs.svgFile as HTMLInputElement).click();
+    }
+
+    // Reads the chosen .svg file into the logo
+    onFile(event: Event) {
+        const input = event.target as HTMLInputElement;
+        const file = input.files?.[0];
+        this.fileError = '';
+        if (!file) return;
+        if (file.size > 30000) { this.fileError = $t('platform.badge.fileInvalid'); input.value = ''; return; }
+        const reader = new FileReader();
+        reader.onload = () => {
+            const text = String(reader.result ?? '').replace(/<\?xml.*?\?>/s, '').replace(/<!--.*?-->/gs, '').trim();
+            if (/^<svg[\s>][\s\S]*<\/svg>$/i.test(text)) this.platform.badge_icon = text;
+            else this.fileError = $t('platform.badge.fileInvalid');
+            input.value = '';
+        };
+        reader.readAsText(file);
+    }
+
+    removeLogo() {
+        this.platform.badge_icon = null;
+        this.fileError = '';
+    }
+
     onFg(event: Event) {
         this.platform.badge_fg = (event.target as HTMLInputElement).value;
     }
