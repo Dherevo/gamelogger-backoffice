@@ -48,6 +48,26 @@ class PlatformsFormComponent extends Vue {
         return '/library/' + (family ? family + '/' : '') + slug;
     }
 
+    // <input type="color"> only takes #rrggbb
+    get colorValue(): string {
+        const c = (this.platform.badge_color ?? '').trim();
+        if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+        if (/^#[0-9a-f]{3}$/i.test(c)) return '#' + c.slice(1).split('').map(x => x + x).join('');
+        return '#374151';
+    }
+
+    // The logo as a mask, so it paints white whatever colours it has (as in the library)
+    get maskUrl(): string {
+        const svg = (this.platform.badge_icon ?? '').trim();
+        if (!/^<svg[\s>]/i.test(svg)) return '';
+        const withNs = /xmlns\s*=/.test(svg) ? svg : svg.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+        return `url("data:image/svg+xml;utf8,${encodeURIComponent(withNs)}")`;
+    }
+
+    onColor(event: Event) {
+        this.platform.badge_color = (event.target as HTMLInputElement).value;
+    }
+
     get showNew(): boolean {
         return this.selected === NEW;
     }
