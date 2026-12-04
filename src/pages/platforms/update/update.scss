@@ -1,2 +1,10 @@
 #platforms-update-page {
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        max-width: 760px;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--gl-border);
+    }
 }
