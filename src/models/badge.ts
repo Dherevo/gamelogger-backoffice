@@ -6,7 +6,7 @@ export const BADGE_LOCALES: BadgeLocale[] = ['ca', 'es', 'en'];
 export interface BadgeMetric {
     metric: string;
     platform_filter: boolean;
-    needs_games: boolean;            // franchise badges: counts the games of its own list
+    games_filter: boolean;           // the list of games of the badge limits it
 }
 
 export interface BadgeGame {
@@ -15,10 +15,12 @@ export interface BadgeGame {
     icon: string | null;
 }
 
-export const FRANCHISE_METRICS = ['franchise_completed', 'franchise_platined'];
+/** Metrics that accept a platform filter and the list of games (the API's /admin/badges/metrics says the same) */
+export const PLATFORM_METRICS = ['completed_games', 'platined_games', 'playtime_hours', 'achievements_unlocked'];
+export const GAMES_METRICS = ['completed_games', 'platined_games', 'playtime_hours', 'achievements_unlocked'];
 
-/** Metrics that accept a platform filter (the API's /admin/badges/metrics says the same) */
-export const PLATFORM_METRICS = ['completed_games', 'platined_games', 'playtime_hours', 'achievements_unlocked', ...FRANCHISE_METRICS];
+/** With a list of games these count whole games, so a target cannot be higher than the list */
+export const COUNTED_GAMES_METRICS = ['completed_games', 'platined_games'];
 
 export type BadgeTexts<F extends string> = Record<BadgeLocale, Record<F, string>>;
 
@@ -79,7 +81,7 @@ export default class Badge extends Model {
     id: number = 0;
     code: string | null = null;
     platform_ids: number[] = [];         // empty = any platform
-    games: BadgeGame[] = [];             // franchise badges: the list, in order
+    games: BadgeGame[] = [];             // optional list of specific games (a franchise), in order
     enabled: boolean = true;
     sort_order: number = 0;
     translations: BadgeTexts<'title' | 'description'> = emptyTexts(['title', 'description']);
@@ -107,9 +109,14 @@ export default class Badge extends Model {
         return this.code ?? '';
     }
 
-    /** Some level counts the games of the badge's list */
+    /** The badge counts only the games of its list */
     get isFranchise(): boolean {
-        return this.levels.some(l => FRANCHISE_METRICS.includes(l.metric));
+        return this.games.length > 0;
+    }
+
+    /** Some level uses a metric the list of games can limit */
+    get acceptsGames(): boolean {
+        return this.levels.some(l => GAMES_METRICS.includes(l.metric));
     }
 
     /** Some level accepts the platform filter */
@@ -139,7 +146,7 @@ export default class Badge extends Model {
     save(): Promise<Badge> {
         const payload = {
             platform_ids: this.hasPlatformFilter ? this.platform_ids : [],
-            game_ids: this.isFranchise ? this.games.map(g => g.id) : [],
+            game_ids: this.acceptsGames ? this.games.map(g => g.id) : [],
             enabled: this.enabled,
             sort_order: Number(this.sort_order) || 0,
             translations: this.translations,
@@ -171,13 +178,12 @@ export function badgeProblems(badge: Badge): string[] {
     if (!BADGE_LOCALES.some(l => badge.translations[l].title.trim())) problems.push('title_required');
     if (!badge.levels.length) problems.push('levels_required');
     if (badge.levels.some(l => !l.metric)) problems.push('metric_invalid');
-    if (badge.isFranchise && !badge.games.length) problems.push('games_required');
     const last: Record<string, number> = {};
     for (const level of badge.levels) {
         const target = Number(level.target);
         if (!target || target < 1) { problems.push('target_invalid'); break; }
         if (target <= (last[level.metric] ?? 0)) { problems.push('target_order'); break; }
-        if (FRANCHISE_METRICS.includes(level.metric) && target > badge.games.length) { problems.push('target_games'); break; }
+        if (badge.games.length && COUNTED_GAMES_METRICS.includes(level.metric) && target > badge.games.length) { problems.push('target_games'); break; }
         last[level.metric] = target;
     }
     return problems;
