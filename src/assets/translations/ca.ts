@@ -130,10 +130,28 @@ const ca = Utils.merge(locale_ca, {
     },
 
     game: {
+        content: {
+            igdb: "Dades d'IGDB",
+            noIgdb: "Aquest joc no està enllaçat amb IGDB.",
+            igdbId: "ID d'IGDB",
+            score: "Puntuació",
+            readAt: "Llegit",
+            neverRead: "Encara no s'han llegit",
+            descriptions: "Descripcions",
+            noDescription: "Cap descripció desada.",
+            defaultLang: "Per defecte",
+            tags: "Etiquetes",
+            noTags: "Cap etiqueta.",
+            media: "Captures i vídeos",
+            mediaHint: "Es serveix la font de Steam si en té; IGDB només omple el que Steam no té.",
+            noMedia: "Cap captura ni vídeo desats.",
+            types: { screenshot: "Captura", artwork: "Il·lustració", video: "Vídeo" },
+        },
         tabs: {
             data: "Dades del joc",
             platforms: "Plataformes",
             images: "Imatges",
+            content: "Contingut",
             languages: "Idiomes",
             achievements: "Assoliments",
             imagesGame: "Del joc",
@@ -210,6 +228,7 @@ const ca = Utils.merge(locale_ca, {
             mergeError: "No s'ha pogut fusionar.",
         },
         labels: {
+            description: "Descripció",
             name: "Nom",
             year: "Any",
             publisher: "Editor",
@@ -246,6 +265,7 @@ const ca = Utils.merge(locale_ca, {
             },
         },
         placeholders: {
+            description: "Resum del joc",
             name: "Nom del joc",
             year: "Any de llançament",
             publisher: "Editor",

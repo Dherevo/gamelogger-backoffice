@@ -130,10 +130,28 @@ const es = Utils.merge(locale_es, {
     },
 
     game: {
+        content: {
+            igdb: "Datos de IGDB",
+            noIgdb: "Este juego no está enlazado con IGDB.",
+            igdbId: "ID de IGDB",
+            score: "Puntuación",
+            readAt: "Leído",
+            neverRead: "Aún no se han leído",
+            descriptions: "Descripciones",
+            noDescription: "Ninguna descripción guardada.",
+            defaultLang: "Por defecto",
+            tags: "Etiquetas",
+            noTags: "Ninguna etiqueta.",
+            media: "Capturas y vídeos",
+            mediaHint: "Se sirve la fuente de Steam si la tiene; IGDB solo rellena lo que Steam no tiene.",
+            noMedia: "Ninguna captura ni vídeo guardados.",
+            types: { screenshot: "Captura", artwork: "Ilustración", video: "Vídeo" },
+        },
         tabs: {
             data: "Datos del juego",
             platforms: "Plataformas",
             images: "Imágenes",
+            content: "Contenido",
             languages: "Idiomas",
             achievements: "Logros",
             imagesGame: "Del juego",
@@ -210,6 +228,7 @@ const es = Utils.merge(locale_es, {
             mergeError: "No se ha podido fusionar.",
         },
         labels: {
+            description: "Descripción",
             name: "Nombre",
             year: "Año",
             publisher: "Editor",
@@ -246,6 +265,7 @@ const es = Utils.merge(locale_es, {
             },
         },
         placeholders: {
+            description: "Resumen del juego",
             name: "Nombre del juego",
             year: "Año de lanzamiento",
             publisher: "Editor",
