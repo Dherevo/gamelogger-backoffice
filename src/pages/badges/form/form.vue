@@ -38,7 +38,7 @@
             </div>
         </section>
 
-        <section class="form card" v-if="needsGames">
+        <section class="form card" v-if="gamesFilter">
             <div class="levels-head">
                 <h2 class="section-title">{{ $t('badges.sections.games') }}</h2>
                 <span class="games-count">{{ $t('badges.games.count', { n: badge.games.length }) }}</span>

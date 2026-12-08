@@ -29,7 +29,7 @@ class BadgesIndexPage extends Vue {
                         titleText: b.title,
                         metricText: b.levelMetrics.map(m => $t(`badges.metrics.${m}`)).join(' · ') || '—',
                         platformText: b.platform_ids.length ? b.platform_ids.map(id => names.get(id) ?? `#${id}`).join(', ') : '—',
-                        gamesText: b.isFranchise ? $t('badges.games.count', { n: b.games.length }) : '—',
+                        gamesText: b.isFranchise ? $t('badges.games.count', { n: b.games.length }) : $t('badges.games.any'),
                         levelsCount: b.levels.length,
                         usersCount: b.usersTotal,
                         enabledText: b.enabled ? $t('generic.yes') : $t('generic.no'),
