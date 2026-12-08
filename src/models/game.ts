@@ -202,6 +202,11 @@ export default class Game extends Model {
         return http.post(`/admin/games/${this.id}/sync`).promise();
     }
 
+    /** Queue a re-read of the info of several games: Steam if they have it, else IGDB, and RetroAchievements too. */
+    static syncInfo(ids: number[]): Promise<{ queued: number, steam: number, igdb: number, retroachievements: number }> {
+        return http.post('/admin/games/sync-info').data({ ids }).promise();
+    }
+
     /** Fill in what the game lacks from one of its stores (steam, psn or retroachievements). */
     static syncSource(id: number, source: string): Promise<any> {
         return http.post(`/admin/games/${id}/sync/${source}`).promise();

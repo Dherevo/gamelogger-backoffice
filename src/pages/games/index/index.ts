@@ -207,13 +207,17 @@ class GamesIndexPage extends Vue {
     }
 
     missingOptions(): IOption[] {
-        return ['icon', 'logo', 'publisher', 'developer', 'year', 'genres']
+        return ['any', 'icon', 'logo', 'publisher', 'developer', 'year', 'genres', 'description', 'cover', 'tags']
             .map(field => ({ value: field, content: $t(`game.filters.missingOptions.${field}`) }));
     }
 
     configureTable() {
         this.table
             .gridlines()
+            // Tick games to sync their info in one go
+            .selectableAndBulkActions([
+                { content: $t('game.index.bulkSync'), icon: 'prime/refresh', onClick: () => this.syncSelected() },
+            ])
             .fetch(resolve => {
                 const params: any = {
                     search: this.table.filters.search,
@@ -278,6 +282,23 @@ class GamesIndexPage extends Vue {
                     .FirstPage().PrevPage().Numbers().NextPage().LastPage().PerPageSelector(),
                 25
             );
+    }
+
+    // Queues the info sync (Steam, else IGDB, plus RetroAchievements) of the ticked games
+    syncSelected() {
+        const ids = (this.table.selectedItems as Game[]).map(g => g.id);
+        if (!ids.length) return;
+
+        App.confirm($t('game.index.bulkSyncConfirm', { n: ids.length }))
+            .then((accepted: boolean) => accepted ? Game.syncInfo(ids) : null)
+            .then(done => {
+                if (!done) return;
+                App.notification($t('game.index.bulkSyncDone', { n: done.queued, steam: done.steam, igdb: done.igdb, ra: done.retroachievements }))
+                    .setType('success').setTime(7000).show();
+                this.table.selectedItems = [];
+                this.table.refresh();
+            })
+            .catch(() => App.notification($t('game.index.bulkSyncError')).setType('error').setTime(5000).show());
     }
 
     // One button per store the game has an id on: fills in the images and data it lacks from there
