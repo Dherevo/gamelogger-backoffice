@@ -9,6 +9,7 @@ export default class PlatformGame extends Model {
     id: number = 0;              // platform id
     name: string = '';          // platform name
     key: string = '';           // platform-specific key (Steam appid, PSN id, ...)
+    ra_console_id: number | null = null; // RetroAchievements has a console for this platform: its games can be searched there
     achievements_synced_at: string | null = null;
     story_achievement: { id: number; name: string; title: string } | null = null; // "story completed" achievement
 

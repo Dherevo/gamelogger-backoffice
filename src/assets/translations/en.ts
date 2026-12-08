@@ -386,7 +386,8 @@ const en = Utils.merge(locale_en, {
             ra: {
                 button: "RetroAchievements achievements",
                 searching: "Searching RetroAchievements...",
-                noConsole: "None of this game's platforms has a console on RetroAchievements (Game Boy, GBA, SNES...).",
+                noPlatformConsole: "RetroAchievements does not have this platform.",
+            noConsole: "None of this game's platforms has a console on RetroAchievements (Game Boy, GBA, SNES...).",
                 already: "{{n}} imported",
                 noMatch: "No game matches by title.",
                 manualPlaceholder: "Game ID or address on retroachievements.org (e.g. retroachievements.org/game/1234)",
