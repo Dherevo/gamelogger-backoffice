@@ -31,7 +31,8 @@ const es = Utils.merge(locale_es, {
                 label: "Catálogo",
                 items: {
                     games: "Juegos",
-                    platforms: "Plataformas",
+                    platforms: "Plataformas",
+                    badges: "Insignias",
                 },
             },
         },
@@ -482,6 +483,23 @@ const es = Utils.merge(locale_es, {
         },
     },
 
+    badges: {
+        index: { title: "Insignias", create: "Nueva insignia" },
+        create: { title: "Nueva insignia", save: "Guardar insignia", notifications: { success: "Insignia creada", error: "Error al crear la insignia" } },
+        update: { title: "Editar insignia", save: "Guardar insignia", notifications: { success: "Insignia guardada", error: "Error al guardar la insignia" } },
+        labels: {"title": "Título", "description": "Descripción", "metric": "Métrica", "platform": "Plataforma", "levels": "Niveles", "users": "Usuarios", "enabled": "Activada", "order": "Orden"},
+        sections: {"general": "General", "levels": "Niveles"},
+        placeholders: {"title": "Ej.: Finalizador", "description": "Qué hay que hacer para ganarla", "metric": "Elige qué cuenta"},
+        platformAll: "Todas las plataformas",
+        metrics: {"completed_games": "Juegos completados (no al 100%)", "platined_games": "Juegos al 100%", "playtime_hours": "Horas jugadas", "achievements_unlocked": "Logros desbloqueados", "streak_days": "Días seguidos activo", "reviews_written": "Reseñas escritas", "friends": "Amigos", "steam_linked": "Steam vinculado"},
+        metricHints: {"completed_games": "Juegos con estado «completado».", "platined_games": "Juegos con todos los logros desbloqueados.", "playtime_hours": "Horas jugadas en total.", "achievements_unlocked": "Logros desbloqueados en total.", "streak_days": "Racha más larga de días seguidos con actividad.", "reviews_written": "Reseñas con valoración o texto.", "friends": "Amigos confirmados.", "steam_linked": "1 si tiene Steam vinculado."},
+        hints: {"levels": "Cada nivel tiene su objetivo; deben crecer con el nivel. Quien ya lo cumple lo obtiene al guardar.", "image": "Imagen PNG, JPEG, WebP o GIF, máximo 2 MB (se reduce a 256 px). Sin imagen se ve el emoji.", "emptyLocale": "Sin título en este idioma"},
+        levelAdd: "Añadir un nivel",
+        levelsEmpty: "Todavía no hay ningún nivel.",
+        level: {"number": "Nivel {n}", "users": "{n} usuarios lo tienen", "target": "Objetivo", "icon": "Emoji", "title": "Nombre del nivel", "titlePlaceholder": "Ej.: Bronce", "image": "Imagen", "noImage": "Sin imagen", "upload": "Subir imagen", "remove": "Quitar imagen", "up": "Subir", "down": "Bajar", "removeTitle": "Eliminar el nivel", "removeWarning": "Eliminar este nivel elimina también lo que los usuarios han ganado con él. Esta acción es irreversible al guardar."},
+        errors: {"title_required": "Hace falta un título en al menos un idioma.", "metric_invalid": "Elige una métrica.", "levels_required": "Hace falta al menos un nivel.", "target_invalid": "Cada nivel necesita un objetivo de 1 o más.", "target_order": "Los objetivos deben crecer con el nivel.", "platform_filter": "Esta métrica no admite filtro de plataforma.", "platform_invalid": "Plataforma desconocida.", "image_invalid": "El archivo no es una imagen válida.", "image_too_large": "La imagen pesa demasiado (máximo 2 MB)."},
+        modals: { delete: { title: "Eliminar insignia", text: "¿Seguro que quieres eliminar esta insignia? Se eliminan también sus niveles y lo que los usuarios han ganado. Esta acción es irreversible.", button: "Eliminar", error: "Error al eliminar la insignia" } },
+    },
 });
 
 export default es;

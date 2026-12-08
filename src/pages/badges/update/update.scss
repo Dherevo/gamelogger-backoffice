@@ -1,0 +1,11 @@
+#badges-update-page {
+    .form-errors { max-width: 760px; margin: 16px 0 0; padding-left: 18px; color: var(--gl-danger, #ef4444); font-size: 0.85rem; }
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        max-width: 760px;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid var(--gl-border);
+    }
+}

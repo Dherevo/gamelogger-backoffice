@@ -82,6 +82,19 @@ const routes: IRoute[] = [
                 path: 'platforms/update/:id',
                 component: () => import('../pages/platforms/update/update.vue'),
             },
+            // Badges
+            {
+                path: 'badges',
+                component: () => import('../pages/badges/index/index.vue'),
+            },
+            {
+                path: 'badges/create',
+                component: () => import('../pages/badges/create/create.vue'),
+            },
+            {
+                path: 'badges/update/:id',
+                component: () => import('../pages/badges/update/update.vue'),
+            },
             // [CLI] <-- Leave this mark here so the CLI can add new routes automatically
         ]
     },
