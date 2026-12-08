@@ -253,9 +253,10 @@
                         <Btn v-if="isSteam(currentPlatform)" ripple class="no-fill small" :loading="syncingAchievements" @click="syncAchievementsFromSteam()">
                             <SvgIcon name="prime/refresh"/> {{ $t('game.achievements.sync.button') }}
                         </Btn>
-                        <Btn v-else ripple class="no-fill small" :loading="raLoading" @click="openRetroAchievements()">
+                        <Btn v-else-if="currentPlatform?.ra_console_id" ripple class="no-fill small" :loading="raLoading" @click="openRetroAchievements()">
                             <SvgIcon name="prime/refresh"/> {{ $t('game.achievements.ra.button') }}
                         </Btn>
+                        <span v-else class="story-hint">{{ $t('game.achievements.ra.noPlatformConsole') }}</span>
 
                         <div v-if="achievementsTotal > 0" class="achievements-pager">
                             <Btn ripple class="no-fill small" :disabled="achievementsOffset <= 0" @click="prevAchievementsPage()">
