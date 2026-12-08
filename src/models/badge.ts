@@ -17,6 +17,9 @@ export interface BadgeGame {
 
 export const FRANCHISE_METRICS = ['franchise_completed', 'franchise_platined'];
 
+/** Metrics that accept a platform filter (the API's /admin/badges/metrics says the same) */
+export const PLATFORM_METRICS = ['completed_games', 'platined_games', 'playtime_hours', 'achievements_unlocked', ...FRANCHISE_METRICS];
+
 export type BadgeTexts<F extends string> = Record<BadgeLocale, Record<F, string>>;
 
 const emptyTexts = <F extends string>(fields: F[]): BadgeTexts<F> => {
@@ -33,6 +36,7 @@ const mergeTexts = <F extends string>(fields: F[], from?: any): BadgeTexts<F> =>
 
 export class BadgeLevel {
     id: number | null = null;
+    metric: string = '';             // each level has its own requirement
     target: number | null = null;
     icon: string = '';
     image: string | null = null;     // url of the saved image
@@ -55,6 +59,7 @@ export class BadgeLevel {
     constructor(api?: any) {
         if (api) {
             this.id = api.id ?? null;
+            this.metric = api.metric ?? '';
             this.target = api.target ?? null;
             this.icon = api.icon ?? '';
             this.image = api.image ?? null;
@@ -73,7 +78,6 @@ export default class Badge extends Model {
 
     id: number = 0;
     code: string | null = null;
-    metric: string = '';
     platform_ids: number[] = [];         // empty = any platform
     games: BadgeGame[] = [];             // franchise badges: the list, in order
     enabled: boolean = true;
@@ -86,7 +90,6 @@ export default class Badge extends Model {
         if (api) {
             this.id = api.id ?? 0;
             this.code = api.code ?? null;
-            this.metric = api.metric ?? '';
             this.platform_ids = Array.isArray(api.platform_ids) ? api.platform_ids.map(Number) : [];
             this.games = Array.isArray(api.games) ? api.games.map((g: any) => ({ id: g.id, name: g.name, icon: g.icon ?? null })) : [];
             this.enabled = !!api.enabled;
@@ -104,8 +107,19 @@ export default class Badge extends Model {
         return this.code ?? '';
     }
 
+    /** Some level counts the games of the badge's list */
     get isFranchise(): boolean {
-        return FRANCHISE_METRICS.includes(this.metric);
+        return this.levels.some(l => FRANCHISE_METRICS.includes(l.metric));
+    }
+
+    /** Some level accepts the platform filter */
+    get hasPlatformFilter(): boolean {
+        return this.levels.some(l => PLATFORM_METRICS.includes(l.metric));
+    }
+
+    /** The different metrics of its levels, in order */
+    get levelMetrics(): string[] {
+        return [...new Set(this.levels.map(l => l.metric).filter(Boolean))];
     }
 
     get usersTotal(): number {
@@ -124,13 +138,12 @@ export default class Badge extends Model {
     /** Saves the badge and then its level images (they need the level ids the API gives back). */
     save(): Promise<Badge> {
         const payload = {
-            metric: this.metric,
-            platform_ids: this.platform_ids,
+            platform_ids: this.hasPlatformFilter ? this.platform_ids : [],
             game_ids: this.isFranchise ? this.games.map(g => g.id) : [],
             enabled: this.enabled,
             sort_order: Number(this.sort_order) || 0,
             translations: this.translations,
-            levels: this.levels.map(l => ({ id: l.id, target: Number(l.target), icon: l.icon ?? '', translations: l.translations })),
+            levels: this.levels.map(l => ({ id: l.id, metric: l.metric, target: Number(l.target), icon: l.icon ?? '', translations: l.translations })),
         };
         const request = !this.id ? http.post('/admin/badges', payload) : http.put(`/admin/badges/${this.id}`, payload);
 
@@ -156,16 +169,16 @@ export default class Badge extends Model {
 export function badgeProblems(badge: Badge): string[] {
     const problems: string[] = [];
     if (!BADGE_LOCALES.some(l => badge.translations[l].title.trim())) problems.push('title_required');
-    if (!badge.metric) problems.push('metric_invalid');
     if (!badge.levels.length) problems.push('levels_required');
+    if (badge.levels.some(l => !l.metric)) problems.push('metric_invalid');
     if (badge.isFranchise && !badge.games.length) problems.push('games_required');
-    let previous = 0;
+    const last: Record<string, number> = {};
     for (const level of badge.levels) {
         const target = Number(level.target);
         if (!target || target < 1) { problems.push('target_invalid'); break; }
-        if (target <= previous) { problems.push('target_order'); break; }
-        if (badge.isFranchise && target > badge.games.length) { problems.push('target_games'); break; }
-        previous = target;
+        if (target <= (last[level.metric] ?? 0)) { problems.push('target_order'); break; }
+        if (FRANCHISE_METRICS.includes(level.metric) && target > badge.games.length) { problems.push('target_games'); break; }
+        last[level.metric] = target;
     }
     return problems;
 }

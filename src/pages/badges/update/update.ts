@@ -22,7 +22,10 @@ class BadgesUpdatePage extends Vue {
                 if (found) this.badge = found;
                 else this.to('/badges');
             })
-            .catch(() => this.to('/badges'));
+            .catch(() => {
+                App.notification($t('badges.errors.load')).setType('error').setTime(6000).show();
+                this.to('/badges');
+            });
     }
 
     save() {

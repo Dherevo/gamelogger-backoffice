@@ -1,6 +1,7 @@
 <template>
     <div id="badges-index-page" class="list-page">
         <Message severity="success" class="m-bottom-20" v-if="message">{{ message }}</Message>
+        <Message severity="error" class="m-bottom-20" v-if="loadError">{{ loadError }}</Message>
         <AppTable :table="table">
             <template #header>
                 <div class="header flex-center gap-20" style="justify-content: space-between;">

@@ -18,17 +18,6 @@
                 <textarea class="field-control" rows="2" v-model="badge.translations[locale].description" :placeholder="$t('badges.placeholders.description')"></textarea>
             </div>
 
-            <div class="field-row">
-                <div class="field">
-                    <label class="field-label">{{ $t('badges.labels.metric') }}</label>
-                    <select class="field-control" v-model="badge.metric" @change="onMetric">
-                        <option value="" disabled>{{ $t('badges.placeholders.metric') }}</option>
-                        <option v-for="m in metrics" :key="m.metric" :value="m.metric">{{ $t(`badges.metrics.${m.metric}`) }}</option>
-                    </select>
-                </div>
-            </div>
-            <small class="field-hint" v-if="badge.metric">{{ $t(`badges.metricHints.${badge.metric}`) }}</small>
-
             <div class="field" v-if="platformFilter">
                 <label class="field-label">{{ $t('badges.labels.platforms') }}</label>
                 <div class="chips">
@@ -116,6 +105,14 @@
                         <button type="button" class="row-btn" :disabled="i === 0" :title="$t('badges.level.up')" @click="move(i, -1)">↑</button>
                         <button type="button" class="row-btn" :disabled="i === badge.levels.length - 1" :title="$t('badges.level.down')" @click="move(i, 1)">↓</button>
                         <button type="button" class="row-btn row-btn--danger" :title="$t('generic.delete')" @click="removeLevel(i)"><SvgIcon name="gl/trash"/></button>
+                    </div>
+                    <div class="field">
+                        <label class="field-label">{{ $t('badges.level.metric') }}</label>
+                        <select class="field-control" v-model="level.metric" :class="{ invalid: !level.metric }" @change="tidy">
+                            <option value="" disabled>{{ $t('badges.placeholders.metric') }}</option>
+                            <option v-for="m in metrics" :key="m.metric" :value="m.metric">{{ $t(`badges.metrics.${m.metric}`) }}</option>
+                        </select>
+                        <small class="field-hint" v-if="level.metric">{{ $t(`badges.metricHints.${level.metric}`) }}</small>
                     </div>
                     <div class="field-row">
                         <div class="field">
