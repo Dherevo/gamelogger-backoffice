@@ -46,6 +46,50 @@
     textarea.field-control { resize: vertical; }
     .check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--gl-text); padding-bottom: 10px; flex: 1; }
 
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+        padding: 6px 12px;
+        background: var(--gl-surface);
+        border: 1px solid var(--gl-border-strong);
+        border-radius: 999px;
+        color: var(--gl-text-muted);
+        font: inherit;
+        font-size: 0.8rem;
+        cursor: pointer;
+        &:hover { color: var(--gl-text); }
+        &.active { background: rgba(59, 130, 246, 0.2); border-color: var(--gl-accent); color: var(--gl-accent); font-weight: 600; }
+    }
+
+    .games-count { font-size: 0.85rem; font-weight: 700; color: var(--gl-text-muted); }
+    .game-search { position: relative; display: flex; flex-direction: column; gap: 6px; }
+    .game-results, .game-list { list-style: none; margin: 0; padding: 0; }
+    .game-results {
+        max-height: 280px;
+        overflow-y: auto;
+        border: 1px solid var(--gl-border-strong);
+        border-radius: var(--gl-radius);
+        background: var(--gl-bg);
+        li {
+            display: flex; align-items: center; gap: 10px;
+            padding: 6px 10px;
+            cursor: pointer;
+            &:hover { background: rgba(255, 255, 255, 0.06); }
+            &.added { opacity: 0.5; cursor: default; }
+        }
+    }
+    .game-list { display: flex; flex-direction: column; gap: 6px; }
+    .game-item {
+        display: flex; align-items: center; gap: 10px;
+        padding: 6px 10px;
+        border: 1px solid var(--gl-border);
+        border-radius: var(--gl-radius);
+        background: rgba(255, 255, 255, 0.02);
+    }
+    .game-results img, .game-item img, .game-noimg { flex: 0 0 auto; width: 32px; height: 44px; object-fit: cover; border-radius: 3px; background: var(--gl-bg); }
+    .game-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gl-text); font-size: 0.88rem; }
+    .game-meta { flex: 0 1 auto; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: var(--gl-text-dim); }
+    .game-add { flex: 0 0 auto; font-size: 0.75rem; font-weight: 700; color: var(--gl-accent); }
+
     .levels-head { display: flex; align-items: center; justify-content: space-between; }
     .levels-empty { margin: 0; font-size: 0.85rem; color: var(--gl-text-dim); }
 

@@ -26,15 +26,17 @@
                         <option v-for="m in metrics" :key="m.metric" :value="m.metric">{{ $t(`badges.metrics.${m.metric}`) }}</option>
                     </select>
                 </div>
-                <div class="field" v-if="platformFilter">
-                    <label class="field-label">{{ $t('badges.labels.platform') }}</label>
-                    <select class="field-control" v-model="badge.platform_id">
-                        <option :value="null">{{ $t('badges.platformAll') }}</option>
-                        <option v-for="p in platforms" :key="p.id" :value="p.id">{{ p.name }}</option>
-                    </select>
-                </div>
             </div>
             <small class="field-hint" v-if="badge.metric">{{ $t(`badges.metricHints.${badge.metric}`) }}</small>
+
+            <div class="field" v-if="platformFilter">
+                <label class="field-label">{{ $t('badges.labels.platforms') }}</label>
+                <div class="chips">
+                    <button type="button" class="chip" :class="{ active: !badge.platform_ids.length }" @click="badge.platform_ids = []">{{ $t('badges.platformAll') }}</button>
+                    <button v-for="p in platforms" :key="p.id" type="button" class="chip" :class="{ active: badge.platform_ids.includes(p.id) }" @click="togglePlatform(p.id)">{{ p.name }}</button>
+                </div>
+                <small class="field-hint">{{ $t('badges.hints.platforms') }}</small>
+            </div>
 
             <div class="field-row">
                 <label class="check">
@@ -45,6 +47,41 @@
                     <input class="field-control" type="number" min="0" v-model.number="badge.sort_order" />
                 </div>
             </div>
+        </section>
+
+        <section class="form card" v-if="needsGames">
+            <div class="levels-head">
+                <h2 class="section-title">{{ $t('badges.sections.games') }}</h2>
+                <span class="games-count">{{ $t('badges.games.count', { n: badge.games.length }) }}</span>
+            </div>
+            <p class="section-intro">{{ $t('badges.hints.games') }}</p>
+
+            <div class="game-search">
+                <input class="field-control" type="text" v-model="query" :placeholder="$t('badges.games.search')" @input="typed" />
+                <ul v-if="results.length" class="game-results">
+                    <li v-for="r in results" :key="r.id" :class="{ added: hasGame(r.id) }" @click="addGame(r)">
+                        <img v-if="r.icon" :src="r.icon" alt="" />
+                        <span v-else class="game-noimg"></span>
+                        <span class="game-name">{{ r.name }}</span>
+                        <span class="game-meta">#{{ r.id }}<template v-if="r.meta"> · {{ r.meta }}</template></span>
+                        <span class="game-add">{{ hasGame(r.id) ? $t('badges.games.added') : $t('badges.games.add') }}</span>
+                    </li>
+                </ul>
+                <small v-else-if="searching" class="field-hint">…</small>
+            </div>
+
+            <p v-if="!badge.games.length" class="levels-empty">{{ $t('badges.games.empty') }}</p>
+            <ul v-else class="game-list">
+                <li v-for="(g, i) in badge.games" :key="g.id" class="game-item">
+                    <img v-if="g.icon" :src="g.icon" alt="" />
+                    <span v-else class="game-noimg"></span>
+                    <span class="game-name">{{ g.name }}</span>
+                    <span class="game-meta">#{{ g.id }}</span>
+                    <button type="button" class="row-btn" :disabled="i === 0" :title="$t('badges.level.up')" @click="moveGame(i, -1)">↑</button>
+                    <button type="button" class="row-btn" :disabled="i === badge.games.length - 1" :title="$t('badges.level.down')" @click="moveGame(i, 1)">↓</button>
+                    <button type="button" class="row-btn row-btn--danger" :title="$t('generic.delete')" @click="removeGame(i)"><SvgIcon name="gl/trash"/></button>
+                </li>
+            </ul>
         </section>
 
         <section class="form card">
@@ -94,7 +131,8 @@
                         <label class="field-label">{{ `${$t('badges.level.title')} (${locale.toUpperCase()})` }}</label>
                         <input class="field-control" type="text" v-model="level.translations[locale].title" :placeholder="$t('badges.level.titlePlaceholder')" />
                     </div>
-                    <small v-if="invalidTarget(i)" class="field-error">{{ $t('badges.errors.target_order') }}</small>
+                    <small v-if="targetTooHigh(i)" class="field-error">{{ $t('badges.errors.target_games') }}</small>
+                    <small v-else-if="invalidTarget(i)" class="field-error">{{ $t('badges.errors.target_order') }}</small>
                     <small v-if="level.users" class="field-hint">{{ $t('badges.level.removeWarning') }}</small>
                 </div>
             </div>

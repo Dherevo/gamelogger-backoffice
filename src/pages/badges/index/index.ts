@@ -26,7 +26,8 @@ class BadgesIndexPage extends Vue {
                     resolve(badges.map(b => Object.assign(b, {
                         titleText: b.title,
                         metricText: $t(`badges.metrics.${b.metric}`),
-                        platformText: b.platform_id ? (names.get(b.platform_id) ?? `#${b.platform_id}`) : '—',
+                        platformText: b.platform_ids.length ? b.platform_ids.map(id => names.get(id) ?? `#${id}`).join(', ') : '—',
+                        gamesText: b.isFranchise ? $t('badges.games.count', { n: b.games.length }) : '—',
                         levelsCount: b.levels.length,
                         usersTotal: b.usersTotal,
                         enabledText: b.enabled ? $t('generic.yes') : $t('generic.no'),
@@ -36,7 +37,8 @@ class BadgesIndexPage extends Vue {
             .setColumns([
                 { header: $t('badges.labels.title'), name: 'titleText', sortable: true },
                 { header: $t('badges.labels.metric'), name: 'metricText', sortable: true },
-                { header: $t('badges.labels.platform'), name: 'platformText', sortable: true },
+                { header: $t('badges.labels.platforms'), name: 'platformText', sortable: true },
+                { header: $t('badges.labels.games'), name: 'gamesText', sortable: true, width: 110 },
                 { header: $t('badges.labels.levels'), name: 'levelsCount', sortable: true, width: 100 },
                 { header: '', name: 'levelsPreview', width: 200 },
                 { header: $t('badges.labels.users'), name: 'usersTotal', sortable: true, width: 120 },
