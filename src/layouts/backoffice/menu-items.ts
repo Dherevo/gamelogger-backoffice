@@ -41,6 +41,12 @@ const menuItems: ($router: any) => Promise<IMenuItem[]>
                     to: '/platforms',
                     class: location.pathname.startsWith('/platforms') ? 'active' : '',
                 },
+                {
+                    label: $t('backoffice.sidebar.catalog.items.badges'),
+                    icon: 'prime/star',
+                    to: '/badges',
+                    class: location.pathname.startsWith('/badges') ? 'active' : '',
+                },
             ],
         },
     ];

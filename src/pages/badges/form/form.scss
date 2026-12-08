@@ -1,0 +1,98 @@
+.badges-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 760px;
+
+    .form.card { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .section-title { margin: 0; font-size: 1.05rem; color: var(--gl-text); }
+    .section-intro { margin: -8px 0 0; font-size: 0.85rem; color: var(--gl-text-muted); }
+
+    .locale-tabs { display: flex; gap: 6px; }
+    .locale-tab {
+        padding: 7px 18px;
+        background: var(--gl-surface);
+        border: 1px solid var(--gl-border-strong);
+        border-radius: 999px;
+        color: var(--gl-text-muted);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        &:hover { color: var(--gl-text); }
+        &.active { background: var(--gl-accent); border-color: var(--gl-accent); color: #fff; }
+        .locale-empty { color: var(--gl-danger, #ef4444); margin-left: 2px; }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin: 0; flex: 1; min-width: 0; &--narrow { flex: 0 0 140px; } }
+    .field-row { display: flex; gap: 14px; align-items: flex-end; }
+    .field-label { font-size: 0.8rem; font-weight: 600; color: var(--gl-text-muted); }
+    .field-hint { display: block; font-size: 0.78rem; line-height: 1.4; color: var(--gl-text-dim); }
+    .field-error { display: block; font-size: 0.78rem; color: var(--gl-danger, #ef4444); }
+    .field-control {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 9px 12px;
+        border-radius: var(--gl-radius);
+        border: 1px solid var(--gl-border-strong);
+        background: var(--gl-bg);
+        color: var(--gl-text);
+        font: inherit;
+        font-size: 0.9rem;
+        transition: border-color 0.15s;
+        &:focus { outline: none; border-color: var(--gl-accent); }
+        &.invalid { border-color: var(--gl-danger, #ef4444); }
+    }
+    textarea.field-control { resize: vertical; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--gl-text); padding-bottom: 10px; flex: 1; }
+
+    .levels-head { display: flex; align-items: center; justify-content: space-between; }
+    .levels-empty { margin: 0; font-size: 0.85rem; color: var(--gl-text-dim); }
+
+    .level {
+        display: flex;
+        gap: 18px;
+        padding: 16px;
+        border: 1px solid var(--gl-border);
+        border-radius: var(--gl-radius);
+        background: rgba(255, 255, 255, 0.02);
+    }
+    .level-image { flex: 0 0 110px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .level-preview {
+        display: flex; align-items: center; justify-content: center;
+        width: 96px; height: 96px;
+        border: 1px dashed var(--gl-border-strong);
+        border-radius: var(--gl-radius);
+        background: var(--gl-bg);
+        img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .level-emoji { font-size: 2.6rem; }
+        .level-none { font-size: 0.72rem; color: var(--gl-text-dim); text-align: center; padding: 4px; }
+    }
+    .level-image-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .logo-btn {
+        padding: 6px 10px;
+        border: 1px solid var(--gl-border-strong);
+        border-radius: var(--gl-radius);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--gl-text);
+        font: inherit;
+        font-size: 0.78rem;
+        cursor: pointer;
+        &:hover { background: rgba(255, 255, 255, 0.12); }
+        &--ghost { background: transparent; color: var(--gl-text-muted); }
+    }
+    .logo-file { display: none; }
+
+    .level-fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .level-title-row { display: flex; align-items: center; gap: 8px; }
+    .level-number { font-weight: 700; color: var(--gl-text); }
+    .level-users { font-size: 0.75rem; color: var(--gl-text-dim); }
+    .level-spacer { flex: 1; }
+    .row-btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+
+    @media (max-width: 640px) {
+        .level { flex-direction: column; }
+        .level-image { flex-direction: row; flex: 0 0 auto; }
+        .field-row { flex-wrap: wrap; }
+    }
+}

@@ -1,0 +1,9 @@
+#badges-index-page {
+    .badge-thumbs { display: inline-flex; gap: 4px; align-items: center; }
+    .badge-thumb {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 26px; height: 26px; font-size: 1.1rem;
+        img { width: 100%; height: 100%; object-fit: contain; }
+    }
+    .badge-off { color: var(--gl-text-dim); }
+}

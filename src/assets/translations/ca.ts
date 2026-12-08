@@ -31,7 +31,8 @@ const ca = Utils.merge(locale_ca, {
                 label: "Catàleg",
                 items: {
                     games: "Jocs",
-                    platforms: "Plataformes",
+                    platforms: "Plataformes",
+                    badges: "Insígnies",
                 },
             },
         },
@@ -482,6 +483,23 @@ const ca = Utils.merge(locale_ca, {
         },
     },
 
+    badges: {
+        index: { title: "Insígnies", create: "Nova insígnia" },
+        create: { title: "Nova insígnia", save: "Desa la insígnia", notifications: { success: "Insígnia creada", error: "Error en crear la insígnia" } },
+        update: { title: "Edita la insígnia", save: "Desa la insígnia", notifications: { success: "Insígnia desada", error: "Error en desar la insígnia" } },
+        labels: {"title": "Títol", "description": "Descripció", "metric": "Mètrica", "platform": "Plataforma", "levels": "Nivells", "users": "Usuaris", "enabled": "Activada", "order": "Ordre"},
+        sections: {"general": "General", "levels": "Nivells"},
+        placeholders: {"title": "Ex.: Finalitzador", "description": "Què cal fer per guanyar-la", "metric": "Tria què compta"},
+        platformAll: "Totes les plataformes",
+        metrics: {"completed_games": "Jocs completats (no al 100%)", "platined_games": "Jocs al 100%", "playtime_hours": "Hores jugades", "achievements_unlocked": "Logros desbloquejats", "streak_days": "Dies seguits actiu", "reviews_written": "Ressenyes escrites", "friends": "Amics", "steam_linked": "Steam vinculat"},
+        metricHints: {"completed_games": "Jocs amb estat «completat».", "platined_games": "Jocs amb tots els logros desbloquejats.", "playtime_hours": "Hores jugades en total.", "achievements_unlocked": "Logros desbloquejats en total.", "streak_days": "Ratxa més llarga de dies seguits amb activitat.", "reviews_written": "Ressenyes amb valoració o text.", "friends": "Amics confirmats.", "steam_linked": "1 si té Steam vinculat."},
+        hints: {"levels": "Cada nivell té el seu objectiu; han de créixer amb el nivell. Qui ja el compleix l'obté en desar.", "image": "Imatge PNG, JPEG, WebP o GIF, màxim 2 MB (es redueix a 256 px). Sense imatge es veu l'emoji.", "emptyLocale": "Sense títol en aquest idioma"},
+        levelAdd: "Afegeix un nivell",
+        levelsEmpty: "Encara no hi ha cap nivell.",
+        level: {"number": "Nivell {n}", "users": "{n} usuaris el tenen", "target": "Objectiu", "icon": "Emoji", "title": "Nom del nivell", "titlePlaceholder": "Ex.: Bronze", "image": "Imatge", "noImage": "Sense imatge", "upload": "Puja imatge", "remove": "Treu la imatge", "up": "Puja", "down": "Baixa", "removeTitle": "Elimina el nivell", "removeWarning": "Eliminar aquest nivell elimina també el que els usuaris hi han guanyat. Aquesta acció és irreversible en desar."},
+        errors: {"title_required": "Cal un títol en almenys un idioma.", "metric_invalid": "Tria una mètrica.", "levels_required": "Cal almenys un nivell.", "target_invalid": "Cada nivell necessita un objectiu d'1 o més.", "target_order": "Els objectius han de créixer amb el nivell.", "platform_filter": "Aquesta mètrica no admet filtre de plataforma.", "platform_invalid": "Plataforma desconeguda.", "image_invalid": "L'arxiu no és una imatge vàlida.", "image_too_large": "La imatge pesa massa (màxim 2 MB)."},
+        modals: { delete: { title: "Elimina la insígnia", text: "Segur que vols eliminar aquesta insígnia? S'eliminen també els seus nivells i el que els usuaris han guanyat. Aquesta acció és irreversible.", button: "Elimina", error: "Error en eliminar la insígnia" } },
+    },
 });
 
 export default ca;

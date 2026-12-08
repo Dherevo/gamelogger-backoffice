@@ -31,7 +31,8 @@ const en = Utils.merge(locale_en, {
                 label: "Catalog",
                 items: {
                     games: "Games",
-                    platforms: "Platforms",
+                    platforms: "Platforms",
+                    badges: "Badges",
                 },
             },
         },
@@ -482,6 +483,23 @@ const en = Utils.merge(locale_en, {
         },
     },
 
+    badges: {
+        index: { title: "Badges", create: "New badge" },
+        create: { title: "New badge", save: "Save badge", notifications: { success: "Badge created", error: "Error creating the badge" } },
+        update: { title: "Edit badge", save: "Save badge", notifications: { success: "Badge saved", error: "Error saving the badge" } },
+        labels: {"title": "Title", "description": "Description", "metric": "Metric", "platform": "Platform", "levels": "Levels", "users": "Users", "enabled": "Enabled", "order": "Order"},
+        sections: {"general": "General", "levels": "Levels"},
+        placeholders: {"title": "E.g. Game Finisher", "description": "What to do to earn it", "metric": "Pick what counts"},
+        platformAll: "All platforms",
+        metrics: {"completed_games": "Completed games (not 100%)", "platined_games": "Games at 100%", "playtime_hours": "Hours played", "achievements_unlocked": "Achievements unlocked", "streak_days": "Days in a row active", "reviews_written": "Reviews written", "friends": "Friends", "steam_linked": "Steam linked"},
+        metricHints: {"completed_games": "Games with status \"completed\".", "platined_games": "Games with every achievement unlocked.", "playtime_hours": "Total hours played.", "achievements_unlocked": "Total achievements unlocked.", "streak_days": "Longest streak of days in a row with activity.", "reviews_written": "Reviews with a rating or text.", "friends": "Confirmed friends.", "steam_linked": "1 if Steam is linked."},
+        hints: {"levels": "Each level has its own target; they must grow with the level. Whoever already meets it gets it on save.", "image": "PNG, JPEG, WebP or GIF image, 2 MB max (scaled to 256 px). Without an image the emoji shows.", "emptyLocale": "No title in this language"},
+        levelAdd: "Add a level",
+        levelsEmpty: "No levels yet.",
+        level: {"number": "Level {n}", "users": "{n} users have it", "target": "Target", "icon": "Emoji", "title": "Level name", "titlePlaceholder": "E.g. Bronze", "image": "Image", "noImage": "No image", "upload": "Upload image", "remove": "Remove image", "up": "Move up", "down": "Move down", "removeTitle": "Delete level", "removeWarning": "Deleting this level also deletes what users earned with it. This cannot be undone once saved."},
+        errors: {"title_required": "A title is needed in at least one language.", "metric_invalid": "Pick a metric.", "levels_required": "At least one level is needed.", "target_invalid": "Every level needs a target of 1 or more.", "target_order": "Targets must grow with the level.", "platform_filter": "This metric has no platform filter.", "platform_invalid": "Unknown platform.", "image_invalid": "The file is not a valid image.", "image_too_large": "The image is too large (2 MB max)."},
+        modals: { delete: { title: "Delete badge", text: "Are you sure you want to delete this badge? Its levels and what users earned in them are deleted too. This cannot be undone.", button: "Delete", error: "Error deleting the badge" } },
+    },
 });
 
 export default en;
