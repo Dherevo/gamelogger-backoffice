@@ -1,6 +1,6 @@
 import { Component, Vue, toNative, Prop } from 'vue-facing-decorator';
 import { FormInput, $t, App } from 'lib';
-import Badge, { BadgeLevel, BadgeMetric, BADGE_LOCALES, BadgeLocale } from '@/models/badge';
+import Badge, { BadgeLevel, BadgeMetric, BADGE_LOCALES, BadgeLocale, FRANCHISE_METRICS, PLATFORM_METRICS } from '@/models/badge';
 import Game from '@/models/game';
 import Platform from '@/models/platform';
 
@@ -32,16 +32,23 @@ class BadgesFormComponent extends Vue {
         Platform.list().then(p => { this.platforms = p; }).catch(() => { /* no platform filter */ });
     }
 
+    // What the API says about a metric; the constants stand in until /admin/badges/metrics answers
+    private info(metric: string): { platform_filter: boolean; needs_games: boolean } {
+        const m = this.metrics.find(x => x.metric === metric);
+        return m ?? { platform_filter: PLATFORM_METRICS.includes(metric), needs_games: FRANCHISE_METRICS.includes(metric) };
+    }
+
+    // The platform filter and the list of games show up when some level uses a metric that needs them
     get platformFilter(): boolean {
-        return !!this.metrics.find(m => m.metric === this.badge.metric)?.platform_filter;
+        return this.badge.levels.some(l => l.metric && this.info(l.metric).platform_filter);
     }
 
     get needsGames(): boolean {
-        return !!this.metrics.find(m => m.metric === this.badge.metric)?.needs_games;
+        return this.badge.levels.some(l => l.metric && this.info(l.metric).needs_games);
     }
 
-    // A metric without platform filter drops the platforms; one without a list of games, the games
-    onMetric() {
+    // Changing or removing a level's metric drops what no level needs any more
+    tidy() {
         if (!this.platformFilter) this.badge.platform_ids = [];
         if (!this.needsGames) this.badge.games = [];
     }
@@ -92,6 +99,7 @@ class BadgesFormComponent extends Vue {
     addLevel() {
         const last = this.badge.levels[this.badge.levels.length - 1];
         const level = new BadgeLevel();
+        level.metric = last?.metric || 'completed_games';
         level.target = last?.target ? Number(last.target) + 1 : 1;
         this.badge.levels.push(level);
     }
@@ -102,6 +110,7 @@ class BadgesFormComponent extends Vue {
         const drop = () => {
             if (level.preview) URL.revokeObjectURL(level.preview);
             this.badge.levels.splice(this.badge.levels.indexOf(level), 1);
+            this.tidy();
         };
         if (!level.users) { drop(); return; }
 
@@ -122,16 +131,19 @@ class BadgesFormComponent extends Vue {
         this.badge.levels.splice(to, 0, level);
     }
 
-    // Targets must grow with the level, and a franchise cannot ask for more games than it has
+    // Targets grow among the levels with the same metric, and a franchise level cannot ask for more games than the list has
     invalidTarget(index: number): boolean {
-        const target = Number(this.badge.levels[index].target);
+        const level = this.badge.levels[index];
+        const target = Number(level.target);
         if (!target || target < 1) return true;
-        if (this.badge.isFranchise && target > this.badge.games.length) return true;
-        return index > 0 && target <= Number(this.badge.levels[index - 1].target);
+        if (this.targetTooHigh(index)) return true;
+        const before = this.badge.levels.slice(0, index).filter(l => l.metric === level.metric);
+        return before.length > 0 && target <= Math.max(...before.map(l => Number(l.target)));
     }
 
     targetTooHigh(index: number): boolean {
-        return this.badge.isFranchise && Number(this.badge.levels[index].target) > this.badge.games.length;
+        const level = this.badge.levels[index];
+        return this.info(level.metric).needs_games && Number(level.target) > this.badge.games.length;
     }
 
     pickImage(index: number) {

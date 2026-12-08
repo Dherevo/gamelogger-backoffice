@@ -11,6 +11,7 @@ class BadgesIndexPage extends Vue {
 
     table: Table = Table.create();
     message: string = Store.getSync('message');
+    loadError: string = '';
 
     created() {
         Store.clear('message');
@@ -21,22 +22,27 @@ class BadgesIndexPage extends Vue {
         this.table
             .gridlines()
             .fetch(resolve => {
+                this.loadError = '';
                 Promise.all([Badge.list(), Platform.list().catch(() => [] as Platform[])]).then(([badges, platforms]) => {
                     const names = new Map(platforms.map(p => [p.id, p.name]));
                     resolve(badges.map(b => Object.assign(b, {
                         titleText: b.title,
-                        metricText: $t(`badges.metrics.${b.metric}`),
+                        metricText: b.levelMetrics.map(m => $t(`badges.metrics.${m}`)).join(' · ') || '—',
                         platformText: b.platform_ids.length ? b.platform_ids.map(id => names.get(id) ?? `#${id}`).join(', ') : '—',
                         gamesText: b.isFranchise ? $t('badges.games.count', { n: b.games.length }) : '—',
                         levelsCount: b.levels.length,
                         usersTotal: b.usersTotal,
                         enabledText: b.enabled ? $t('generic.yes') : $t('generic.no'),
                     })));
+                }).catch(() => {
+                    // Without this the table waits for ever
+                    this.loadError = $t('badges.errors.load');
+                    resolve([]);
                 });
             })
             .setColumns([
                 { header: $t('badges.labels.title'), name: 'titleText', sortable: true },
-                { header: $t('badges.labels.metric'), name: 'metricText', sortable: true },
+                { header: $t('badges.labels.requirements'), name: 'metricText', sortable: true },
                 { header: $t('badges.labels.platforms'), name: 'platformText', sortable: true },
                 { header: $t('badges.labels.games'), name: 'gamesText', sortable: true, width: 110 },
                 { header: $t('badges.labels.levels'), name: 'levelsCount', sortable: true, width: 100 },
