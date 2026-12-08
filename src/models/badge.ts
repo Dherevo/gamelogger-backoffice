@@ -6,7 +6,16 @@ export const BADGE_LOCALES: BadgeLocale[] = ['ca', 'es', 'en'];
 export interface BadgeMetric {
     metric: string;
     platform_filter: boolean;
+    needs_games: boolean;            // franchise badges: counts the games of its own list
 }
+
+export interface BadgeGame {
+    id: number;
+    name: string;
+    icon: string | null;
+}
+
+export const FRANCHISE_METRICS = ['franchise_completed', 'franchise_platined'];
 
 export type BadgeTexts<F extends string> = Record<BadgeLocale, Record<F, string>>;
 
@@ -65,7 +74,8 @@ export default class Badge extends Model {
     id: number = 0;
     code: string | null = null;
     metric: string = '';
-    platform_id: number | null = null;
+    platform_ids: number[] = [];         // empty = any platform
+    games: BadgeGame[] = [];             // franchise badges: the list, in order
     enabled: boolean = true;
     sort_order: number = 0;
     translations: BadgeTexts<'title' | 'description'> = emptyTexts(['title', 'description']);
@@ -77,7 +87,8 @@ export default class Badge extends Model {
             this.id = api.id ?? 0;
             this.code = api.code ?? null;
             this.metric = api.metric ?? '';
-            this.platform_id = api.platform_id ?? null;
+            this.platform_ids = Array.isArray(api.platform_ids) ? api.platform_ids.map(Number) : [];
+            this.games = Array.isArray(api.games) ? api.games.map((g: any) => ({ id: g.id, name: g.name, icon: g.icon ?? null })) : [];
             this.enabled = !!api.enabled;
             this.sort_order = api.sort_order ?? 0;
             this.translations = mergeTexts(['title', 'description'], api.translations);
@@ -91,6 +102,10 @@ export default class Badge extends Model {
             if (this.translations[l].title.trim()) return this.translations[l].title;
         }
         return this.code ?? '';
+    }
+
+    get isFranchise(): boolean {
+        return FRANCHISE_METRICS.includes(this.metric);
     }
 
     get usersTotal(): number {
@@ -110,7 +125,8 @@ export default class Badge extends Model {
     save(): Promise<Badge> {
         const payload = {
             metric: this.metric,
-            platform_id: this.platform_id || null,
+            platform_ids: this.platform_ids,
+            game_ids: this.isFranchise ? this.games.map(g => g.id) : [],
             enabled: this.enabled,
             sort_order: Number(this.sort_order) || 0,
             translations: this.translations,
@@ -142,11 +158,13 @@ export function badgeProblems(badge: Badge): string[] {
     if (!BADGE_LOCALES.some(l => badge.translations[l].title.trim())) problems.push('title_required');
     if (!badge.metric) problems.push('metric_invalid');
     if (!badge.levels.length) problems.push('levels_required');
+    if (badge.isFranchise && !badge.games.length) problems.push('games_required');
     let previous = 0;
     for (const level of badge.levels) {
         const target = Number(level.target);
         if (!target || target < 1) { problems.push('target_invalid'); break; }
         if (target <= previous) { problems.push('target_order'); break; }
+        if (badge.isFranchise && target > badge.games.length) { problems.push('target_games'); break; }
         previous = target;
     }
     return problems;
