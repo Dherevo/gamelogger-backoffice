@@ -89,6 +89,7 @@ class GamesUpdatePage extends Vue {
             { key: 'platforms', count: this.game.platforms.length },
             { key: 'images', count: this.userImages.length },
             { key: 'languages', count: this.game.languages.length },
+            { key: 'content', count: this.game.media.length },
             { key: 'achievements', count: total },
         ];
     }

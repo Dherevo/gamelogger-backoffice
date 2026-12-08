@@ -21,6 +21,15 @@ export const STEAM_LANGUAGES: string[] = [
     'Ukrainian', 'Vietnamese',
 ];
 
+export interface GameMedia {
+    type: 'screenshot' | 'artwork' | 'video';
+    source: 'steam' | 'igdb';
+    name: string | null;
+    thumb: string | null;
+    url: string | null;
+    youtube: string | null;
+}
+
 export interface GameListResponse {
     total: number;
     pageSize: number;
@@ -64,6 +73,7 @@ export default class Game extends Model {
     publisher: string = '';
     developer: string = '';
     hide: boolean = false;
+    description: string = '';
     icon: string = '';
     logo: string = '';
     cover: string = '';
@@ -79,6 +89,15 @@ export default class Game extends Model {
     languages: GameLanguage[] = [];
     genres: string[] = [];
 
+    // What the game page shows besides the basic data (only after findById()): the same for every source
+    tags: string[] = [];
+    media: GameMedia[] = [];
+    descriptions: Record<string, string | null> = {};   // default (English) and translated ones
+    igdb_id: number | null = null;
+    igdb_rating: number | null = null;
+    igdb_rating_count: number | null = null;
+    igdb_synced_at: string | null = null;
+
     constructor(api?: any) {
         super();
         if (api) {
@@ -87,6 +106,9 @@ export default class Game extends Model {
             delete rest.platforms;
             delete rest.languages;
             delete rest.genres;
+            delete rest.tags;
+            delete rest.media;
+            delete rest.descriptions;
             this.import(rest);
 
             if (api.translations) {
@@ -95,6 +117,10 @@ export default class Game extends Model {
                 }
             }
             this.genres = Array.isArray(api.genres) ? [...api.genres] : [];
+            this.tags = Array.isArray(api.tags) ? [...api.tags] : [];
+            this.media = Array.isArray(api.media) ? api.media : [];
+            this.descriptions = api.descriptions ?? {};
+            this.description = api.description ?? '';
             this.languages = (api.languages || []).map((l: any) => ({
                 name: l.name, text: !!l.text, audio: !!l.audio, is_mod: !!l.is_mod, mod_url: l.mod_url || null,
             }));
@@ -135,6 +161,7 @@ export default class Game extends Model {
             publisher: this.publisher || null,
             developer: this.developer || null,
             hide: this.hide,
+            description: this.description || null,
             genres: this.genres,
         };
         return !this.id

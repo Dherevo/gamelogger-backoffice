@@ -190,6 +190,49 @@
             </div>
         </div>
 
+        <!-- ============ CONTENT: what the game page shows, from Steam or IGDB ============ -->
+        <div v-show="tab === 'content'" class="tab-panel">
+            <div class="card">
+                <h2 class="h6 m-bottom-15">{{ $t('game.content.igdb') }}</h2>
+                <p v-if="!game.igdb_id" class="story-hint">{{ $t('game.content.noIgdb') }}</p>
+                <dl v-else class="content-facts">
+                    <dt>{{ $t('game.content.igdbId') }}</dt><dd>{{ game.igdb_id }}</dd>
+                    <dt>{{ $t('game.content.score') }}</dt><dd>{{ game.igdb_rating ? game.igdb_rating + ' / 100 (' + (game.igdb_rating_count ?? 0) + ')' : '—' }}</dd>
+                    <dt>{{ $t('game.content.readAt') }}</dt><dd>{{ game.igdb_synced_at ? String(game.igdb_synced_at).slice(0, 16).replace('T', ' ') : $t('game.content.neverRead') }}</dd>
+                </dl>
+            </div>
+
+            <div class="card m-top-20">
+                <h2 class="h6 m-bottom-15">{{ $t('game.content.descriptions') }}</h2>
+                <p v-if="!Object.values(game.descriptions).some(Boolean)" class="story-hint">{{ $t('game.content.noDescription') }}</p>
+                <div v-for="(text, lang) in game.descriptions" :key="lang">
+                    <div v-if="text" class="content-description">
+                        <span class="content-lang">{{ lang === 'default' ? $t('game.content.defaultLang') : String(lang).toUpperCase() }}</span>
+                        <p>{{ text }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card m-top-20">
+                <h2 class="h6 m-bottom-15">{{ $t('game.content.tags') }}</h2>
+                <p v-if="!game.tags.length" class="story-hint">{{ $t('game.content.noTags') }}</p>
+                <div v-else class="content-tags"><span v-for="t in game.tags" :key="t" class="content-tag">{{ t }}</span></div>
+            </div>
+
+            <div class="card m-top-20">
+                <h2 class="h6 m-bottom-5">{{ $t('game.content.media') }}</h2>
+                <div class="story-hint m-bottom-15">{{ $t('game.content.mediaHint') }}</div>
+                <p v-if="!game.media.length" class="story-hint">{{ $t('game.content.noMedia') }}</p>
+                <div v-else class="content-media">
+                    <a v-for="(m, i) in game.media" :key="i" class="content-item" :href="m.url || (m.youtube ? 'https://www.youtube.com/watch?v=' + m.youtube : '#')" target="_blank" rel="noopener noreferrer">
+                        <img v-if="m.thumb" :src="m.thumb" loading="lazy" alt="" />
+                        <span class="content-badge" :class="m.source">{{ m.source }}</span>
+                        <span class="content-kind">{{ $t('game.content.types.' + m.type) }}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
         <!-- ============ ACHIEVEMENTS (one sub-tab per platform) ============ -->
         <div v-show="tab === 'achievements'" class="tab-panel">
 
