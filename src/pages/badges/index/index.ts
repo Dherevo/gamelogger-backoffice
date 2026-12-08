@@ -31,7 +31,7 @@ class BadgesIndexPage extends Vue {
                         platformText: b.platform_ids.length ? b.platform_ids.map(id => names.get(id) ?? `#${id}`).join(', ') : '—',
                         gamesText: b.isFranchise ? $t('badges.games.count', { n: b.games.length }) : '—',
                         levelsCount: b.levels.length,
-                        usersTotal: b.usersTotal,
+                        usersCount: b.usersTotal,
                         enabledText: b.enabled ? $t('generic.yes') : $t('generic.no'),
                     })));
                 }).catch(() => {
@@ -47,7 +47,7 @@ class BadgesIndexPage extends Vue {
                 { header: $t('badges.labels.games'), name: 'gamesText', sortable: true, width: 110 },
                 { header: $t('badges.labels.levels'), name: 'levelsCount', sortable: true, width: 100 },
                 { header: '', name: 'levelsPreview', width: 200 },
-                { header: $t('badges.labels.users'), name: 'usersTotal', sortable: true, width: 120 },
+                { header: $t('badges.labels.users'), name: 'usersCount', sortable: true, width: 120 },
                 { header: $t('badges.labels.enabled'), name: 'enabledText', sortable: true, width: 110 },
                 { header: '', name: 'actions', fixed: true, width: 130 },
             ]);
