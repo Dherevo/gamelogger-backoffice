@@ -361,7 +361,7 @@ const ca = Utils.merge(locale_ca, {
             add: "Afegeix",
             empty: "Aquest joc encara no té cap plataforma associada.",
             selectPlatform: "Selecciona una plataforma",
-            keyPlaceholder: "Clau (Steam appid, ID de PSN...)",
+            keyPlaceholder: "Clau (opcional: Steam appid, ID de PSN...)",
             keyLocked: "La clau no es pot editar un cop afegida. Per corregir-la, treu la plataforma i torna-la a afegir.",
             errors: {
                 keyTaken: "Aquesta clau ja està en ús per un altre joc.",
