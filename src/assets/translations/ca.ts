@@ -31,7 +31,8 @@ const ca = Utils.merge(locale_ca, {
                 label: "Catàleg",
                 items: {
                     games: "Jocs",
-                    platforms: "Plataformes",
+                    platforms: "Plataformes",
+
                     badges: "Insígnies",
                 },
             },
@@ -131,6 +132,18 @@ const ca = Utils.merge(locale_ca, {
 
     game: {
         content: {
+            sync: {
+                button: "Sincronitza amb IGDB",
+                hint: "Tria quin joc d'IGDB és aquest: es llegiran desenvolupador, editor, any, gèneres, idiomes, descripció, captures i vídeos (només s'omple el que està buit).",
+                pick: "Aquest",
+                manualPlaceholder: "O l'ID d'IGDB, si no el trobes",
+                manualLink: "Enllaça",
+                invalidId: "L'ID d'IGDB ha de ser un número.",
+                done: "Joc enllaçat amb IGDB i dades llegides.",
+                notFound: "IGDB no té cap joc amb aquest ID.",
+                alreadyUsed: "Un altre joc del catàleg ja té aquest ID d'IGDB.",
+                error: "No s'ha pogut sincronitzar amb IGDB.",
+            },
             igdb: "Dades d'IGDB",
             noIgdb: "Aquest joc no està enllaçat amb IGDB.",
             igdbId: "ID d'IGDB",

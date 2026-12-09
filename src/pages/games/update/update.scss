@@ -345,3 +345,32 @@
 }
 .content-badge { left: 5px; text-transform: uppercase; &.steam { color: #66c0f4; } &.igdb { color: #a78bfa; } }
 .content-kind { right: 5px; }
+
+.igdb-panel {
+    border: 1px solid var(--gl-border);
+    border-radius: var(--gl-radius);
+    padding: 12px 14px;
+
+    .igdb-search { display: flex; gap: 10px; margin-bottom: 10px; }
+    .igdb-input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        border-radius: var(--gl-radius);
+        border: 1px solid var(--gl-border);
+        background: var(--gl-bg);
+        color: inherit;
+    }
+    .igdb-empty { opacity: 0.7; }
+    .igdb-result {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 0;
+        border-top: 1px solid var(--gl-surface);
+
+        .igdb-cover { width: 40px; height: 54px; object-fit: cover; border-radius: var(--gl-radius-sm); background: var(--gl-bg); }
+        .igdb-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .igdb-meta { opacity: 0.6; font-size: 0.85rem; }
+    }
+}
