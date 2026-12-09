@@ -294,7 +294,7 @@ class GamesUpdatePage extends Vue {
 
     addPlatform() {
         if (this.addingPlatform) return;
-        if (!this.newPlatformId || !this.newPlatformKey.trim()) return;
+        if (!this.newPlatformId) return;
         this.addingPlatform = true;
         PlatformGame.attach(this.game.id, this.newPlatformId, this.newPlatformKey.trim())
             .then(() => {

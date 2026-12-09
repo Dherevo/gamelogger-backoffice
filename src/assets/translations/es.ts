@@ -361,7 +361,7 @@ const es = Utils.merge(locale_es, {
             add: "Añadir",
             empty: "Este juego todavía no tiene ninguna plataforma asociada.",
             selectPlatform: "Selecciona una plataforma",
-            keyPlaceholder: "Clave (Steam appid, ID de PSN...)",
+            keyPlaceholder: "Clave (opcional: Steam appid, ID de PSN...)",
             keyLocked: "La clave no se puede editar una vez añadida. Para corregirla, quita la plataforma y vuelve a añadirla.",
             errors: {
                 keyTaken: "Esta clave ya está en uso por otro juego.",
