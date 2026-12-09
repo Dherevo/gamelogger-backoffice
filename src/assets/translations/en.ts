@@ -31,7 +31,8 @@ const en = Utils.merge(locale_en, {
                 label: "Catalog",
                 items: {
                     games: "Games",
-                    platforms: "Platforms",
+                    platforms: "Platforms",
+
                     badges: "Badges",
                 },
             },
@@ -131,6 +132,18 @@ const en = Utils.merge(locale_en, {
 
     game: {
         content: {
+            sync: {
+                button: "Sync with IGDB",
+                hint: "Pick which IGDB game this is: developer, publisher, year, genres, languages, description, screenshots and videos are read (only what is empty is filled in).",
+                pick: "This one",
+                manualPlaceholder: "Or the IGDB id, if you cannot find it",
+                manualLink: "Link",
+                invalidId: "The IGDB id must be a number.",
+                done: "Game linked to IGDB and its data read.",
+                notFound: "IGDB has no game with that id.",
+                alreadyUsed: "Another game of the catalog already has that IGDB id.",
+                error: "Could not sync with IGDB.",
+            },
             igdb: "IGDB data",
             noIgdb: "This game is not linked to IGDB.",
             igdbId: "IGDB id",

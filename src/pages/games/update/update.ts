@@ -1,6 +1,6 @@
 import { Component, Vue, toNative } from 'vue-facing-decorator';
 import { App, FormInput, IOption, Loader, Validator, translate, $t } from 'lib';
-import Game, { GAME_LOCALES, GameLocale, STEAM_LANGUAGES } from '@/models/game';
+import Game, { GAME_LOCALES, GameLocale, STEAM_LANGUAGES, IgdbResult } from '@/models/game';
 import Platform from '@/models/platform';
 import PlatformGame from '@/models/platformGame';
 import Achievement, { RaPlatformMatches } from '@/models/achievement';
@@ -56,6 +56,15 @@ class GamesUpdatePage extends Vue {
     changingStory: Record<number, boolean> = {};
     syncingAchievements: boolean = false;
     syncingGame: boolean = false;
+
+    // IGDB: search by name and pick by hand which game this is, then its info is read
+    igdbOpen: boolean = false;
+    igdbQuery: string = '';
+    igdbResults: IgdbResult[] = [];
+    igdbSearching: boolean = false;
+    igdbSearched: boolean = false;
+    igdbLinking: number = 0;   // igdb id being linked
+    igdbManual: string = '';   // an IGDB id (or igdb.com/games/slug address is not supported: the id only)
 
     // RetroAchievements: matches per platform, picked by hand before importing
     raOpen: boolean = false;
@@ -390,6 +399,57 @@ class GamesUpdatePage extends Vue {
                 App.notification(msg).setType('error').setTime(5000).show();
             })
             .finally(() => { this.syncingAchievements = false; });
+    }
+
+    openIgdb() {
+        this.igdbOpen = true;
+        this.igdbQuery = this.game.name;
+        this.igdbResults = [];
+        this.igdbSearched = false;
+        this.searchIgdb();
+    }
+
+    searchIgdb() {
+        const q = this.igdbQuery.trim();
+        if (q.length < 3 || this.igdbSearching) return;
+        this.igdbSearching = true;
+        Game.searchIgdb(q)
+            .then(results => { this.igdbResults = results; this.igdbSearched = true; })
+            .catch(() => App.notification($t('game.igdb.errors.search')).setType('error').setTime(5000).show())
+            .finally(() => { this.igdbSearching = false; });
+    }
+
+    linkIgdbManual() {
+        const id = Number(this.igdbManual.trim());
+        if (!id) { App.notification($t('game.content.sync.invalidId')).setType('error').setTime(5000).show(); return; }
+        this.linkIgdb(id);
+    }
+
+    /** Links this game to the chosen IGDB game and reads it: what was empty is filled in. */
+    linkIgdb(igdbId: number) {
+        if (this.igdbLinking) return;
+        this.igdbLinking = igdbId;
+        Game.linkIgdb(this.game.id, igdbId)
+            .then(() => Game.findById(this.game.id))
+            .then(fresh => {
+                const g = this.game;
+                Object.assign(g, {
+                    igdb_id: fresh.igdb_id, igdb_rating: fresh.igdb_rating, igdb_rating_count: fresh.igdb_rating_count,
+                    igdb_synced_at: fresh.igdb_synced_at, descriptions: fresh.descriptions, tags: fresh.tags, media: fresh.media,
+                    genres: fresh.genres, languages: fresh.languages, developer: fresh.developer, publisher: fresh.publisher, year: fresh.year,
+                });
+                if (!g.description) g.description = fresh.description;
+                this.igdbOpen = false;
+                App.notification($t('game.content.sync.done')).setType('success').setTime(4000).show();
+            })
+            .catch(error => {
+                const code = error?.data?.error;
+                const msg = code === 'igdb.already_used' ? (error?.data?.message ?? $t('game.content.sync.alreadyUsed'))
+                    : code === 'igdb.not_found' ? $t('game.content.sync.notFound')
+                    : $t('game.content.sync.error');
+                App.notification(msg).setType('error').setTime(6000).show();
+            })
+            .finally(() => { this.igdbLinking = 0; });
     }
 
     /** Looks for this game on RetroAchievements (for the consoles it has) and lists what it finds to pick from. */
