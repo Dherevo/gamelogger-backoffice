@@ -193,7 +193,7 @@ const en = Utils.merge(locale_en, {
             merge: "Merge",
             confirm: "«{{keep}}» stays and {{n}} game(s) merge into it:",
             done: "Merged.",
-            samePlatform: "They share a platform: they cannot be merged as they are.",
+            samePlatform: "They share a platform and the copy of the game that goes is not made by hand, or has achievements: they cannot be merged like this. Pick the other one to keep, or remove that platform by hand.",
             error: "Could not merge.",
             images: "Images",
             stays: "Stays",

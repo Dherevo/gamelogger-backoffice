@@ -42,11 +42,7 @@ class GamesDuplicatesPage extends Vue {
     get shown(): DuplicateGroup[] {
         const [a, b] = this.picked;
         if (!a || !b || a.id === b.id) return this.groups;
-        return [{ key: MANUAL, conflict: this.sharePlatform(a, b), games: [a, b] }, ...this.groups];
-    }
-
-    sharePlatform(a: DuplicateGame, b: DuplicateGame) {
-        return a.platforms.some(p => b.platforms.includes(p));
+        return [{ key: MANUAL, conflict: false, games: [a, b] }, ...this.groups];
     }
 
     targetOf(g: DuplicateGroup) {
