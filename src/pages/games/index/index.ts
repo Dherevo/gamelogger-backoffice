@@ -71,7 +71,7 @@ class GamesIndexPage extends Vue {
     suggestPublishers = (q: string) => Game.suggestCredits('publisher', q);
 
     sourceOptions(): IOption[] {
-        return ['steam', 'psn', 'retroachievements', 'igdb', 'manual']
+        return ['steam', 'psn', 'retroachievements', 'igdb', 'manual', 'no_steam', 'no_psn', 'no_retroachievements', 'no_igdb']
             .map(v => ({ value: v, content: $t(`game.filters.sources.${v}`) }));
     }
 
