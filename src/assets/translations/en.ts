@@ -261,7 +261,7 @@ const en = Utils.merge(locale_en, {
             yearTo: "Year to",
             source: "Source",
             allFamily: "all",
-            sources: { steam: "Steam", psn: "PlayStation", retroachievements: "RetroAchievements", igdb: "IGDB", manual: "Added by hand" },
+            sources: { steam: "Steam", psn: "PlayStation", retroachievements: "RetroAchievements", igdb: "IGDB", manual: "Added by hand", no_steam: "Without Steam", no_psn: "Without PlayStation", no_retroachievements: "Without RetroAchievements", no_igdb: "Without IGDB" },
             manual: "Added by hand",
             platform: "Platform",
             missing: "Missing",
