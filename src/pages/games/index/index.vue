@@ -1,6 +1,31 @@
 <template>
     <div id="games-index-page" class="list-page" @click="closeMenus">
         <Message severity="success" class="m-bottom-20" v-if="message">{{ message }}</Message>
+        <!-- Import the games of a public Steam profile -->
+        <div v-if="importOpen" class="pending-card import-card" @click.stop>
+            <div class="pending-head"><strong>{{ $t('game.index.import') }}</strong></div>
+            <p class="pending-hint">{{ $t('game.index.importHelp') }}</p>
+            <div class="import-form">
+                <FormInput v-model="importProfile" :label="$t('game.index.importProfile')" :required="false"/>
+                <FormInput type="number" v-model="importLimit" :label="$t('game.index.importLimit')" :required="false"/>
+                <label class="column-check"><input type="checkbox" v-model="importPlayed" /><span>{{ $t('game.index.importPlayed') }}</span></label>
+                <button type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="importing || !importProfile.trim()" @click="runImport(true)">{{ $t('game.index.importCount') }}</button>
+                <button type="button" class="gl-btn gl-btn--primary gl-btn--sm" :disabled="importing || !importResult || !importResult.new" @click="runImport(false)">{{ $t('game.index.importGo') }}</button>
+            </div>
+            <div class="import-auto">
+                <button type="button" class="gl-btn gl-btn--primary gl-btn--sm" :disabled="importing || !importProfiles.length" @click="startAuto">{{ $t('game.index.autoStart') }}</button>
+                <button v-if="auto && auto.running" type="button" class="gl-btn gl-btn--ghost gl-btn--sm" @click="stopAuto">{{ $t('game.index.autoStop') }}</button>
+                <span class="pending-count" v-if="auto">
+                    {{ auto.running ? $t('game.index.autoRunning', { queued: auto.queued, waiting: auto.waiting, batch: auto.batch }) : $t('game.index.autoIdle', { waiting: auto.waiting }) }}
+                </span>
+                <button type="button" class="gl-btn gl-btn--ghost gl-btn--sm" @click="refreshAuto">{{ $t('game.index.autoRefresh') }}</button>
+            </div>
+            <p v-if="importResult" class="pending-count">
+                {{ $t('game.index.importResult', { total: importResult.total, known: importResult.known, rejected: importResult.rejected_before, queuedBefore: importResult.already_queued, n: importResult.new }) }}
+                <span v-if="importResult.sample.length"> · {{ importResult.sample.join(', ') }}…</span>
+            </p>
+        </div>
+
         <!-- Pending work: what still has to be filled in; every game left here is tried again by the system -->
         <div class="pending-card" @click.stop>
             <div class="pending-head">
@@ -114,6 +139,10 @@
                                 <button class="menu-item" :disabled="loadingTime" @click="runTool(loadTimeToBeat)">
                                     <strong>{{ loadingTime ? $t('game.index.loadingTime', { n: timeSoFar }) : $t('game.index.time') }}</strong>
                                     <small>{{ $t('game.index.timeHint') }}</small>
+                                </button>
+                                <button class="menu-item" @click="runTool(openImport)">
+                                    <strong>{{ $t('game.index.import') }}</strong>
+                                    <small>{{ $t('game.index.importHint') }}</small>
                                 </button>
                                 <button class="menu-item" @click="runTool(openDuplicates)">
                                     <strong>{{ $t('game.duplicates.open') }}</strong>

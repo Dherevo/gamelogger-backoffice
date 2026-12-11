@@ -1,6 +1,6 @@
 import { App, AppTable, FormInput, IOption, PaginatorStructure, Store, Table, $t } from 'lib';
 import { Component, Vue, toNative } from 'vue-facing-decorator';
-import Game, { IgdbLinkBatch, SteamSuggestion } from '@/models/game';
+import Game, { IgdbLinkBatch, SteamSuggestion, SteamImportResult } from '@/models/game';
 import Platform from '@/models/platform';
 import Message from 'primevue/message';
 import SuggestInput from '@/components/suggest-input/suggest-input.vue';
@@ -436,6 +436,66 @@ class GamesIndexPage extends Vue {
             })
             .catch(() => App.notification($t('game.index.bulkSyncError')).setType('error').setTime(5000).show())
             .finally(() => { this.syncingBulk = false; });
+    }
+
+    // ---- Import the games of a public Steam profile ----
+
+    importOpen = false;
+    importProfile = '';
+    importPlayed = true;
+    importLimit = 500;
+    importResult: SteamImportResult | null = null;
+    importing = false;
+
+    auto: { running: boolean, profiles: number, batch: number, queued: number, waiting: number } | null = null;
+
+    openImport() {
+        this.importOpen = !this.importOpen;
+        this.importResult = null;
+        if (this.importOpen) this.refreshAuto();
+    }
+
+    // Profiles typed separated by spaces, commas or new lines
+    get importProfiles(): string[] {
+        return this.importProfile.split(/[\s,]+/).filter(Boolean);
+    }
+
+    refreshAuto() {
+        Game.importSteamAuto('status').then(a => { this.auto = a; }).catch(() => { /* the card works without it */ });
+    }
+
+    startAuto() {
+        if (!this.importProfiles.length || this.importing) return;
+        App.confirm($t('game.index.autoConfirm', { n: this.importProfiles.length, batch: Number(this.importLimit) || 500 }))
+            .then((ok: boolean) => {
+                if (!ok) return;
+                this.importing = true;
+                return Game.importSteamAuto('start', this.importProfiles, this.importPlayed, Number(this.importLimit) || 500)
+                    .then(a => { this.auto = a; App.notification($t('game.index.autoStarted')).setType('success').setTime(6000).show(); })
+                    .catch(() => App.notification($t('game.index.importError')).setType('error').setTime(6000).show())
+                    .finally(() => { this.importing = false; });
+            });
+    }
+
+    stopAuto() {
+        Game.importSteamAuto('stop').then(a => { this.auto = a; App.notification($t('game.index.autoStopped')).setType('success').setTime(5000).show(); });
+    }
+
+    runImport(dry: boolean) {
+        if (!this.importProfiles.length || this.importing) return;
+        const go = () => {
+            this.importing = true;
+            return Game.importSteamProfile(this.importProfiles[0], dry, this.importPlayed, Number(this.importLimit) || 0)
+                .then(r => {
+                    this.importResult = r;
+                    if (!dry) App.notification($t('game.index.importQueued', { n: r.queued })).setType('success').setTime(7000).show();
+                })
+                .catch(() => App.notification($t('game.index.importError')).setType('error').setTime(6000).show())
+                .finally(() => { this.importing = false; });
+        };
+        if (dry) return go();
+        const n = Math.min(this.importResult?.new ?? 0, Number(this.importLimit) || Infinity);
+        App.confirm($t('game.index.importConfirm', { n })).then((ok: boolean) => ok ? go() : null);
     }
 
     // ---- Games without Steam: the Steam store is searched by name and the person confirms each match ----
