@@ -62,6 +62,10 @@
                         <span v-else>{{ pg.key }}</span>
                         <SvgIcon name="prime/lock"/>
                     </div>
+                    <Btn v-if="syncSourceOf(pg)" ripple class="primary-dark small" :loading="syncingPlatform === syncSourceOf(pg)"
+                         :title="$t('game.platforms.syncFrom', { name: pg.name })" @click="syncPlatform(pg)">
+                        <SvgIcon name="prime/refresh"/> {{ $t('game.platforms.sync') }}
+                    </Btn>
                     <Btn ripple class="danger small" @click="removePlatform(pg)">
                         <SvgIcon name="prime/trash"/>
                     </Btn>
