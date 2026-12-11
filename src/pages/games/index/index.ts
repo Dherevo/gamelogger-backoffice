@@ -1,6 +1,6 @@
 import { App, AppTable, FormInput, IOption, PaginatorStructure, Store, Table, $t } from 'lib';
 import { Component, Vue, toNative } from 'vue-facing-decorator';
-import Game, { IgdbLinkBatch } from '@/models/game';
+import Game, { IgdbLinkBatch, SteamSuggestion } from '@/models/game';
 import Platform from '@/models/platform';
 import Message from 'primevue/message';
 import SuggestInput from '@/components/suggest-input/suggest-input.vue';
@@ -291,6 +291,7 @@ class GamesIndexPage extends Vue {
                 { content: $t('game.index.bulkSync'), icon: 'prime/refresh', onClick: () => this.syncSelected('auto') },
                 { content: $t('game.index.bulkSyncSteam'), icon: 'prime/refresh', onClick: () => this.syncSelected('steam') },
                 { content: $t('game.index.bulkSyncIgdb'), icon: 'prime/refresh', onClick: () => this.syncSelected('igdb') },
+                { content: $t('game.index.steamFind'), icon: 'prime/search', onClick: () => this.findSteam() },
             ])
             .fetch(resolve => {
                 const params: any = {
@@ -435,6 +436,70 @@ class GamesIndexPage extends Vue {
             })
             .catch(() => App.notification($t('game.index.bulkSyncError')).setType('error').setTime(5000).show())
             .finally(() => { this.syncingBulk = false; });
+    }
+
+    // ---- Games without Steam: the Steam store is searched by name and the person confirms each match ----
+
+    steamProposals: SteamSuggestion[] = [];
+    steamSearching = false;
+    steamProgress = '';
+    steamLinking: Record<number, boolean> = {};
+
+    async findSteam() {
+        const ids = this.allSelected ? this.allIds : (this.table.selectedItems as Game[]).map(g => g.id);
+        if (!ids.length || this.steamSearching) return;
+
+        this.steamSearching = true;
+        this.steamProposals = [];
+        let skipped = 0, failed = 0;
+        try {
+            // 10 at a time: the store search is slow and not meant for bulk use
+            for (let i = 0; i < ids.length; i += 10) {
+                this.steamProgress = `${Math.min(i + 10, ids.length)}/${ids.length}`;
+                const r = await Game.steamSuggest(ids.slice(i, i + 10));
+                skipped += r.skipped; failed += r.failed;
+                this.steamProposals.push(...r.suggestions.filter(s => s.candidates.length));
+            }
+            App.notification($t('game.index.steamFound', { n: this.steamProposals.length, skipped, failed })).setType('success').setTime(7000).show();
+        } catch {
+            App.notification($t('game.index.steamError')).setType('error').setTime(5000).show();
+        } finally {
+            this.steamSearching = false;
+            this.steamProgress = '';
+        }
+    }
+
+    // The exact, free candidate of a proposal (the one that can be accepted without looking)
+    exactCandidate(p: SteamSuggestion) {
+        const exact = p.candidates.filter(c => c.exact && !c.taken_by);
+        return exact.length === 1 ? exact[0] : null;
+    }
+
+    get exactCount(): number {
+        return this.steamProposals.filter(p => this.exactCandidate(p)).length;
+    }
+
+    linkSteam(p: SteamSuggestion, appid: number): Promise<boolean> {
+        this.steamLinking[p.game_id] = true;
+        return Game.steamLink(p.game_id, appid)
+            .then(() => { this.steamProposals = this.steamProposals.filter(x => x.game_id !== p.game_id); return true; })
+            .catch(() => { App.notification($t('game.index.steamLinkError', { name: p.name })).setType('error').setTime(5000).show(); return false; })
+            .finally(() => { this.steamLinking[p.game_id] = false; });
+    }
+
+    async linkAllExact() {
+        const todo = this.steamProposals.map(p => ({ p, c: this.exactCandidate(p) })).filter(x => x.c);
+        if (!todo.length) return;
+        if (!(await App.confirm($t('game.index.steamLinkAllConfirm', { n: todo.length })))) return;
+        let done = 0;
+        for (const { p, c } of todo) if (await this.linkSteam(p, c!.appid)) done++;
+        App.notification($t('game.index.steamLinked', { n: done })).setType('success').setTime(6000).show();
+        this.table.refresh();
+        this.loadPending();
+    }
+
+    discardProposal(p: SteamSuggestion) {
+        this.steamProposals = this.steamProposals.filter(x => x.game_id !== p.game_id);
     }
 
     // One button per store the game has an id on: fills in the images and data it lacks from there

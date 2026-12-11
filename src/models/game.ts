@@ -261,8 +261,18 @@ export default class Game extends Model {
     }
 
     /** Queue a re-read of the info of several games: Steam if they have it, else IGDB, and RetroAchievements too. */
-    static syncInfo(ids: number[], source: 'auto' | 'steam' | 'igdb' = 'auto'): Promise<{ queued: number, steam: number, igdb: number, retroachievements: number, skipped: number }> {
+    static syncInfo(ids: number[], source: 'auto' | 'steam' | 'igdb' = 'auto'): Promise<{ queued: number, steam: number, igdb: number, retroachievements: number, skipped: number, schemas: number }> {
         return http.post('/admin/games/sync-info').data({ ids, source }).promise();
+    }
+
+    /** Candidates in the Steam store for games without a Steam entry (nothing is saved). */
+    static steamSuggest(ids: number[]): Promise<{ suggestions: SteamSuggestion[], skipped: number, failed: number }> {
+        return http.post('/admin/games/steam-suggest').data({ ids }).promise() as Promise<any>;
+    }
+
+    /** Gives the game the Steam app the person confirmed. */
+    static steamLink(id: number, appid: number): Promise<any> {
+        return http.post(`/admin/games/${id}/steam-link`).data({ appid }).promise();
     }
 
     /** How many games lack each thing (same keys as the "missing" filter): the work left to fill in. */
@@ -295,4 +305,10 @@ export default class Game extends Model {
     deleteLogo(): Promise<any> {
         return http.delete(`/admin/games/${this.id}/logo`).promise();
     }
+}
+
+export interface SteamSuggestion {
+    game_id: number;
+    name: string;
+    candidates: { appid: number, name: string, exact: boolean, taken_by: number | null }[];
 }
