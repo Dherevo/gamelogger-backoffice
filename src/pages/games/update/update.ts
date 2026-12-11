@@ -436,7 +436,7 @@ class GamesUpdatePage extends Vue {
                 Object.assign(g, {
                     igdb_id: fresh.igdb_id, igdb_rating: fresh.igdb_rating, igdb_rating_count: fresh.igdb_rating_count,
                     igdb_synced_at: fresh.igdb_synced_at, descriptions: fresh.descriptions, tags: fresh.tags, media: fresh.media,
-                    genres: fresh.genres, languages: fresh.languages, developer: fresh.developer, publisher: fresh.publisher, year: fresh.year,
+                    genres: fresh.genres, aliases: fresh.aliases, languages: fresh.languages, developer: fresh.developer, publisher: fresh.publisher, year: fresh.year,
                 });
                 if (!g.description) g.description = fresh.description;
                 this.igdbOpen = false;

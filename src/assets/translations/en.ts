@@ -254,6 +254,7 @@ const en = Utils.merge(locale_en, {
             story: "Story completed",
             platforms: "Platforms",
             genres: "Genres",
+            aliases: "Other names (aliases)",
         },
         filters: {
             yearFrom: "Year from",
@@ -284,6 +285,7 @@ const en = Utils.merge(locale_en, {
             publisher: "Publisher",
             developer: "Developer",
             genres: "Add genres",
+            aliases: "Add another name",
         },
         suggest: {
             create: "Create '{{name}}'",
