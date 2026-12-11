@@ -48,6 +48,10 @@
                                     <strong>{{ fetchingNames ? $t('game.index.fetchingNames') : $t('game.index.names') }}</strong>
                                     <small>{{ $t('game.index.namesHint') }}</small>
                                 </button>
+                                <button class="menu-item" :disabled="linkingIgdb" @click="runTool(linkIgdbAll)">
+                                    <strong>{{ linkingIgdb ? $t('game.index.linkingIgdb', { n: linkedSoFar }) : $t('game.index.linkIgdb') }}</strong>
+                                    <small>{{ $t('game.index.linkIgdbHint') }}</small>
+                                </button>
                                 <button class="menu-item" @click="runTool(openDuplicates)">
                                     <strong>{{ $t('game.duplicates.open') }}</strong>
                                     <small>{{ $t('game.index.duplicatesHint') }}</small>

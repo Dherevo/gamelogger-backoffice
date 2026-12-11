@@ -65,6 +65,14 @@ export interface DuplicateGame {
 /** Which game's image stays, per field: 'source' = the one that goes away, otherwise the target's. */
 export type MergeKeep = Partial<Record<'icon' | 'logo' | 'cover', 'source' | 'target'>>;
 
+export interface IgdbLinkBatch {
+    dry: boolean;
+    matched: { game_id: number; name: string; igdb_id: number; via: 'steam' | 'name' }[];
+    conflicts: { game_id: number; name: string; igdb_id: number; other_id: number; other_name: string }[];
+    missing: { game_id: number; name: string }[];
+    next: number | null;
+}
+
 export default class Game extends Model {
 
     id: number = 0;
@@ -211,6 +219,11 @@ export default class Game extends Model {
     /** Spanish/English names IGDB has for games with an IGDB id: with dry only lists them, otherwise stores them. */
     static igdbNames(dry: boolean): Promise<{ dry: boolean, names: { game_id: number, name: string, locale: string, text: string }[] }> {
         return http.post('/admin/games/igdb-names').data({ dry: dry ? 1 : 0 }).promise();
+    }
+
+    /** One batch of the games without an IGDB id getting theirs (Steam by app id, the rest by exact name): call again with `next` until it is null. */
+    static igdbLink(dry: boolean, afterId: number): Promise<IgdbLinkBatch> {
+        return http.post('/admin/games/igdb-link').data({ dry: dry ? 1 : 0, after_id: afterId }).promise();
     }
 
     /** Groups of games whose names only differ in punctuation, case or spaces. */
