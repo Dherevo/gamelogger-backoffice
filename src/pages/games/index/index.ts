@@ -1,6 +1,6 @@
 import { App, AppTable, FormInput, IOption, PaginatorStructure, Store, Table, $t } from 'lib';
 import { Component, Vue, toNative } from 'vue-facing-decorator';
-import Game from '@/models/game';
+import Game, { IgdbLinkBatch } from '@/models/game';
 import Platform from '@/models/platform';
 import Message from 'primevue/message';
 import SuggestInput from '@/components/suggest-input/suggest-input.vue';
@@ -185,6 +185,55 @@ class GamesIndexPage extends Vue {
             })
             .catch(() => App.notification($t('game.index.namesError')).setType('error').setTime(5000).show())
             .finally(() => { this.fetchingNames = false; });
+    }
+
+    linkingIgdb = false;
+    linkedSoFar = 0;
+
+    // Goes through every batch of games without an IGDB id, collecting what the API finds
+    private collectIgdbLinks(dry: boolean) {
+        const all: IgdbLinkBatch = { dry, matched: [], conflicts: [], missing: [], next: null };
+        const step = (after: number): Promise<IgdbLinkBatch> =>
+            Game.igdbLink(dry, after).then(b => {
+                all.matched.push(...b.matched);
+                all.conflicts.push(...b.conflicts);
+                all.missing.push(...b.missing);
+                this.linkedSoFar = all.matched.length;
+                return b.next ? step(b.next) : all;
+            });
+        return step(0);
+    }
+
+    // Looks every game without an IGDB id up (Steam by app id, the others by exact name), asks, and stores the ids.
+    // The ones it does not find stay without: the "Without IGDB" origin filter lists them to do by hand.
+    linkIgdbAll() {
+        if (this.linkingIgdb) return;
+        this.linkingIgdb = true;
+        this.linkedSoFar = 0;
+
+        this.collectIgdbLinks(true)
+            .then(found => {
+                if (!found.matched.length) {
+                    App.notification($t('game.index.linkIgdbNone', { missing: found.missing.length, conflicts: found.conflicts.length })).setType('success').setTime(6000).show();
+                    return null;
+                }
+                const steam = found.matched.filter(m => m.via === 'steam').length;
+                const conflicts = found.conflicts.slice(0, 12)
+                    .map(c => `#${c.game_id} ${c.name} = #${c.other_id} ${c.other_name}`).join('<br>');
+                const text = $t('game.index.linkIgdbConfirm', {
+                    n: found.matched.length, steam, name: found.matched.length - steam,
+                    conflicts: found.conflicts.length, missing: found.missing.length,
+                }) + (conflicts ? `<br><br>${$t('game.index.linkIgdbConflicts')}<br>${conflicts}${found.conflicts.length > 12 ? '<br>…' : ''}` : '');
+                return App.confirm(text).then((accepted: boolean) => accepted ? this.collectIgdbLinks(false) : null);
+            })
+            .then(done => {
+                if (done) {
+                    App.notification($t('game.index.linkIgdbDone', { n: done.matched.length })).setType('success').setTime(6000).show();
+                    this.table.refresh();
+                }
+            })
+            .catch(() => App.notification($t('game.index.linkIgdbError')).setType('error').setTime(5000).show())
+            .finally(() => { this.linkingIgdb = false; });
     }
 
     created() {
