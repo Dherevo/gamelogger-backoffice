@@ -82,9 +82,33 @@
                          :title="$t('game.platforms.syncFrom', { name: 'IGDB' })" @click="linkIgdb(game.igdb_id)">
                         <SvgIcon name="prime/refresh"/> {{ $t('game.platforms.sync') }}
                     </Btn>
-                    <Btn v-else ripple class="primary-dark small" @click="tab = 'content'; openIgdb()">
-                        <SvgIcon name="prime/search"/> {{ $t('game.igdb.search') }}
+                    <Btn v-if="!igdbOpen" ripple class="no-fill small" @click="openIgdb()">
+                        <SvgIcon name="prime/search"/> {{ game.igdb_id ? $t('game.platforms.changeIgdb') : $t('game.igdb.search') }}
                     </Btn>
+                </div>
+                <div v-if="igdbOpen" class="igdb-panel m-bottom-15">
+                    <p class="story-hint">{{ $t('game.content.sync.hint') }}</p>
+                    <div class="igdb-search">
+                        <input v-model="igdbQuery" class="igdb-input" type="text" :placeholder="$t('game.igdb.placeholder')" @keydown.enter.prevent="searchIgdb()" />
+                        <Btn ripple class="secondary small" :loading="igdbSearching" :disabled="igdbQuery.trim().length < 3" @click="searchIgdb()">{{ $t('game.igdb.search') }}</Btn>
+                    </div>
+                    <p v-if="igdbSearched && !igdbResults.length" class="igdb-empty">{{ $t('game.igdb.none') }}</p>
+                    <div v-for="r in igdbResults" :key="r.igdb_id" class="igdb-result">
+                        <img v-if="r.cover" :src="r.cover" class="igdb-cover" alt="" />
+                        <div v-else class="igdb-cover igdb-cover-empty"></div>
+                        <div class="igdb-info">
+                            <strong>{{ r.name }}</strong>
+                            <span class="igdb-meta">{{ r.year ?? '' }}<template v-if="r.platforms?.length"> · {{ r.platforms.slice(0, 6).join(', ') }}</template></span>
+                        </div>
+                        <Btn ripple class="primary small" :loading="igdbLinking === r.igdb_id" :disabled="!!igdbLinking" @click="linkIgdb(r.igdb_id)">
+                            {{ $t('game.content.sync.pick') }}
+                        </Btn>
+                    </div>
+                    <div class="igdb-search m-top-15">
+                        <input v-model="igdbManual" class="igdb-input" type="text" :placeholder="$t('game.content.sync.manualPlaceholder')" @keydown.enter.prevent="linkIgdbManual()" />
+                        <Btn ripple class="secondary small" :loading="!!igdbLinking" :disabled="!igdbManual.trim() || !!igdbLinking" @click="linkIgdbManual()">{{ $t('game.content.sync.manualLink') }}</Btn>
+                    </div>
+                    <Btn ripple class="no-fill small m-top-15" @click="igdbOpen = false">{{ $t('generic.cancel') }}</Btn>
                 </div>
 
                 <!-- Add platform -->
@@ -220,34 +244,10 @@
                     <dt>{{ $t('game.content.score') }}</dt><dd>{{ game.igdb_rating ? game.igdb_rating + ' / 100 (' + (game.igdb_rating_count ?? 0) + ')' : '—' }}</dd>
                     <dt>{{ $t('game.content.readAt') }}</dt><dd>{{ game.igdb_synced_at ? String(game.igdb_synced_at).slice(0, 16).replace('T', ' ') : $t('game.content.neverRead') }}</dd>
                 </dl>
-                <Btn v-if="!igdbOpen" ripple class="no-fill small m-top-15" @click="openIgdb()">
+                <Btn ripple class="no-fill small m-top-15" @click="tab = 'platforms'; openIgdb()">
                     <SvgIcon name="prime/refresh"/> {{ $t('game.content.sync.button') }}
                 </Btn>
 
-                <div v-if="igdbOpen" class="igdb-panel m-top-15">
-                    <p class="story-hint">{{ $t('game.content.sync.hint') }}</p>
-                    <div class="igdb-search">
-                        <input v-model="igdbQuery" class="igdb-input" type="text" :placeholder="$t('game.igdb.placeholder')" @keydown.enter.prevent="searchIgdb()" />
-                        <Btn ripple class="secondary small" :loading="igdbSearching" :disabled="igdbQuery.trim().length < 3" @click="searchIgdb()">{{ $t('game.igdb.search') }}</Btn>
-                    </div>
-                    <p v-if="igdbSearched && !igdbResults.length" class="igdb-empty">{{ $t('game.igdb.none') }}</p>
-                    <div v-for="r in igdbResults" :key="r.igdb_id" class="igdb-result">
-                        <img v-if="r.cover" :src="r.cover" class="igdb-cover" alt="" />
-                        <div v-else class="igdb-cover igdb-cover-empty"></div>
-                        <div class="igdb-info">
-                            <strong>{{ r.name }}</strong>
-                            <span class="igdb-meta">{{ r.year ?? '' }}<template v-if="r.platforms?.length"> · {{ r.platforms.slice(0, 6).join(', ') }}</template></span>
-                        </div>
-                        <Btn ripple class="primary small" :loading="igdbLinking === r.igdb_id" :disabled="!!igdbLinking" @click="linkIgdb(r.igdb_id)">
-                            {{ $t('game.content.sync.pick') }}
-                        </Btn>
-                    </div>
-                    <div class="igdb-search m-top-15">
-                        <input v-model="igdbManual" class="igdb-input" type="text" :placeholder="$t('game.content.sync.manualPlaceholder')" @keydown.enter.prevent="linkIgdbManual()" />
-                        <Btn ripple class="secondary small" :loading="!!igdbLinking" :disabled="!igdbManual.trim() || !!igdbLinking" @click="linkIgdbManual()">{{ $t('game.content.sync.manualLink') }}</Btn>
-                    </div>
-                    <Btn ripple class="no-fill small m-top-15" @click="igdbOpen = false">{{ $t('generic.cancel') }}</Btn>
-                </div>
             </div>
 
             <div class="card m-top-20">

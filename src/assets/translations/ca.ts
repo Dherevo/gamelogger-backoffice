@@ -366,6 +366,7 @@ const ca = Utils.merge(locale_ca, {
             keyPlaceholder: "Clau (opcional: Steam appid, ID de PSN...)",
             sync: "Sincronitza",
             syncFrom: "Torna a llegir el joc des de {{name}}",
+            changeIgdb: "Canvia",
             keyLocked: "La clau no es pot editar un cop afegida. Per corregir-la, treu la plataforma i torna-la a afegir.",
             errors: {
                 keyTaken: "Aquesta clau ja està en ús per un altre joc.",
