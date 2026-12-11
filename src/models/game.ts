@@ -85,6 +85,7 @@ export default class Game extends Model {
     icon: string = '';
     logo: string = '';
     cover: string = '';
+    app_icon: string = '';   // the small square icon (Steam's), apart from the wide `icon`: what "now playing" shows
     is_manual: boolean = false;
     has_story_achievement: boolean = false; // a "story completed" achievement has been chosen (list only)
     achievements_count: number = 0;         // synced achievements (list only)
@@ -172,6 +173,7 @@ export default class Game extends Model {
             publisher: this.publisher || null,
             developer: this.developer || null,
             hide: this.hide,
+            app_icon: this.app_icon || null,
             description: this.description || null,
             genres: this.genres,
             aliases: this.aliases,
