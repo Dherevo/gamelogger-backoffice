@@ -17,6 +17,11 @@ class SuggestInputComponent extends Vue {
     @Prop multiple: boolean = false;
     @Prop fetch!: (query: string) => Promise<string[]>;
 
+    // `<SuggestInput multiple>` arrives as "" (an attribute with no value), not as true
+    get multi(): boolean {
+        return (this.multiple as unknown) === '' || !!this.multiple;
+    }
+
     text: string = '';
     suggestions: string[] = [];
     open: boolean = false;
@@ -24,11 +29,11 @@ class SuggestInputComponent extends Vue {
     private requestId: number = 0;
 
     created() {
-        if (!this.multiple) this.text = (this.value as string) || '';
+        if (!this.multi) this.text = (this.value as string) || '';
     }
 
     get chips(): string[] {
-        return this.multiple ? ((this.value as string[]) || []) : [];
+        return this.multi ? ((this.value as string[]) || []) : [];
     }
 
     get typed(): string {
@@ -50,11 +55,11 @@ class SuggestInputComponent extends Vue {
     // The parent can replace the value (e.g. after loading the game).
     @Watch('value')
     onValueChange(v: any) {
-        if (!this.multiple) this.text = v || '';
+        if (!this.multi) this.text = v || '';
     }
 
     onInput() {
-        if (!this.multiple) this.$emit('update:modelValue', this.text);
+        if (!this.multi) this.$emit('update:modelValue', this.text);
         this.open = true;
         clearTimeout(this.timer);
         this.timer = setTimeout(() => this.load(), 200);
@@ -69,7 +74,7 @@ class SuggestInputComponent extends Vue {
         // Let a click on an option land before the list closes.
         setTimeout(() => {
             this.open = false;
-            if (this.multiple && this.typed) this.add(this.typed);
+            if (this.multi && this.typed) this.add(this.typed);
         }, 150);
     }
 
@@ -82,7 +87,7 @@ class SuggestInputComponent extends Vue {
     }
 
     pick(name: string) {
-        if (this.multiple) {
+        if (this.multi) {
             this.add(name);
         } else {
             this.text = name;
@@ -103,12 +108,12 @@ class SuggestInputComponent extends Vue {
     }
 
     onEnter() {
-        if (this.multiple && this.typed) this.add(this.typed);
+        if (this.multi && this.typed) this.add(this.typed);
         else this.open = false;
     }
 
     onBackspace() {
-        if (this.multiple && !this.text && this.chips.length) this.remove(this.chips.length - 1);
+        if (this.multi && !this.text && this.chips.length) this.remove(this.chips.length - 1);
     }
 }
 export default toNative(SuggestInputComponent);
