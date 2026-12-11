@@ -29,6 +29,34 @@
                 <button type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="!selectionCount || syncingBulk" @click="syncSelected('steam')">{{ $t('game.index.bulkSyncSteam') }}</button>
                 <button type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="!selectionCount || syncingBulk" @click="syncSelected('igdb')">{{ $t('game.index.bulkSyncIgdb') }}</button>
                 <button type="button" class="gl-btn gl-btn--primary gl-btn--sm" :disabled="!selectionCount || syncingBulk" @click="syncSelected('auto')">{{ $t('game.index.bulkSync') }}</button>
+                <button type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="!selectionCount || steamSearching" :title="$t('game.index.steamFindHint')" @click="findSteam">
+                    {{ steamSearching ? $t('game.index.steamSearching', { p: steamProgress }) : $t('game.index.steamFind') }}
+                </button>
+            </div>
+
+            <!-- Steam matches proposed for games that have none: nothing is saved until it is confirmed -->
+            <div v-if="steamProposals.length" class="steam-proposals">
+                <div class="steam-proposals-head">
+                    <strong>{{ $t('game.index.steamProposalsTitle', { n: steamProposals.length }) }}</strong>
+                    <button type="button" class="gl-btn gl-btn--primary gl-btn--sm" :disabled="!exactCount" @click="linkAllExact">
+                        {{ $t('game.index.steamLinkAll', { n: exactCount }) }}
+                    </button>
+                    <button type="button" class="gl-btn gl-btn--ghost gl-btn--sm" @click="steamProposals = []">{{ $t('game.index.steamDiscardAll') }}</button>
+                </div>
+                <div v-for="p in steamProposals" :key="p.game_id" class="steam-proposal">
+                    <router-link :to="`/games/update/${p.game_id}`" class="steam-proposal-name" target="_blank">{{ p.name }}</router-link>
+                    <div class="steam-candidates">
+                        <div v-for="c in p.candidates" :key="c.appid" class="steam-candidate" :class="{ exact: c.exact }">
+                            <a :href="`https://store.steampowered.com/app/${c.appid}`" target="_blank" rel="noopener">{{ c.name }}</a>
+                            <span v-if="c.exact" class="tag">{{ $t('game.index.steamExact') }}</span>
+                            <button v-if="!c.taken_by" type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="steamLinking[p.game_id]" @click="linkSteam(p, c.appid)">
+                                {{ $t('game.index.steamLink') }}
+                            </button>
+                            <span v-else class="tag taken">{{ $t('game.index.steamTaken', { id: c.taken_by }) }}</span>
+                        </div>
+                    </div>
+                    <button type="button" class="gl-btn gl-btn--ghost gl-btn--sm" @click="discardProposal(p)">{{ $t('game.index.steamDiscard') }}</button>
+                </div>
             </div>
         </div>
 
