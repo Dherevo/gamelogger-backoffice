@@ -270,6 +270,16 @@ export default class Game extends Model {
         return http.post('/admin/games/steam-suggest').data({ ids }).promise() as Promise<any>;
     }
 
+    /** Games of a public Steam profile that the catalog lacks (dry = only counts). */
+    static importSteamProfile(profile: string, dry: boolean, played: boolean, limit: number): Promise<SteamImportResult> {
+        return http.post('/admin/games/import-steam-profile').data({ profile, dry: dry ? 1 : 0, played: played ? 1 : 0, limit }).promise() as Promise<any>;
+    }
+
+    /** Keeps importing the games of those profiles by itself, in batches (start / stop / status). */
+    static importSteamAuto(action: 'start' | 'stop' | 'status', profiles: string[] = [], played = true, batch = 500): Promise<{ running: boolean, profiles: number, batch: number, queued: number, waiting: number }> {
+        return http.post('/admin/games/import-steam-auto').data({ action, profiles, played: played ? 1 : 0, batch }).promise() as Promise<any>;
+    }
+
     /** Gives the game the Steam app the person confirmed. */
     static steamLink(id: number, appid: number): Promise<any> {
         return http.post(`/admin/games/${id}/steam-link`).data({ appid }).promise();
@@ -311,4 +321,9 @@ export interface SteamSuggestion {
     game_id: number;
     name: string;
     candidates: { appid: number, name: string, exact: boolean, taken_by: number | null }[];
+}
+
+export interface SteamImportResult {
+    dry: boolean; steamid: string; total: number; known: number; rejected_before: number; already_queued: number;
+    new: number; queued: number; sample: string[];
 }
