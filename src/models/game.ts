@@ -261,8 +261,18 @@ export default class Game extends Model {
     }
 
     /** Queue a re-read of the info of several games: Steam if they have it, else IGDB, and RetroAchievements too. */
-    static syncInfo(ids: number[]): Promise<{ queued: number, steam: number, igdb: number, retroachievements: number }> {
-        return http.post('/admin/games/sync-info').data({ ids }).promise();
+    static syncInfo(ids: number[], source: 'auto' | 'steam' | 'igdb' = 'auto'): Promise<{ queued: number, steam: number, igdb: number, retroachievements: number, skipped: number }> {
+        return http.post('/admin/games/sync-info').data({ ids, source }).promise();
+    }
+
+    /** How many games lack each thing (same keys as the "missing" filter): the work left to fill in. */
+    static pending(): Promise<Record<string, number>> {
+        return http.get('/admin/games/pending').promise() as Promise<Record<string, number>>;
+    }
+
+    /** Every id matching the filters of the list (to tick them all, not only the page). */
+    static listIds(params: any = {}): Promise<number[]> {
+        return (http.get('/admin/games').data({ ...params, ids_only: 1 }).promise() as Promise<any>).then((r: any) => r.ids ?? []);
     }
 
     /** Fill in what the game lacks from one of its stores (steam, psn or retroachievements). */

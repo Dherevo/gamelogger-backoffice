@@ -1,1 +1,26 @@
 // Styles shared with the other list pages: src/assets/styles/list-page.scss
+
+// Pending work card
+.pending-card {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    background: var(--gl-surface);
+    border: 1px solid var(--gl-border);
+    border-left: 4px solid var(--gl-warning, #eab308);
+    border-radius: var(--gl-radius-lg, 10px);
+
+    .pending-head { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+    .pending-total { padding: 1px 10px; font-size: 0.85rem; font-weight: 700; color: #1a1a1a; background: var(--gl-warning, #eab308); border-radius: 999px; &.done { background: var(--gl-success, #22c55e); } }
+    .pending-hint { margin: 6px 0 10px; font-size: 0.8rem; color: var(--gl-text-dim); }
+    .pending-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pending-chip {
+        display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; font-size: 0.82rem; color: var(--gl-text-soft);
+        background: var(--gl-bg); border: 1px solid var(--gl-border-strong); border-radius: 999px; cursor: pointer;
+        b { color: var(--gl-text); }
+        &:hover { border-color: var(--gl-warning, #eab308); }
+        &.active { border-color: var(--gl-warning, #eab308); background: rgba(234, 179, 8, 0.15); }
+        &.zero { opacity: 0.45; b { color: var(--gl-success, #22c55e); } }
+    }
+    .pending-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--gl-border); }
+    .pending-count { margin-right: auto; font-size: 0.85rem; color: var(--gl-text-soft); }
+}

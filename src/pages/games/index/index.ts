@@ -259,6 +259,7 @@ class GamesIndexPage extends Vue {
     }
 
     created() {
+        this.loadPending();
         Store.clear('message');
         this.configureTable();
         this.table._useVisibility = false;
@@ -287,24 +288,23 @@ class GamesIndexPage extends Vue {
             .gridlines()
             // Tick games to sync their info in one go
             .selectableAndBulkActions([
-                { content: $t('game.index.bulkSync'), icon: 'prime/refresh', onClick: () => this.syncSelected() },
+                { content: $t('game.index.bulkSync'), icon: 'prime/refresh', onClick: () => this.syncSelected('auto') },
+                { content: $t('game.index.bulkSyncSteam'), icon: 'prime/refresh', onClick: () => this.syncSelected('steam') },
+                { content: $t('game.index.bulkSyncIgdb'), icon: 'prime/refresh', onClick: () => this.syncSelected('igdb') },
             ])
             .fetch(resolve => {
                 const params: any = {
-                    search: this.table.filters.search,
+                    ...this.filterParams(),
                     offset: this.table.offset,
                     pageSize: this.table.pageSize,
                 };
-                for (const key of FILTER_KEYS) {
-                    const value = this.table.filters[key];
-                    if (value !== undefined && value !== null && value !== '') params[key] = value;
-                }
                 if (this.table.sort) {
                     params.sort_by = this.table.sort.by;
                     params.sort_order = this.table.sort.order.toLowerCase();
                 }
 
                 Game.list(params).then(response => {
+                    this.total = response.total;
                     this.table.pagination({
                         resultsPerPage: response.pageSize,
                         totalResults: response.total,
@@ -355,21 +355,86 @@ class GamesIndexPage extends Vue {
             );
     }
 
-    // Queues the info sync (Steam, else IGDB, plus RetroAchievements) of the ticked games
-    syncSelected() {
-        const ids = (this.table.selectedItems as Game[]).map(g => g.id);
-        if (!ids.length) return;
+    // ---- Pending work: what the catalog still lacks, and the way to fill it in bulk ----
 
-        App.confirm($t('game.index.bulkSyncConfirm', { n: ids.length }))
-            .then((accepted: boolean) => accepted ? Game.syncInfo(ids) : null)
-            .then(done => {
-                if (!done) return;
-                App.notification($t('game.index.bulkSyncDone', { n: done.queued, steam: done.steam, igdb: done.igdb, ra: done.retroachievements }))
-                    .setType('success').setTime(7000).show();
-                this.table.selectedItems = [];
+    readonly pendingKeys = ['any', 'icon', 'logo', 'cover', 'publisher', 'developer', 'year', 'genres', 'description', 'tags'];
+    pending: Record<string, number> | null = null;
+    total = 0;                       // games matching the current filters
+    allIds: number[] = [];           // every id matching the filters, when "tick them all" was used
+    allSignature = '';               // the filters those ids belong to
+    selectingAll = false;
+    syncingBulk = false;
+
+    loadPending() {
+        Game.pending().then(p => { this.pending = p; }).catch(() => { /* the card just shows no counts */ });
+    }
+
+    // The filters of the list as request parameters (without the page)
+    filterParams(): any {
+        const params: any = { search: this.table.filters.search };
+        for (const key of FILTER_KEYS) {
+            const value = this.table.filters[key];
+            if (value !== undefined && value !== null && value !== '') params[key] = value;
+        }
+        return params;
+    }
+
+    // Shows the games lacking that thing (a second click goes back to all of them)
+    setMissing(key: string) {
+        this.table.filters.missing = this.table.filters.missing === key ? '' : key;
+        this.table.selectedItems = [];
+        this.table.refresh();
+    }
+
+    // The ids ticked "all of the filter" are only valid while the filters stay the same
+    get allSelected(): boolean {
+        return this.allIds.length > 0 && this.allSignature === JSON.stringify(this.filterParams());
+    }
+
+    get selectionCount(): number {
+        return this.allSelected ? this.allIds.length : (this.table.selectedItems?.length ?? 0);
+    }
+
+    selectAllMatching() {
+        if (this.selectingAll) return;
+        this.selectingAll = true;
+        const params = this.filterParams();
+        Game.listIds(params)
+            .then(ids => { this.allIds = ids; this.allSignature = JSON.stringify(params); })
+            .catch(() => App.notification($t('game.index.bulkSyncError')).setType('error').setTime(5000).show())
+            .finally(() => { this.selectingAll = false; });
+    }
+
+    clearSelection() {
+        this.allIds = [];
+        this.table.selectedItems = [];
+    }
+
+    // Queues the info sync of the ticked games (or of all the ones matching the filters): from Steam, from IGDB, or
+    // whichever the game has (Steam, else IGDB). RetroAchievements is always searched too.
+    syncSelected(source: 'auto' | 'steam' | 'igdb' = 'auto') {
+        const ids = this.allSelected ? this.allIds : (this.table.selectedItems as Game[]).map(g => g.id);
+        if (!ids.length || this.syncingBulk) return;
+
+        App.confirm($t(`game.index.bulkSyncConfirm_${source}`, { n: ids.length }))
+            .then(async (accepted: boolean) => {
+                if (!accepted) return;
+                this.syncingBulk = true;
+                const total = { queued: 0, steam: 0, igdb: 0, retroachievements: 0, skipped: 0 };
+                // The API takes 200 at a time
+                for (let i = 0; i < ids.length; i += 200) {
+                    const done = await Game.syncInfo(ids.slice(i, i + 200), source);
+                    for (const k of Object.keys(total) as (keyof typeof total)[]) total[k] += done[k] ?? 0;
+                }
+                App.notification($t('game.index.bulkSyncDone', { n: total.queued, steam: total.steam, igdb: total.igdb, ra: total.retroachievements })
+                    + (total.skipped ? ' ' + $t('game.index.bulkSyncSkipped', { n: total.skipped }) : ''))
+                    .setType('success').setTime(8000).show();
+                this.clearSelection();
                 this.table.refresh();
+                this.loadPending();
             })
-            .catch(() => App.notification($t('game.index.bulkSyncError')).setType('error').setTime(5000).show());
+            .catch(() => App.notification($t('game.index.bulkSyncError')).setType('error').setTime(5000).show())
+            .finally(() => { this.syncingBulk = false; });
     }
 
     // One button per store the game has an id on: fills in the images and data it lacks from there

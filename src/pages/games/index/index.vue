@@ -1,6 +1,37 @@
 <template>
     <div id="games-index-page" class="list-page" @click="closeMenus">
         <Message severity="success" class="m-bottom-20" v-if="message">{{ message }}</Message>
+        <!-- Pending work: what still has to be filled in; every game left here is tried again by the system -->
+        <div class="pending-card" @click.stop>
+            <div class="pending-head">
+                <strong>{{ $t('game.index.pendingTitle') }}</strong>
+                <span v-if="pending" class="pending-total" :class="{ done: !pending.any }">{{ pending.any }}</span>
+            </div>
+            <p class="pending-hint">{{ $t('game.index.pendingHint') }}</p>
+            <div class="pending-chips">
+                <button v-for="k in pendingKeys" :key="k" type="button" class="pending-chip"
+                        :class="{ active: table.filters.missing === k, zero: pending && !pending[k] }" @click="setMissing(k)">
+                    {{ $t(`game.filters.missingOptions.${k}`) }}
+                    <b>{{ pending ? pending[k] : '…' }}</b>
+                </button>
+            </div>
+
+            <div v-if="table.filters.missing" class="pending-actions">
+                <span class="pending-count">
+                    <template v-if="allSelected">{{ $t('game.index.pendingAllSelected', { n: allIds.length }) }}</template>
+                    <template v-else-if="selectionCount">{{ $t('game.index.pendingSelected', { n: selectionCount }) }}</template>
+                    <template v-else>{{ $t('game.index.pendingMatches', { n: total }) }}</template>
+                </span>
+                <button v-if="!allSelected" type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="selectingAll || !total" @click="selectAllMatching">
+                    {{ $t('game.index.pendingSelectAll', { n: total }) }}
+                </button>
+                <button v-else type="button" class="gl-btn gl-btn--ghost gl-btn--sm" @click="clearSelection">{{ $t('game.index.pendingClear') }}</button>
+                <button type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="!selectionCount || syncingBulk" @click="syncSelected('steam')">{{ $t('game.index.bulkSyncSteam') }}</button>
+                <button type="button" class="gl-btn gl-btn--secondary gl-btn--sm" :disabled="!selectionCount || syncingBulk" @click="syncSelected('igdb')">{{ $t('game.index.bulkSyncIgdb') }}</button>
+                <button type="button" class="gl-btn gl-btn--primary gl-btn--sm" :disabled="!selectionCount || syncingBulk" @click="syncSelected('auto')">{{ $t('game.index.bulkSync') }}</button>
+            </div>
+        </div>
+
         <AppTable :table="table">
             <template #header>
                 <div class="list-toolbar">
