@@ -52,6 +52,10 @@
                                     <strong>{{ linkingIgdb ? $t('game.index.linkingIgdb', { n: linkedSoFar }) : $t('game.index.linkIgdb') }}</strong>
                                     <small>{{ $t('game.index.linkIgdbHint') }}</small>
                                 </button>
+                                <button class="menu-item" :disabled="loadingTime" @click="runTool(loadTimeToBeat)">
+                                    <strong>{{ loadingTime ? $t('game.index.loadingTime', { n: timeSoFar }) : $t('game.index.time') }}</strong>
+                                    <small>{{ $t('game.index.timeHint') }}</small>
+                                </button>
                                 <button class="menu-item" @click="runTool(openDuplicates)">
                                     <strong>{{ $t('game.duplicates.open') }}</strong>
                                     <small>{{ $t('game.index.duplicatesHint') }}</small>
