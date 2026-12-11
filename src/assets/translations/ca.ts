@@ -262,6 +262,8 @@ const ca = Utils.merge(locale_ca, {
             hidden: "Ocult",
             icon: "Icona",
             logo: "Logotip",
+            clientIcon: "Icona del client (.ico gran)",
+            clientIconHint: "La gran i transparent de Steam; té preferència a «Ara jugant». Si està buida, es busca en sincronitzar el joc amb Steam i, si no en té, es fa servir la petita.",
             appIcon: "Icona petita (Steam)",
             appIconPlaceholder: "URL de la icona",
             appIconHint: "És la que es mostra a «Ara jugant». Si està buida, es guarda en sincronitzar el joc amb Steam. Cal desar la fitxa per aplicar el canvi.",

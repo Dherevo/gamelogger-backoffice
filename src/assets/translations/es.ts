@@ -262,6 +262,8 @@ const es = Utils.merge(locale_es, {
             hidden: "Oculto",
             icon: "Icono",
             logo: "Logotipo",
+            clientIcon: "Icono del cliente (.ico grande)",
+            clientIconHint: "La grande y transparente de Steam; tiene preferencia en «Ahora jugando». Si está vacía, se busca al sincronizar el juego con Steam y, si no tiene, se usa la pequeña.",
             appIcon: "Icono pequeño (Steam)",
             appIconPlaceholder: "URL del icono",
             appIconHint: "Es la que se muestra en «Ahora jugando». Si está vacía, se guarda al sincronizar el juego con Steam. Hay que guardar la ficha para aplicar el cambio.",
