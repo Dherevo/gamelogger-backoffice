@@ -168,6 +168,12 @@
                                    v-model="logoFile"
                                    @change="onLogoChange($event)"/>
                     </div>
+                    <div class="image-block app-icon-block">
+                        <span class="image-label">{{ $t('game.labels.appIcon') }}</span>
+                        <img v-if="game.app_icon" class="app-icon-preview" :src="game.app_icon" alt="" />
+                        <input v-model="game.app_icon" class="app-icon-input" type="text" :placeholder="$t('game.labels.appIconPlaceholder')" />
+                        <small class="app-icon-hint">{{ $t('game.labels.appIconHint') }}</small>
+                    </div>
                 </div>
             </div>
 
