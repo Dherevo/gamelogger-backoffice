@@ -193,7 +193,7 @@ const ca = Utils.merge(locale_ca, {
             merge: "Fusionar",
             confirm: "Es queda «{{keep}}» i s'hi fusionen {{n}} joc(s):",
             done: "Fusionat.",
-            samePlatform: "Tenen la mateixa plataforma: no es poden fusionar així.",
+            samePlatform: "Tenen la mateixa plataforma i la còpia del joc que s'esborra no és feta a mà, o té assoliments: no es poden fusionar així. Tria l'altre com a «Es queda», o treu aquella plataforma a mà.",
             error: "No s'ha pogut fusionar.",
             images: "Fotos",
             stays: "Es queda",

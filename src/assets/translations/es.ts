@@ -193,7 +193,7 @@ const es = Utils.merge(locale_es, {
             merge: "Fusionar",
             confirm: "Se queda «{{keep}}» y se fusionan {{n}} juego(s):",
             done: "Fusionado.",
-            samePlatform: "Tienen la misma plataforma: no se pueden fusionar así.",
+            samePlatform: "Tienen la misma plataforma y la copia del juego que se borra no es hecha a mano, o tiene logros: no se pueden fusionar así. Elige el otro como «Se queda», o quita esa plataforma a mano.",
             error: "No se ha podido fusionar.",
             images: "Fotos",
             stays: "Se queda",
