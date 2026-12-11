@@ -21,6 +21,11 @@
                           :label="$t('game.labels.genres')"
                           :placeholder="$t('game.placeholders.genres')"
                           :fetch="suggestGenres"/>
+            <SuggestInput v-model="game.aliases"
+                          multiple
+                          :label="$t('game.labels.aliases')"
+                          :placeholder="$t('game.placeholders.aliases')"
+                          :fetch="suggestAliases"/>
             <FormInput  v-model="game.description"
                         type="textarea"
                         :label="$t('game.labels.description')"

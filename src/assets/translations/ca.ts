@@ -254,6 +254,7 @@ const ca = Utils.merge(locale_ca, {
             story: "Història completada",
             platforms: "Plataformes",
             genres: "Gèneres",
+            aliases: "Altres noms (àlies)",
         },
         filters: {
             yearFrom: "Any des de",
@@ -284,6 +285,7 @@ const ca = Utils.merge(locale_ca, {
             publisher: "Editor",
             developer: "Desenvolupador",
             genres: "Afegeix gèneres",
+            aliases: "Afegeix un altre nom",
         },
         suggest: {
             create: "Crea «{{name}}»",

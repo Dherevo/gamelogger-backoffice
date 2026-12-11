@@ -88,6 +88,7 @@ export default class Game extends Model {
     platforms: PlatformGame[] = [];
     languages: GameLanguage[] = [];
     genres: string[] = [];
+    aliases: string[] = [];   // other names it is known by ("BioShock: Legacy Edition"); they only help to find the game
 
     // What the game page shows besides the basic data (only after findById()): the same for every source
     tags: string[] = [];
@@ -106,6 +107,7 @@ export default class Game extends Model {
             delete rest.platforms;
             delete rest.languages;
             delete rest.genres;
+            delete rest.aliases;
             delete rest.tags;
             delete rest.media;
             delete rest.descriptions;
@@ -117,6 +119,7 @@ export default class Game extends Model {
                 }
             }
             this.genres = Array.isArray(api.genres) ? [...api.genres] : [];
+            this.aliases = Array.isArray(api.aliases) ? [...api.aliases] : [];
             this.tags = Array.isArray(api.tags) ? [...api.tags] : [];
             this.media = Array.isArray(api.media) ? api.media : [];
             this.descriptions = api.descriptions ?? {};
@@ -163,6 +166,7 @@ export default class Game extends Model {
             hide: this.hide,
             description: this.description || null,
             genres: this.genres,
+            aliases: this.aliases,
         };
         return !this.id
             ? http.post('/admin/games', payload).promise()
