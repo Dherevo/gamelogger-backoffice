@@ -226,6 +226,11 @@ export default class Game extends Model {
         return http.post('/admin/games/igdb-link').data({ dry: dry ? 1 : 0, after_id: afterId }).promise();
     }
 
+    /** One batch of the games with an IGDB id whose time to beat was never read: call again with `next` until it is null. */
+    static igdbTime(afterId: number): Promise<{ read: number; with_time: number; next: number | null }> {
+        return http.post('/admin/games/igdb-time').data({ after_id: afterId }).promise();
+    }
+
     /** Groups of games whose names only differ in punctuation, case or spaces. */
     static duplicates(): Promise<DuplicateGroup[]> {
         return http.get('/admin/games/duplicates').promise() as Promise<DuplicateGroup[]>;

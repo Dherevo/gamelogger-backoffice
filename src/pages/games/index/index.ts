@@ -190,6 +190,28 @@ class GamesIndexPage extends Vue {
     linkingIgdb = false;
     linkedSoFar = 0;
 
+    loadingTime = false;
+    timeSoFar = 0;
+
+    // Reads from IGDB how long the games with an IGDB id take to finish (once per game), batch after batch
+    loadTimeToBeat() {
+        if (this.loadingTime) return;
+        this.loadingTime = true;
+        this.timeSoFar = 0;
+        let withTime = 0;
+        const step = (after: number): Promise<void> =>
+            Game.igdbTime(after).then(b => {
+                withTime += b.with_time;
+                this.timeSoFar += b.read;
+                return b.next ? step(b.next) : undefined;
+            });
+
+        step(0)
+            .then(() => App.notification($t('game.index.timeDone', { n: this.timeSoFar, withTime })).setType('success').setTime(6000).show())
+            .catch(() => App.notification($t('game.index.timeError')).setType('error').setTime(5000).show())
+            .finally(() => { this.loadingTime = false; });
+    }
+
     // Goes through every batch of games without an IGDB id, collecting what the API finds
     private collectIgdbLinks(dry: boolean) {
         const all: IgdbLinkBatch = { dry, matched: [], conflicts: [], missing: [], next: null };
