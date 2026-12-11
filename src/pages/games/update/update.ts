@@ -41,7 +41,7 @@ class GamesUpdatePage extends Vue {
     deletingImage: number = 0;
 
     // Sections of the sheet
-    tab: 'data' | 'platforms' | 'images' | 'languages' | 'achievements' = 'data';
+    tab: 'data' | 'platforms' | 'images' | 'languages' | 'content' | 'achievements' = 'data';
     imagesTab: 'game' | 'players' = 'game';
     achPlatformId: number = 0;                          // platform whose achievements are shown
     achievementCounts: Record<number, number> = {};     // achievements of each platform of the game
@@ -290,6 +290,32 @@ class GamesUpdatePage extends Vue {
                 // A platform was added (or the open one removed): the achievements sub-tab follows
                 if (!this.currentPlatform) this.initAchievements();
             });
+    }
+
+    // Stores that can re-read the game from their side: Steam (platform 1), PlayStation and RetroAchievements (by key)
+    syncSourceOf(pg: PlatformGame): string | null {
+        if (pg.key.startsWith('ra:')) return 'retroachievements';
+        if (pg.key.startsWith('psn:')) return 'psn';
+        return pg.id === 1 ? 'steam' : null;
+    }
+
+    syncingPlatform: string = '';
+
+    syncPlatform(pg: PlatformGame) {
+        const source = this.syncSourceOf(pg);
+        if (!source || this.syncingPlatform) return;
+        this.syncingPlatform = source;
+        Game.syncSource(this.game.id, source)
+            .then(() => {
+                App.notification($t('game.index.syncDone', { name: this.game.name })).setType('success').setTime(3000).show();
+                // The image widgets only read their src once: remount the page with the fresh game
+                this.loaded = false;
+                return Game.findById(this.game.id)
+                    .then(g => { this.game = g; })
+                    .finally(() => { this.loaded = true; });
+            })
+            .catch(() => App.notification($t('game.index.syncError')).setType('error').setTime(5000).show())
+            .finally(() => { this.syncingPlatform = ''; });
     }
 
     addPlatform() {
