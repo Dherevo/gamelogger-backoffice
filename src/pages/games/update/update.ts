@@ -41,7 +41,7 @@ class GamesUpdatePage extends Vue {
     deletingImage: number = 0;
 
     // Sections of the sheet
-    tab: 'data' | 'platforms' | 'images' | 'languages' | 'achievements' = 'data';
+    tab: 'data' | 'platforms' | 'images' | 'languages' | 'content' | 'achievements' = 'data';
     imagesTab: 'game' | 'players' = 'game';
     achPlatformId: number = 0;                          // platform whose achievements are shown
     achievementCounts: Record<number, number> = {};     // achievements of each platform of the game

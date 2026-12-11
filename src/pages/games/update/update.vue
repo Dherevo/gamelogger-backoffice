@@ -71,6 +71,22 @@
                     </Btn>
                 </div>
 
+                <!-- IGDB is not a platform but it is where the game's data comes from: read it again from here too -->
+                <div class="platform-row">
+                    <div class="platform-name">IGDB</div>
+                    <div class="platform-key-readonly">
+                        <a v-if="game.igdb_id" :href="`https://www.igdb.com/games/${game.igdb_id}`" target="_blank" rel="noopener">{{ game.igdb_id }}</a>
+                        <span v-else>{{ $t('game.content.noIgdb') }}</span>
+                    </div>
+                    <Btn v-if="game.igdb_id" ripple class="primary-dark small" :loading="igdbLinking === game.igdb_id" :disabled="!!igdbLinking"
+                         :title="$t('game.platforms.syncFrom', { name: 'IGDB' })" @click="linkIgdb(game.igdb_id)">
+                        <SvgIcon name="prime/refresh"/> {{ $t('game.platforms.sync') }}
+                    </Btn>
+                    <Btn v-else ripple class="primary-dark small" @click="tab = 'content'; openIgdb()">
+                        <SvgIcon name="prime/search"/> {{ $t('game.igdb.search') }}
+                    </Btn>
+                </div>
+
                 <!-- Add platform -->
                 <div class="platform-add m-top-15" v-if="availablePlatforms.length > 0">
                     <FormInput type="select"
